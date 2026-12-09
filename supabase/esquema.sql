@@ -1,0 +1,89 @@
+-- Piporé Salvaje: esquema de la base de datos (Supabase)
+-- Pegar completo en Supabase > SQL Editor > New query > Run.
+
+create extension if not exists postgis with schema extensions;
+
+-- Registros de fauna
+create table if not exists public.registros (
+  id uuid primary key default gen_random_uuid(),
+  creado timestamptz not null default now(),
+  fecha timestamp,
+  especie text,
+  comun text,
+  grupo text,
+  origen text,
+  cat text,
+  flags text,
+  protegida boolean not null default false,
+  tipo text,
+  cantidad integer check (cantidad > 0 and cantidad < 100000),
+  nota text check (char_length(nota) <= 1000),
+  lat double precision not null check (lat between -90 and 90),
+  lon double precision not null check (lon between -180 and 180),
+  ubicacion_origen text,
+  eco text,
+  depto text,
+  foto text,
+  estado text not null default 'pendiente' check (estado in ('pendiente','validado','rechazado')),
+  autor uuid default auth.uid(),
+  revisor uuid,
+  revisado timestamptz,
+  geom extensions.geometry(Point,4326) generated always as (extensions.st_setsrid(extensions.st_makepoint(lon, lat), 4326)) stored
+);
+create index if not exists registros_creado_idx on public.registros (creado desc);
+create index if not exists registros_geom_idx on public.registros using gist (geom);
+
+-- Técnicos habilitados para validar
+create table if not exists public.tecnicos (
+  user_id uuid primary key references auth.users on delete cascade,
+  nombre text
+);
+
+create or replace function public.es_tecnico() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.tecnicos where user_id = auth.uid());
+$$;
+grant execute on function public.es_tecnico() to anon, authenticated;
+
+-- Permisos (Row Level Security)
+alter table public.registros enable row level security;
+alter table public.tecnicos enable row level security;
+
+drop policy if exists "cualquiera registra" on public.registros;
+create policy "cualquiera registra" on public.registros
+  for insert to anon, authenticated
+  with check (estado = 'pendiente' and revisor is null and revisado is null);
+
+drop policy if exists "tecnicos leen todo" on public.registros;
+create policy "tecnicos leen todo" on public.registros
+  for select to authenticated using (public.es_tecnico());
+
+drop policy if exists "tecnicos validan" on public.registros;
+create policy "tecnicos validan" on public.registros
+  for update to authenticated using (public.es_tecnico()) with check (public.es_tecnico());
+
+-- Vista pública: las especies protegidas se muestran con la ubicación redondeada
+-- (unos 10 km). El punto exacto solo lo leen los técnicos desde la tabla.
+create or replace view public.registros_publicos as
+select id, creado, fecha, especie, comun, grupo, origen, cat, flags, protegida,
+       tipo, cantidad, eco, depto, estado, foto,
+       case when protegida then null else nota end as nota,
+       case when protegida then round(lat::numeric, 1)::double precision else lat end as lat,
+       case when protegida then round(lon::numeric, 1)::double precision else lon end as lon
+from public.registros
+where estado <> 'rechazado';
+grant select on public.registros_publicos to anon, authenticated;
+
+-- Fotos de los registros (la app les quita los datos de ubicación antes de subirlas)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('fotos', 'fotos', true, 5242880, array['image/jpeg'])
+on conflict (id) do nothing;
+
+drop policy if exists "subir fotos de registros" on storage.objects;
+create policy "subir fotos de registros" on storage.objects
+  for insert to anon, authenticated with check (bucket_id = 'fotos');
+
+-- Para habilitar a un técnico: que entre una vez a la app con su correo y después
+-- correr esto con su correo:
+-- insert into public.tecnicos (user_id, nombre)
+-- select id, 'Nombre Apellido' from auth.users where email = 'correo@ejemplo.com';
