@@ -1,0 +1,42 @@
+{
+  "Esteros del Iberá": {
+    "resumen": "Gran sistema de esteros, bañados, lagunas y embalsados (islas flotantes de vegetación) que se alimenta sobre todo del agua de lluvia. Es uno de los humedales de agua dulce más grandes de Sudamérica y el corazón de la provincia.",
+    "paisaje": "Lagunas como la Iberá, Galarza y Luna; pajonales y juncales; embalsados; isletas de monte; lomadas arenosas en los bordes.",
+    "fauna": ["Panthera onca", "Blastocerus dichotomus", "Caiman latirostris", "Caiman yacare", "Hydrochoerus hydrochaeris", "Lontra longicaudis", "Myrmecophaga tridactyla", "Alectrurus risora", "Platalea ajaja", "Jabiru mycteria", "Eunectes notaeus"],
+    "areas": "Parque Nacional Iberá, Parque y Reserva Natural Iberá (provincial) y sitio Ramsar Lagunas y Esteros del Iberá.",
+    "amenazas": "Incendios (en 2022 se quemó una superficie muy grande), forestaciones y arroceras en los bordes, canalizaciones y especies invasoras como el jabalí y el ciervo axis.",
+    "dato": "Es el lugar de Argentina con más especies reintroducidas: oso hormiguero, venado de las pampas, pecarí, tapir, guacamayo rojo, muitú, nutria gigante y yaguareté."
+  },
+  "Campos y Malezales": {
+    "resumen": "Pastizales del noreste de la provincia, sobre lomadas de suelo rojo y bajos que se anegan con las lluvias (los malezales). Es una de las regiones de pastizal más ricas en aves de la Argentina.",
+    "paisaje": "Pastizales altos, malezales anegables, isletas de monte y selvas en galería a lo largo de los arroyos que bajan al Uruguay.",
+    "fauna": ["Xanthopsar flavus", "Anthus nattereri", "Xolmis dominicanus", "Sporophila palustris", "Sporophila cinnamomea", "Culicivora caudacuta", "Rhea americana", "Chrysocyon brachyurus", "Ozotoceros bezoarticus"],
+    "areas": "Tiene muy pocas áreas protegidas; gran parte de los pastizales están en campos privados.",
+    "amenazas": "El reemplazo de pastizales por forestaciones de pinos y eucaliptos, que avanzó mucho en las últimas décadas, y la captura de aves para jaula.",
+    "dato": "Aquí viven varias de las aves de pastizal más amenazadas del país, como el tordo amarillo y la cachirla dorada."
+  },
+  "Espinal": {
+    "resumen": "Región del sur de la provincia con bosques bajos y abiertos de algarrobos y ñandubay, palmares de yatay y pastizales. Es la zona más ganadera de Corrientes.",
+    "paisaje": "Montes de ñandubay y algarrobo, palmares de yatay, pastizales, arroyos y cañadas que desaguan al Uruguay, al Miriñay y al Corriente.",
+    "fauna": ["Lycalopex gymnocercus", "Rhea americana", "Salvator merianae", "Leopardus geoffroyi", "Euphractus sexcinctus", "Athene cunicularia", "Myiopsitta monachus", "Axis axis"],
+    "areas": "Casi no tiene áreas protegidas públicas; buena parte de la conservación depende de los establecimientos rurales.",
+    "amenazas": "Desmonte, avance agrícola, sobrepastoreo e invasoras. El ciervo axis se introdujo en el departamento Sauce y se expandió desde ahí.",
+    "dato": "Los palmares de yatay del sur de Corrientes son un ambiente poco común y con muy poca protección."
+  },
+  "Delta e Islas del Paraná": {
+    "resumen": "Islas y valles de inundación de los grandes ríos. Su vida depende de los pulsos de crecida y bajante del Paraná.",
+    "paisaje": "Islas con bosques ribereños de sauce criollo, aliso de río y ceibo; pajonales; lagunas y riachos que se llenan y vacían con el río.",
+    "fauna": ["Salminus brasiliensis", "Pseudoplatystoma coruscans", "Prochilodus lineatus", "Piaractus mesopotamicus", "Lontra longicaudis", "Hydrochoerus hydrochaeris", "Phalacrocorax brasilianus", "Megaceryle torquata", "Limnoperna fortunei"],
+    "areas": "Hay reservas provinciales y municipales sobre el Paraná; la protección todavía es escasa.",
+    "amenazas": "Incendios de islas en épocas de bajante, pesca excesiva, cambios en el régimen del río por represas aguas arriba e invasoras como el mejillón dorado.",
+    "dato": "El dorado, Monumento Natural de Corrientes, usa estos ríos para sus migraciones reproductivas."
+  },
+  "Chaco Húmedo": {
+    "resumen": "Franja del noroeste de la provincia, sobre el Paraná, con bosques, palmares, sabanas y bañados típicos del Chaco oriental. Es la región más pequeña y la más urbanizada, porque incluye a la capital.",
+    "paisaje": "Bosques de ribera y de albardón, palmares, sabanas con isletas de monte, bañados y riachos.",
+    "fauna": ["Alouatta caraya", "Nasua nasua", "Mazama gouazoubira", "Didelphis albiventris", "Procyon cancrivorus", "Ramphastos toco", "Paroaria coronata", "Bothrops diporus"],
+    "areas": "El Parque Nacional Mburucuyá queda muy cerca, en la transición hacia los esteros.",
+    "amenazas": "Crecimiento urbano de Corrientes y alrededores, rellenos de bañados, caza y atropellamientos en rutas.",
+    "dato": "Es una de las regiones donde más se ve al mono carayá, Monumento Natural de Corrientes."
+  }
+}
