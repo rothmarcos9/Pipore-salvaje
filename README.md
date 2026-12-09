@@ -2,6 +2,8 @@
 
 *Pypore* significa "huella" en guaraní.
 
+**App:** https://rothmarcos9.github.io/Pipore-salvaje/
+
 Prototipo de app para registrar fauna silvestre en la provincia de Corrientes.
 Se pensó para presentar a la Dirección de Parques y Reservas.
 
@@ -29,7 +31,7 @@ Sin servidor, la app funciona en modo demostración: guarda los registros solo e
 1. Crear una cuenta gratis en [supabase.com](https://supabase.com) y un proyecto nuevo, con región São Paulo.
 2. En **SQL Editor**, pegar el contenido de `supabase/esquema.sql` y ejecutarlo.
 3. En **Project Settings → API**, copiar la *Project URL* y la clave *anon public* en `config.js`.
-4. En **Authentication → URL Configuration**, poner la dirección de la app como *Site URL*. La dirección es `https://rothmarcos9.github.io/pipore-salvaje/`.
+4. En **Authentication → URL Configuration**, poner la dirección de la app como *Site URL*. La dirección es `https://rothmarcos9.github.io/Pipore-salvaje/`.
 5. Para habilitar a un técnico: la persona entra una vez a la app con su correo, desde el botón del encabezado. Después se ejecuta la consulta que está al final de `esquema.sql`.
 
 Los registros quedan en la tabla `registros`. La columna `geom` está en EPSG:4326 y se puede abrir directo desde QGIS con una conexión PostGIS.
