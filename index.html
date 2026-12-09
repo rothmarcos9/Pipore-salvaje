@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Piporé Salvaje</title>
 <meta name="description" content="Piporé Salvaje: registro de fauna silvestre de la provincia de Corrientes: foto, ubicación GPS, ecorregión y estado de conservación.">
-<meta name="theme-color" content="#0f5a3a">
+<meta name="theme-color" content="#5a3815">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -26,14 +26,14 @@
 .res .tag{align-self:center}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 .gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-header{background:var(--g);color:var(--gi);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:0}
+header{background:linear-gradient(90deg,rgb(30 18 8/.45),rgb(30 18 8/0) 65%),linear-gradient(180deg,rgb(30 18 8/.30),rgb(30 18 8/.62)),url('jaguar.svg') 0 0/260px 260px,#c98f3e;color:#fff;text-shadow:0 1px 3px rgb(0 0 0/.55);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:0}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
 h1{font:700 clamp(32px,5vw,46px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0}
 .sub{margin:2px 0 0;font-size:15px;opacity:.9}
 .role{font-size:14px;border:1px solid currentColor;border-radius:99px;padding:3px 10px;white-space:nowrap}
 nav{display:flex;gap:4px;max-width:1240px;margin:14px auto 0}
-nav button{font:600 18px "Barlow Condensed",sans-serif;background:transparent;color:var(--gi);border:0;padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer;opacity:.85;min-height:44px}
-nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+nav button{font:600 18px "Barlow Condensed",sans-serif;background:rgb(30 18 8/.35);color:#fff;border:0;padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer;opacity:.85;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1;text-shadow:none}
 main{max-width:1240px;margin:0 auto;padding-block:20px 48px}
 .reg{display:grid;gap:20px}
 @media(min-width:900px){.reg{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.mapbox{position:sticky;top:12px}}
@@ -111,7 +111,7 @@ svg .fz{r:calc(10px*var(--dot,1))}
 .zoom button{font:600 16px Barlow,sans-serif;min-width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .legend em{color:var(--mut);font-style:normal}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:p 1.6s ease-out infinite}@keyframes p{from{r:calc(4px*var(--dot,1));opacity:.8}to{r:calc(16px*var(--dot,1));opacity:0}}}
-.role{background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer;min-height:32px}
+.role{background:rgb(30 18 8/.45);color:inherit;font:inherit;font-size:14px;cursor:pointer;min-height:32px}
 .hdr-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #instalar{background:var(--sun);color:#222;border:0;border-radius:99px;padding:5px 12px;font:600 14px Barlow,sans-serif;cursor:pointer;min-height:32px}
 dialog{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg);color:var(--ink);max-width:min(420px,92vw)}
