@@ -24,12 +24,15 @@ create table if not exists public.registros (
   eco text,
   depto text,
   foto text,
+  sonido text,
   estado text not null default 'pendiente' check (estado in ('pendiente','validado','rechazado')),
   autor uuid default auth.uid(),
   revisor uuid,
   revisado timestamptz,
   geom extensions.geometry(Point,4326) generated always as (extensions.st_setsrid(extensions.st_makepoint(lon, lat), 4326)) stored
 );
+-- Para bases creadas con una versión anterior del esquema:
+alter table public.registros add column if not exists sonido text;
 create index if not exists registros_creado_idx on public.registros (creado desc);
 create index if not exists registros_geom_idx on public.registros using gist (geom);
 
@@ -69,7 +72,8 @@ select id, creado, fecha, especie, comun, grupo, origen, cat, flags, protegida,
        tipo, cantidad, eco, depto, estado, foto,
        case when protegida then null else nota end as nota,
        case when protegida then round(lat::numeric, 1)::double precision else lat end as lat,
-       case when protegida then round(lon::numeric, 1)::double precision else lon end as lon
+       case when protegida then round(lon::numeric, 1)::double precision else lon end as lon,
+       sonido
 from public.registros
 where estado <> 'rechazado';
 grant select on public.registros_publicos to anon, authenticated;
@@ -82,6 +86,16 @@ on conflict (id) do nothing;
 drop policy if exists "subir fotos de registros" on storage.objects;
 create policy "subir fotos de registros" on storage.objects
   for insert to anon, authenticated with check (bucket_id = 'fotos');
+
+-- Sonidos de los registros (cantos y llamadas, hasta 1 minuto)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('sonidos', 'sonidos', true, 10485760,
+        array['audio/webm','audio/mp4','audio/ogg','audio/mpeg','audio/wav','audio/x-wav','audio/aac','audio/x-m4a'])
+on conflict (id) do nothing;
+
+drop policy if exists "subir sonidos de registros" on storage.objects;
+create policy "subir sonidos de registros" on storage.objects
+  for insert to anon, authenticated with check (bucket_id = 'sonidos');
 
 -- Para habilitar a un técnico: que entre una vez a la app con su correo y después
 -- correr esto con su correo:

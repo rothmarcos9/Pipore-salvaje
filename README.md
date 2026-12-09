@@ -9,7 +9,7 @@ Se pensó para presentar a la Dirección de Parques y Reservas.
 
 Cada registro lleva:
 
-- una foto,
+- una foto, una grabación de sonido o las dos,
 - la ubicación tomada del GPS del celular,
 - la ecorregión y el departamento,
 - la especie, con su estado de conservación y su origen (nativa, exótica o exótica invasora).
@@ -18,6 +18,7 @@ La app se instala en el celular y funciona sin internet. Los registros que se ha
 
 ## Qué incluye
 
+- **Registro por sonido:** se graba hasta un minuto de canto o llamada (aves, ranas, carayá) o se elige un audio ya grabado. La app muestra el espectrograma y el técnico lo escucha al validar. Los audios se guardan en el depósito `sonidos` de Supabase.
 - **915 especies de Corrientes:** aves, peces, mamíferos, reptiles, anfibios e invasoras. Traen la categoría nacional de conservación, las especies Monumento Natural y avisos para las especies venenosas.
 - **Mapa oficial:** límite provincial, departamentos y localidades del IGN. Ecorregiones, ríos y áreas protegidas del Ministerio de Ambiente de la Nación (IDE Ambiental).
 - **Fotos de referencia de 115 especies** tomadas de iNaturalist. Tienen licencia Creative Commons y el crédito de cada autor está en `fotos.json`.
@@ -46,6 +47,6 @@ Los registros quedan en la tabla `registros`. La columna `geom` está en EPSG:43
 | `species.json` | Listado de especies |
 | `capas.json` | Capas del mapa, simplificadas a unos 200 m |
 | `fotos/`, `fotos.json` | Fotos de referencia y sus créditos |
-| `supabase/esquema.sql` | Tablas, permisos y almacenamiento de fotos |
+| `supabase/esquema.sql` | Tablas, permisos y almacenamiento de fotos y sonidos |
 
 Después de cambiar cualquier archivo, hay que subir la versión en `sw.js` (`ps-v1` → `ps-v2`). Si no se cambia, los celulares no se actualizan.
