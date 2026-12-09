@@ -1,42 +1,102 @@
 {
   "Esteros del Iberá": {
-    "resumen": "Gran sistema de esteros, bañados, lagunas y embalsados (islas flotantes de vegetación) que se alimenta sobre todo del agua de lluvia. Es uno de los humedales de agua dulce más grandes de Sudamérica y el corazón de la provincia.",
+    "resumen": "Gran sistema de lagunas, esteros y bañados de poca profundidad, con embalsados (islas flotantes de vegetación). Es uno de los mayores reservorios de agua dulce del mundo y el corazón de la provincia.",
     "paisaje": "Lagunas como la Iberá, Galarza y Luna; pajonales y juncales; embalsados; isletas de monte; lomadas arenosas en los bordes.",
-    "fauna": ["Panthera onca", "Blastocerus dichotomus", "Caiman latirostris", "Caiman yacare", "Hydrochoerus hydrochaeris", "Lontra longicaudis", "Myrmecophaga tridactyla", "Alectrurus risora", "Platalea ajaja", "Jabiru mycteria", "Eunectes notaeus"],
-    "areas": "Parque Nacional Iberá, Parque y Reserva Natural Iberá (provincial) y sitio Ramsar Lagunas y Esteros del Iberá.",
+    "fauna": [
+      "Panthera onca",
+      "Blastocerus dichotomus",
+      "Caiman latirostris",
+      "Caiman yacare",
+      "Hydrochoerus hydrochaeris",
+      "Lontra longicaudis",
+      "Myrmecophaga tridactyla",
+      "Alectrurus risora",
+      "Platalea ajaja",
+      "Jabiru mycteria",
+      "Eunectes notaeus"
+    ],
+    "areas": "Parque Nacional Iberá y Parque Nacional Mburucuyá, además del Parque y Reserva Natural Iberá (provincial) y el sitio Ramsar Lagunas y Esteros del Iberá.",
     "amenazas": "Incendios (en 2022 se quemó una superficie muy grande), forestaciones y arroceras en los bordes, canalizaciones y especies invasoras como el jabalí y el ciervo axis.",
-    "dato": "Es el lugar de Argentina con más especies reintroducidas: oso hormiguero, venado de las pampas, pecarí, tapir, guacamayo rojo, muitú, nutria gigante y yaguareté."
+    "dato": "Es el lugar de Argentina con más especies reintroducidas: oso hormiguero, venado de las pampas, pecarí, tapir, guacamayo rojo, muitú, nutria gigante y yaguareté.",
+    "nacional": "Ocupa unas 3,9 millones de hectáreas. Recibe alrededor de 1.500 mm de lluvia por año: parte del agua vuelve a la atmósfera y parte sale hacia el Paraná por el río Corriente, el único desagüe del sistema. Sus lagunas y esteros son el rastro de un antiguo paso del río Paraná, hace unos 8.000 años.",
+    "fuente": "https://www.argentina.gob.ar/parquesnacionales/ecorregiones/esteros-del-ibera"
   },
   "Campos y Malezales": {
-    "resumen": "Pastizales del noreste de la provincia, sobre lomadas de suelo rojo y bajos que se anegan con las lluvias (los malezales). Es una de las regiones de pastizal más ricas en aves de la Argentina.",
-    "paisaje": "Pastizales altos, malezales anegables, isletas de monte y selvas en galería a lo largo de los arroyos que bajan al Uruguay.",
-    "fauna": ["Xanthopsar flavus", "Anthus nattereri", "Xolmis dominicanus", "Sporophila palustris", "Sporophila cinnamomea", "Culicivora caudacuta", "Rhea americana", "Chrysocyon brachyurus", "Ozotoceros bezoarticus"],
-    "areas": "Tiene muy pocas áreas protegidas; gran parte de los pastizales están en campos privados.",
+    "resumen": "Pastizales y pajonales del este de Corrientes y el sur de Misiones, con clima subtropical húmedo. Une la Selva Paranaense con los bosques del Espinal y es una de las regiones de pastizal más ricas en aves de la Argentina.",
+    "paisaje": "Pastizales de paisaje bastante uniforme, con malezales que se anegan, isletas de monte llamadas mogotes y selva en galería a lo largo de los arroyos. Entre los pastos se destacan la flechilla, el espartillo amargo, la paja colorada y el pasto jesuita.",
+    "fauna": [
+      "Xanthopsar flavus",
+      "Anthus nattereri",
+      "Xolmis dominicanus",
+      "Sporophila palustris",
+      "Sporophila cinnamomea",
+      "Culicivora caudacuta",
+      "Rhea americana",
+      "Chrysocyon brachyurus",
+      "Ozotoceros bezoarticus"
+    ],
+    "areas": "El área nacional que la protege, la Reserva Natural Silvestre Parque Federal Campo San Juan, está en Misiones. En Corrientes casi no tiene áreas protegidas: la mayor parte de los pastizales está en campos privados.",
     "amenazas": "El reemplazo de pastizales por forestaciones de pinos y eucaliptos, que avanzó mucho en las últimas décadas, y la captura de aves para jaula.",
-    "dato": "Aquí viven varias de las aves de pastizal más amenazadas del país, como el tordo amarillo y la cachirla dorada."
+    "dato": "Aquí viven varias de las aves de pastizal más amenazadas del país, como el tordo amarillo y la cachirla dorada.",
+    "nacional": "Abarca unas 2,7 millones de hectáreas de pastizales y pajonales.",
+    "fuente": "https://www.argentina.gob.ar/parquesnacionales/ecorregiones/campos-y-malezales"
   },
   "Espinal": {
-    "resumen": "Región del sur de la provincia con bosques bajos y abiertos de algarrobos y ñandubay, palmares de yatay y pastizales. Es la zona más ganadera de Corrientes.",
+    "resumen": "Bosques bajos de espinas, sabanas, pastizales y palmares en el sur de la provincia, donde predominan los algarrobos y el ñandubay. Es la zona más ganadera de Corrientes.",
     "paisaje": "Montes de ñandubay y algarrobo, palmares de yatay, pastizales, arroyos y cañadas que desaguan al Uruguay, al Miriñay y al Corriente.",
-    "fauna": ["Lycalopex gymnocercus", "Rhea americana", "Salvator merianae", "Leopardus geoffroyi", "Euphractus sexcinctus", "Athene cunicularia", "Myiopsitta monachus", "Axis axis"],
-    "areas": "Casi no tiene áreas protegidas públicas; buena parte de la conservación depende de los establecimientos rurales.",
+    "fauna": [
+      "Lycalopex gymnocercus",
+      "Rhea americana",
+      "Salvator merianae",
+      "Leopardus geoffroyi",
+      "Euphractus sexcinctus",
+      "Athene cunicularia",
+      "Myiopsitta monachus",
+      "Axis axis"
+    ],
+    "areas": "Los parques nacionales que la protegen (como El Palmar, en Entre Ríos) están fuera de Corrientes. En la provincia casi no tiene áreas protegidas públicas.",
     "amenazas": "Desmonte, avance agrícola, sobrepastoreo e invasoras. El ciervo axis se introdujo en el departamento Sauce y se expandió desde ahí.",
-    "dato": "Los palmares de yatay del sur de Corrientes son un ambiente poco común y con muy poca protección."
+    "dato": "Los palmares de yatay del sur de Corrientes son un ambiente poco común y con muy poca protección.",
+    "nacional": "Es una ecorregión enorme, de casi 30 millones de hectáreas, que forma una herradura de bosques alrededor de la llanura pampeana: va desde la Mesopotamia, cálida y húmeda, hasta el centro de La Pampa y el sur de Buenos Aires, más secos. Su relieve es de llanuras levemente onduladas.",
+    "fuente": "https://www.argentina.gob.ar/parquesnacionales/ecorregiones/espinal"
   },
   "Delta e Islas del Paraná": {
     "resumen": "Islas y valles de inundación de los grandes ríos. Su vida depende de los pulsos de crecida y bajante del Paraná.",
     "paisaje": "Islas con bosques ribereños de sauce criollo, aliso de río y ceibo; pajonales; lagunas y riachos que se llenan y vacían con el río.",
-    "fauna": ["Salminus brasiliensis", "Pseudoplatystoma coruscans", "Prochilodus lineatus", "Piaractus mesopotamicus", "Lontra longicaudis", "Hydrochoerus hydrochaeris", "Phalacrocorax brasilianus", "Megaceryle torquata", "Limnoperna fortunei"],
-    "areas": "Hay reservas provinciales y municipales sobre el Paraná; la protección todavía es escasa.",
+    "fauna": [
+      "Salminus brasiliensis",
+      "Pseudoplatystoma coruscans",
+      "Prochilodus lineatus",
+      "Piaractus mesopotamicus",
+      "Lontra longicaudis",
+      "Hydrochoerus hydrochaeris",
+      "Phalacrocorax brasilianus",
+      "Megaceryle torquata",
+      "Limnoperna fortunei"
+    ],
+    "areas": "Los parques nacionales que la protegen (Ciervo de los Pantanos, Pre-Delta, Islas de Santa Fe y Laguna El Palmar) están fuera de Corrientes. En la provincia hay reservas provinciales y municipales sobre el Paraná.",
     "amenazas": "Incendios de islas en épocas de bajante, pesca excesiva, cambios en el régimen del río por represas aguas arriba e invasoras como el mejillón dorado.",
-    "dato": "El dorado, Monumento Natural de Corrientes, usa estos ríos para sus migraciones reproductivas."
+    "dato": "El dorado, Monumento Natural de Corrientes, usa estos ríos para sus migraciones reproductivas.",
+    "nacional": "Abarca unas 5,6 millones de hectáreas de humedales en el delta y las islas de los ríos Paraná y Paraguay. Funciona como un corredor biológico: por el río llegan hacia el sur especies del Chaco y de la Selva Paranaense, y el agua suaviza las temperaturas.",
+    "fuente": "https://www.argentina.gob.ar/parquesnacionales/ecorregiones/delta-e-islas-del-parana"
   },
   "Chaco Húmedo": {
-    "resumen": "Franja del noroeste de la provincia, sobre el Paraná, con bosques, palmares, sabanas y bañados típicos del Chaco oriental. Es la región más pequeña y la más urbanizada, porque incluye a la capital.",
+    "resumen": "Franja del noroeste de la provincia sobre el Paraná, con bosques cerrados, sabanas con palmeras, cañadas, esteros y lagunas. En Corrientes es la región más pequeña y la más urbanizada, porque incluye a la capital.",
     "paisaje": "Bosques de ribera y de albardón, palmares, sabanas con isletas de monte, bañados y riachos.",
-    "fauna": ["Alouatta caraya", "Nasua nasua", "Mazama gouazoubira", "Didelphis albiventris", "Procyon cancrivorus", "Ramphastos toco", "Paroaria coronata", "Bothrops diporus"],
-    "areas": "El Parque Nacional Mburucuyá queda muy cerca, en la transición hacia los esteros.",
+    "fauna": [
+      "Alouatta caraya",
+      "Nasua nasua",
+      "Mazama gouazoubira",
+      "Didelphis albiventris",
+      "Procyon cancrivorus",
+      "Ramphastos toco",
+      "Paroaria coronata",
+      "Bothrops diporus"
+    ],
+    "areas": "Los parques nacionales que la protegen (Chaco, Río Pilcomayo, Laguna El Palmar y la reserva Colonia Benítez) están en Chaco y Formosa. En Corrientes no hay áreas nacionales dentro de esta ecorregión.",
     "amenazas": "Crecimiento urbano de Corrientes y alrededores, rellenos de bañados, caza y atropellamientos en rutas.",
-    "dato": "Es una de las regiones donde más se ve al mono carayá, Monumento Natural de Corrientes."
+    "dato": "Es una de las regiones donde más se ve al mono carayá, Monumento Natural de Corrientes.",
+    "nacional": "Ocupa unas 11,9 millones de hectáreas a lo largo de los ríos Paraná y Paraguay, con lluvias de hasta 1.200 mm por año. Parques Nacionales destaca su fauna de boas, yacarés, monos, corzuelas, carpinchos, pecaríes y aves acuáticas.",
+    "fuente": "https://www.argentina.gob.ar/parquesnacionales/ecorregiones/chaco-humedo"
   }
 }
