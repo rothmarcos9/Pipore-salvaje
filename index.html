@@ -18,10 +18,11 @@
    COLOUR white ground, park green, water blue, alert red, jacana yellow
    TYPE Barlow Condensed (park signage) + Barlow
    LAYOUT laptop: map left, form steps right; phone: photo, map, species, details */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1914);--ink:light-dark(#13261d,#e6efe9);--mut:light-dark(#596a61,#9db0a5);--line:light-dark(#dbe4de,#26372e);--pan:light-dark(#f2f6f3,#15241c);--g:light-dark(#0f5a3a,#5cc08c);--gi:light-dark(#fff,#0e1914);--w:light-dark(#2b7bb9,#62ade8);--red:light-dark(#c8102e,#ff6476);--sun:#f2b705;
---e1:light-dark(#bfe0d6,#1f4a40);--e2:light-dark(#d3dca6,#3b4424);--e3:light-dark(#ebe6a6,#4a4722);--e4:light-dark(#ecd3a6,#4d3d22);--e5:light-dark(#a9cbe6,#1d3f5c);--land:light-dark(#f7f6f0,#18241e)}
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#14110d);--ink:light-dark(#2a1d12,#efe7db);--mut:light-dark(#6e5f50,#b5a693);--line:light-dark(#e6dccd,#382e23);--pan:light-dark(#f7f1e6,#1f1a14);--g:light-dark(#8a4b17,#e3a862);--park:light-dark(#2f6a35,#86cf8f);--tx:light-dark(rgb(52 48 24/.42),rgb(235 228 200/.22));--out:light-dark(#e7e0cf,#1b1813);--gi:light-dark(#fff,#1a120a);--w:light-dark(#3a7fae,#5ea9da);--red:light-dark(#c8102e,#ff6476);--sun:#f2b705;
+--e1:light-dark(#a9cfac,#2b4733);--e2:light-dark(#8fb077,#34462a);--e3:light-dark(#ddd393,#4b4729);--e4:light-dark(#d2b986,#4c3f2c);--e5:light-dark(#a4cbc2,#274744);--land:light-dark(#f2ecdc,#211d16)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+input,progress{accent-color:var(--g)}
 [hidden]{display:none!important}
 .res .tag{align-self:center}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -96,10 +97,10 @@ textarea{min-height:70px;resize:vertical}
 .stats b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif}
 .mapview{display:grid;gap:16px}
 @media(min-width:900px){.mapview{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
-svg.map{aspect-ratio:1/1;cursor:crosshair;background:light-dark(#eef4f7,#10202a);border-radius:10px}
+svg.map{aspect-ratio:1/1;cursor:crosshair;background:var(--out);border-radius:10px}
 svg text{paint-order:stroke;stroke:var(--bg);stroke-width:calc(3px*var(--dot,1));font:500 var(--fs,9px) Barlow,sans-serif;fill:var(--ink);pointer-events:none}
 svg text.dl{fill:var(--mut);font-style:italic}
-svg text.al{fill:var(--g);font-weight:600}
+svg text.al{fill:var(--park);font-weight:600}
 svg .town{r:calc(1.7px*var(--dot,1));fill:var(--ink)}
 svg .pin{r:calc(5px*var(--dot,1))}
 svg .rd{r:calc(4.5px*var(--dot,1))}
@@ -236,8 +237,10 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
 var PTS_OK=false;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ECO=[{n:'Esteros del Iberá',c:'var(--e1)'},{n:'Chaco Húmedo',c:'var(--e2)'},{n:'Campos y Malezales',c:'var(--e3)'},{n:'Espinal',c:'var(--e4)'},{n:'Delta e Islas del Paraná',c:'var(--e5)'}];
-const ecoColor=n=>(ECO.find(e=>e.n===n)||{c:'var(--pan)'}).c;
+const ECO=[{n:'Esteros del Iberá',c:'var(--e1)',t:'ba'},{n:'Chaco Húmedo',c:'var(--e2)',t:'mo'},{n:'Campos y Malezales',c:'var(--e3)',t:'pa'},{n:'Espinal',c:'var(--e4)',t:'es'},{n:'Delta e Islas del Paraná',c:'var(--e5)',t:'de'}];
+// Texturas cartográficas: bañado, monte, pastizal, espinal, islas
+const PAT=id=>{const k='stroke="var(--tx)" stroke-width=".32" fill="none" stroke-linecap="round"',f='fill="var(--tx)"';const t=(x,y)=>`<path d="M${x-1.4} ${y}h2.8M${x} ${y}v-2M${x-.9} ${y}l-.5-1.5M${x+.9} ${y}l.5-1.5" ${k}/>`;const g=(x,y)=>`<path d="M${x-.7} ${y}l-.4-1.3M${x} ${y}v-1.6M${x+.7} ${y}l.4-1.3" ${k}/>`;const tr=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" ${f}/><path d="M${x} ${y+r}v${r*.8}" ${k}/>`;return `<defs><pattern id="t${id}ba" width="14" height="9" patternUnits="userSpaceOnUse">${t(3.5,3.5)}${t(10.5,8)}</pattern><pattern id="t${id}pa" width="10" height="7" patternUnits="userSpaceOnUse">${g(2.5,3)}${g(7.5,6.5)}</pattern><pattern id="t${id}mo" width="6" height="6" patternUnits="userSpaceOnUse">${tr(1.5,1.5,1.05)}${tr(4.5,4.5,1.05)}</pattern><pattern id="t${id}es" width="12" height="10" patternUnits="userSpaceOnUse">${tr(3,3,.8)}${tr(9,8,.8)}<circle cx="8.5" cy="2.5" r=".25" ${f}/><circle cx="3" cy="8" r=".25" ${f}/></pattern><pattern id="t${id}de" width="10" height="5" patternUnits="userSpaceOnUse"><path d="M0 2.5q2.5-1.6 5 0t5 0" ${k}/></pattern></defs>`};
+const ecoColor=n=>(ECO.find(e=>e.n===n)||{c:'var(--pan)'}).c;const ecoTex=n=>(ECO.find(e=>e.n===n)||{}).t;
 let CAP=null;const K=Math.cos(29*Math.PI/180);let B=[-59.712,-30.73,-55.62,-27.254];
 const px=(lo,la)=>[+((lo-B[0])*K*100).toFixed(2),+((B[3]-la)*100).toFixed(2)];
 const W0=()=>(B[2]-B[0])*K*100,H0=()=>(B[3]-B[1])*100;
@@ -261,22 +264,22 @@ function baseMap(svg,id){
  svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vb:{...st.vb},moved:false,t:e.target};svg.setPointerCapture(e.pointerId)});
  svg.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6)drag.moved=true;if(!drag.moved)return;const r=svg.getBoundingClientRect(),s=Math.max(st.vb.w/r.width,st.vb.h/r.height);st.vb.x=drag.vb.x-dx*s;st.vb.y=drag.vb.y-dy*s;apply(st)});
  svg.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const m=drag.t&&drag.t.closest&&drag.t.closest('[data-i]');if(m&&svg.onmark)svg.onmark(+m.dataset.i);else if(svg.onpick){const q=toUser(e.clientX,e.clientY);svg.onpick(B[0]+q.x/(K*100),B[3]-q.y/100)}}drag=null});
- svg.innerHTML=`<g class="layers"></g><g class="labels"></g><g id="pts${id}"></g>`;apply(st);draw(id)}
+ svg.innerHTML=PAT(id)+`<g class="layers"></g><g class="labels"></g><g id="pts${id}"></g>`;apply(st);draw(id)}
 function zoomAt(st,f,cx,cy){const w=Math.min(W0()+16,Math.max(12,st.vb.w*f)),h=w*(st.vb.h/st.vb.w);st.vb={x:cx-(cx-st.vb.x)*(w/st.vb.w),y:cy-(cy-st.vb.y)*(h/st.vb.h),w,h}}
 function apply(st){const v=st.vb;st.svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);st.svg.style.setProperty('--fs',(9*v.w/(W0()+16)).toFixed(3)+'px');st.svg.style.setProperty('--dot',(v.w/(W0()+16)).toFixed(4));labels(st);if(st.svg.id==='bigmap'&&PTS_OK)drawPts()}
 function draw(id){const st=MAPS[id];if(!CAP){st.svg.querySelector('.layers').innerHTML=`<text x="${W0()/2}" y="${H0()/2}" text-anchor="middle">Cargando mapa oficial…</text>`;return}
  const P=[],L=st.lay;
  P.push(`<path d="${dPath(CAP.prov)}" fill="var(--land)" stroke="none"/>`);
- if(L.eco)for(const[n,g]of CAP.eco)P.push(`<path d="${dPath(g)}" fill="${ecoColor(n)}" stroke="none"><title>${esc(n)}</title></path>`);
+ if(L.eco)for(const[n,g]of CAP.eco){const d=dPath(g),t=ecoTex(n);P.push(`<path d="${d}" fill="${ecoColor(n)}" stroke="none"><title>${esc(n)}</title></path>`);if(t)P.push(`<path d="${d}" fill="url(#t${id}${t})" stroke="none" pointer-events="none"/>`)}
  for(const[n,g]of CAP.agua)P.push(`<path d="${dPath(g)}" fill="var(--w)" fill-opacity=".55" stroke="none"><title>${esc(n)}</title></path>`);
  for(const[n,g]of CAP.rioarea||[])P.push(`<path d="${dPath(g)}" fill="var(--w)" fill-opacity=".7" stroke="none"><title>${esc(n)}</title></path>`);
  for(const[n,g,k]of CAP.rios)P.push(`<path d="${dPath(g)}" fill="none" stroke="var(--w)" stroke-width="${k==='r'?1.4:.6}" vector-effect="non-scaling-stroke" stroke-opacity="${k==='r'?.9:.55}" stroke-linejoin="round"><title>${esc(n)}</title></path>`);
  if(L.dep)for(const[n,g]of CAP.dep)P.push(`<path d="${dPath(g)}" fill="none" stroke="var(--ink)" stroke-opacity=".35" stroke-width=".8" vector-effect="non-scaling-stroke"/>`);
- if(L.ap){for(const[n,g]of CAP.ramsar)P.push(`<path d="${dPath(g)}" fill="none" stroke="var(--g)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"><title>Sitio Ramsar ${esc(n)}</title></path>`);
-  for(const[n,c,g]of CAP.ap)P.push(`<path d="${dPath(g)}" fill="var(--g)" fill-opacity=".18" stroke="var(--g)" stroke-width="1.6" vector-effect="non-scaling-stroke"><title>${esc(c)} ${esc(n)}</title></path>`)}
+ if(L.ap){for(const[n,g]of CAP.ramsar)P.push(`<path d="${dPath(g)}" fill="none" stroke="var(--park)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"><title>Sitio Ramsar ${esc(n)}</title></path>`);
+  for(const[n,c,g]of CAP.ap)P.push(`<path d="${dPath(g)}" fill="var(--park)" fill-opacity=".18" stroke="var(--park)" stroke-width="1.6" vector-effect="non-scaling-stroke"><title>${esc(c)} ${esc(n)}</title></path>`)}
  P.push(`<path d="${dPath(CAP.prov)}" fill="none" stroke="var(--ink)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`);
  st.svg.querySelector('.layers').innerHTML=P.join('');labels(st);
- const leg=st.svg.parentNode.querySelector('.legend');if(leg)leg.innerHTML=(L.eco?CAP.eco.slice().sort((a,b)=>b[2]-a[2]).map(([n,,p])=>`<button type="button" data-eco="${esc(n)}" title="Ver ficha de ${esc(n)}"><i style="background:${ecoColor(n)}"></i>${esc(n)} <em>&nbsp;${p}%</em></button>`).join(''):'')+(L.ap?`<span><i style="background:color-mix(in srgb,var(--g) 25%,transparent);border-color:var(--g)"></i>Parque nacional</span><span><i style="border:1.5px dashed var(--g);background:transparent"></i>Sitio Ramsar</span>`:'')+(id==='b'?symLegend():'')}
+ const leg=st.svg.parentNode.querySelector('.legend');if(leg)leg.innerHTML=(L.eco?CAP.eco.slice().sort((a,b)=>b[2]-a[2]).map(([n,,p])=>`<button type="button" data-eco="${esc(n)}" title="Ver ficha de ${esc(n)}"><i style="background:${ecoColor(n)}"></i>${esc(n)} <em>&nbsp;${p}%</em></button>`).join(''):'')+(L.ap?`<span><i style="background:color-mix(in srgb,var(--park) 25%,transparent);border-color:var(--park)"></i>Parque nacional</span><span><i style="border:1.5px dashed var(--park);background:transparent"></i>Sitio Ramsar</span>`:'')+(id==='b'?symLegend():'')}
 const legend=()=>{};
 function labels(st){const g=st.svg.querySelector('.labels');if(!g||!CAP)return;const L=st.lay,k=st.vb.w/(W0()+16),P=[];
  if(L.dep)for(const[n,,c]of CAP.dep){const[x,y]=px(c[0],c[1]);P.push(`<text class="dl" x="${x}" y="${y}" text-anchor="middle">${esc(n)}</text>`)}
@@ -371,14 +374,14 @@ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.clos
 const big=$('#bigmap');baseMap(big,'b');
 const fuzz=r=>(r.protegida??threatened(r))&&!tech;
 const BU=new WeakMap();const blobURL=b=>{if(!BU.has(b))BU.set(b,URL.createObjectURL(b));return BU.get(b)};
-const dot=r=>r.origen==='Exótica invasora'?'var(--red)':threatened(r)?'#e8701a':'var(--g)';
+const dot=r=>r.origen==='Exótica invasora'?'var(--red)':threatened(r)?'#e8701a':'var(--park)';
 // --- fichas de especies y ecorregiones, marcadores del mapa
 let FICHA={},ECOINFO={},MAPREC=[],ecoSel=null,mapfilt='todos';
 const CATX={CR:'En peligro crítico: riesgo extremadamente alto de desaparecer en estado silvestre.',EN:'En peligro: riesgo muy alto de extinción en estado silvestre.',VU:'Vulnerable: riesgo alto de extinción si las amenazas continúan.',NT:'Casi amenazada: hoy no está amenazada, pero podría estarlo pronto.',LC:'Preocupación menor: no está amenazada a nivel nacional.',DD:'Datos insuficientes: no hay información suficiente para evaluarla.',EX:'Se había extinguido en Argentina y hoy vuelve gracias a proyectos de reintroducción.',SC:'Los peces de agua dulce de la región no tienen una categorización nacional oficial.',NA:'Las especies exóticas no se categorizan porque no son nativas de la región.','?':'Su categoría todavía no está verificada en la norma oficial.'};
 const ORX={'Nativa':'Especie propia de la región.','Nativa reintroducida':'Especie nativa que había desaparecido de Corrientes y fue liberada de nuevo en proyectos de conservación.','Exótica':'Especie traída por las personas desde otras regiones del mundo.','Exótica invasora':'Especie traída de otras regiones que se expande y daña a la fauna y los ambientes nativos.'};
 const spBy=sci=>SP.find(s=>s[1]===sci);
 const kindOf=r=>r.origen==='Exótica invasora'?'inv':r.origen==='Exótica'?'exo':(r.flags||'').includes('m')?'mon':['CR','EN','VU','EX'].includes(r.cat)?'thr':'nat';
-const KIND={mon:['Monumento Natural','#f2b705'],thr:['Amenazada','#e8701a'],inv:['Exótica invasora','var(--red)'],exo:['Exótica','#7b4fa0'],nat:['Nativa','var(--g)']};
+const KIND={mon:['Monumento Natural','#f2b705'],thr:['Amenazada','#e8701a'],inv:['Exótica invasora','var(--red)'],exo:['Exótica','#7b4fa0'],nat:['Nativa','var(--park)']};
 function shape(k,x,y,s,extra){const c=KIND[k][1];
  if(k==='mon'){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?s*.6:s*1.45;d+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(2)+','+(y+rr*Math.sin(a)).toFixed(2)}return`<path class="mk" ${extra} d="${d}Z" fill="${c}" style="stroke:var(--ink)"/>`}
  if(k==='thr')return`<path class="mk" ${extra} d="M${x},${y-s*1.2}L${x+s*1.2},${y}L${x},${y+s*1.2}L${x-s*1.2},${y}Z" fill="${c}"/>`;
