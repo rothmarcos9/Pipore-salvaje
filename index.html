@@ -678,6 +678,9 @@ $('#salir').addEventListener('click',async()=>{await sb.auth.signOut();dlg.close
 // instalar como app
 let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#instalar').hidden=false});
 $('#instalar').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#instalar').hidden=true});
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// Actualización automática: si hay una versión nueva publicada, se instala y la página se recarga una vez sola
+if('serviceWorker' in navigator){let recargando=false;const habia=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!habia||recargando)return;recargando=true;location.reload()});
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const chk=()=>reg.update().catch(()=>{});setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})}).catch(()=>{}))}
 }
 </script>
