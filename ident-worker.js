@@ -9,8 +9,8 @@ self.onmessage=async({data:m})=>{
       session=await ort.InferenceSession.create(new Uint8Array(m.model),{executionProviders:['wasm'],graphOptimizationLevel:'all'});
       self.postMessage({type:'ready'});return}
     if(m.type==='run'){
-      const a=m.audio,SR=32000,W=3*SR,H=Math.round(1.5*SR),want=m.idx,best=new Float32Array(want.length),
-        starts=[];for(let s=0;s===0||s+W<=a.length+H;s+=H){starts.push(s);if(s+W>=a.length)break}
+      const a=m.audio,SR=32000,W=3*SR,want=m.idx,best=new Float32Array(want.length),
+        starts=m.starts&&m.starts.length?m.starts:[0]
       for(let k=0;k<starts.length;k++){const w=new Float32Array(W);w.set(a.subarray(starts[k],Math.min(a.length,starts[k]+W)));
         const out=await session.run({input:new ort.Tensor('float32',w,[1,W])},['predictions']);const p=out.predictions.data;
         for(let j=0;j<want.length;j++)if(p[want[j]]>best[j])best[j]=p[want[j]];

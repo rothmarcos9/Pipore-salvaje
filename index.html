@@ -422,6 +422,10 @@ async function to32k(blob){const AC=window.AudioContext||window.webkitAudioConte
  try{const buf=await ctx.decodeAudioData(await blob.arrayBuffer());const len=Math.max(32000,Math.ceil(Math.min(buf.duration,60)*32000));
   const off=new OfflineAudioContext(1,len,32000),src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start();return (await off.startRendering()).getChannelData(0)}
  finally{ctx.close&&ctx.close()}}
+// Elige hasta 8 tramos de 3 s donde más suena en la banda de los cantos (agudos), para que ande rápido en celulares
+function iaPick(a,max=8){const W=96000,n=Math.max(1,Math.ceil(a.length/W)),e=[];
+ for(let k=0;k<n;k++){let s=0;const o=k*W,end=Math.min(a.length,o+W);for(let i=o+1;i<end;i++){const d=a[i]-a[i-1];s+=d*d}e.push([s,o])}
+ return e.sort((x,y)=>y[0]-x[0]).slice(0,max).map(x=>x[1]).sort((x,y)=>x-y)}
 const iaMsg=(t,pct)=>{$('#ia').innerHTML=`<p class="note">${esc(t)}</p>${pct!=null?`<div class="iabar"><i style="width:${Math.round(pct)}%"></i></div>`:''}`};
 async function iaOffer(b){if(audio!==b)return;
  if(await iaCached()){iaRun(b);return}
@@ -430,7 +434,7 @@ async function iaRun(b){try{iaMsg('Preparando el reconocedor…');
   await iaEnsure((n,t)=>iaMsg(`Descargando el reconocedor: ${Math.round(n/1e6)} de ${Math.round(t/1e6)} MB. Es una sola vez.`,n/t*100));
   if(audio!==b)return;iaMsg('Escuchando el sonido…',0);const pcm=await to32k(b);if(audio!==b)return;
   const I=IA.ind,oth=Object.keys(I.otros).map(Number),want=Int32Array.from(I.idx.concat(oth));
-  const best=await new Promise((res,rej)=>{IA.worker.onmessage=e=>{const d=e.data;if(d.type==='progress')iaMsg(`Escuchando el sonido… ${d.done} de ${d.total} partes`,d.done/d.total*100);else if(d.type==='result')res(d.best);else if(d.type==='error')rej(new Error(d.error))};IA.worker.postMessage({type:'run',audio:pcm,idx:want},[pcm.buffer])});
+  const best=await new Promise((res,rej)=>{IA.worker.onmessage=e=>{const d=e.data;if(d.type==='progress')iaMsg(`Escuchando el sonido… ${d.done} de ${d.total} partes`,d.done/d.total*100);else if(d.type==='result')res(d.best);else if(d.type==='error')rej(new Error(d.error))};IA.worker.postMessage({type:'run',audio:pcm,idx:want,starts:iaPick(pcm)},[pcm.buffer])});
   if(audio!==b)return;
   const sp=I.sci.map((s,j)=>({sci:s,p:Math.min(1,best[j]*I.f[j])})).filter(x=>x.p>=.2).sort((a,c)=>c.p-a.p).slice(0,3);
   const ot=oth.map((k,j)=>({n:OTROS_ES[I.otros[k]]||I.otros[k],p:best[I.idx.length+j]})).filter(x=>x.p>=.5);
