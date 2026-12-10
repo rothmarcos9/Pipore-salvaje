@@ -69,6 +69,10 @@ textarea{min-height:70px;resize:vertical}
 canvas.sono{display:block;width:100%;height:96px;margin-top:10px;border-radius:8px;background:light-dark(#fbf8f1,#1b1712);border:1px solid var(--line)}
 .sound audio,.rec audio{width:100%;height:36px;margin-top:8px}
 .sono-ax{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:2px}
+.ia{margin-top:12px}.ia h3{margin:0 0 6px;font:700 17px "Barlow Condensed",sans-serif;color:var(--g)}
+.ia-op{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:8px;align-items:baseline;width:100%;padding:10px 12px;margin:0 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ia-op:hover,.ia-op:focus-visible{border-color:var(--g)}.ia-op i{color:var(--mut);font-size:14px;flex:1}.ia-op span{font-weight:700;color:var(--g)}
+.iabar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}.iabar i{display:block;height:100%;background:var(--g);width:0}
 .snd-tag{display:inline-block;font-size:13px;color:var(--g);font-weight:600}
 .eco{font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -181,7 +185,7 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
         <div class="sound" id="sound">
           <div class="sbar"><button type="button" class="btn ghost" id="grabar">Grabar sonido</button><span class="file btn ghost">Elegir audio<input id="audiof" type="file" accept="audio/*"></span><span id="sndtime" class="note"></span><div class="meter" id="meter" hidden><i></i></div></div>
           <p class="note" id="sndnote">Para aves, ranas, el carayá y otros que se oyen pero no se ven. Grabá hasta 1 minuto, acercando el celular al sonido y sin hablar encima.</p>
-          <div id="sndout" hidden><canvas class="sono" id="sono" width="800" height="200" aria-label="Espectrograma del sonido grabado"></canvas><div class="sono-ax"><span>0 s</span><span>Frecuencia: abajo graves, arriba agudos (hasta 11 kHz)</span><span id="sndlen"></span></div><audio id="sndplay" controls></audio><button type="button" class="linkbtn" id="sndclear">Borrar sonido</button></div>
+          <div id="sndout" hidden><canvas class="sono" id="sono" width="800" height="200" aria-label="Espectrograma del sonido grabado"></canvas><div class="sono-ax"><span>0 s</span><span>Frecuencia: abajo graves, arriba agudos (hasta 11 kHz)</span><span id="sndlen"></span></div><audio id="sndplay" controls></audio><button type="button" class="linkbtn" id="sndclear">Borrar sonido</button><div class="ia" id="ia" aria-live="polite"></div></div>
         </div>
       </div>
       <div class="step">
@@ -356,6 +360,7 @@ function showSel(){const s=sel;let w='';
  if(s.origen==='Exótica invasora')w+=`<div class="warn">Especie invasora: el registro genera una alerta para el área técnica.</div>`;
  if(s.aviso)w+=`<div class="warn">${esc(s.aviso)}</div>`;
  if(threatened(s))w+=`<div class="warn" style="border-color:var(--w);background:var(--pan)">Especie protegida: el punto exacto solo lo ven los técnicos.</div>`;
+ if(s.ia)w+=`<div class="note"><b>Sugerida por el sonido</b> (a confirmar por los técnicos).</div>`;
  if(!s.sci)w+=`<div class="note">Un técnico la identifica a partir de la foto o del sonido.</div>`;
  const ph=FOTO[s.sci];$('#selbox').innerHTML=`<div class="sel">${ph?`<img class="selph" src="${esc(ph.f)}" alt="Foto de referencia de ${esc(s.comun||s.sci)}"><div class="cred">Foto de referencia: ${esc(ph.a)} · vía iNaturalist</div>`:''}<h3>${esc(s.comun||s.sci)}</h3>${s.sci?`<div class="sci">${esc(s.sci)}</div>`:''}<div class="tags">${cardTags(s)}</div>${w}${s.sci?`<p style="margin:10px 0 0"><button type="button" class="linkbtn" data-ficha="${esc(s.sci)}">Ver ficha completa de la especie</button></p>`:''}</div>`}
 
@@ -373,14 +378,16 @@ async function spectro(blob,cv){const AC=window.AudioContext||window.webkitAudio
   const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
   const bg=dark?[27,23,18]:[251,248,241],fg=dark?[240,200,140]:[58,34,14],win=new Float32Array(N).map((_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1)));
   const cols=[];let mx=-1e9;for(let x=0;x<W;x++){const o=x*step,re=new Float32Array(N),im=new Float32Array(N);for(let i=0;i<N;i++)re[i]=(d[o+i]||0)*win[i];fft(re,im);const c=new Float32Array(bins);for(let b=0;b<bins;b++){c[b]=10*Math.log10(re[b]*re[b]+im[b]*im[b]+1e-12);if(c[b]>mx)mx=c[b]}cols.push(c)}
-  for(let x=0;x<W;x++)for(let y=0;y<H;y++){const b=Math.floor((H-1-y)/H*bins),v=Math.max(0,Math.min(1,(cols[x][b]-(mx-60))/55)),t=v*v,k=(y*W+x)*4;for(let c=0;c<3;c++)img.data[k+c]=bg[c]+(fg[c]-bg[c])*t;img.data[k+3]=255}
+  const smp=[];for(let x=0;x<W;x+=4)for(let b=0;b<bins;b+=3)smp.push(cols[x][b]);smp.sort((p,q)=>p-q);const lo=smp[Math.floor(smp.length*.6)],hi=Math.max(lo+12,smp[Math.floor(smp.length*.997)]);
+  for(let x=0;x<W;x++)for(let y=0;y<H;y++){const b=Math.floor((H-1-y)/H*bins),v=Math.max(0,Math.min(1,(cols[x][b]-lo)/(hi-lo))),t=Math.pow(v,1.4),k=(y*W+x)*4;for(let c=0;c<3;c++)img.data[k+c]=bg[c]+(fg[c]-bg[c])*t;img.data[k+3]=255}
   g.putImageData(img,0,0);return buf.duration}finally{ctx.close&&ctx.close()}}
-async function setAudio(b){audio=b;const o=$('#sndout');if(!b){o.hidden=true;if(sndUrl.u)URL.revokeObjectURL(sndUrl.u);sndUrl.u=null;$('#sndtime').textContent='';return}
+async function setAudio(b){audio=b;IA.last=null;$('#ia').innerHTML='';const o=$('#sndout');if(!b){o.hidden=true;if(sndUrl.u)URL.revokeObjectURL(sndUrl.u);sndUrl.u=null;$('#sndtime').textContent='';return}
  if(sndUrl.u)URL.revokeObjectURL(sndUrl.u);sndUrl.u=URL.createObjectURL(b);$('#sndplay').src=sndUrl.u;o.hidden=false;
  if($('#tipo').value==='Avistaje')$('#tipo').value='Canto o sonido';
  if(!isFinite(parseFloat($('#lat').value))){if(fix)useFix();else startGPS(false)}
  try{const dur=await spectro(b,$('#sono'));$('#sndlen').textContent=dur.toFixed(1)+' s';$('#sndnote').textContent='Listo. Escuchalo y fijate en el espectrograma: cada canto deja su dibujo.'}
- catch(e){$('#sndlen').textContent='';$('#sndnote').textContent='Sonido guardado. Este celular no pudo dibujar el espectrograma, pero el audio se envía igual.'}}
+ catch(e){$('#sndlen').textContent='';$('#sndnote').textContent='Sonido guardado. Este celular no pudo dibujar el espectrograma, pero el audio se envía igual.'}
+ iaOffer(b)}
 function stopRec(){if(mrec&&mrec.state!=='inactive')mrec.stop()}
 $('#grabar').addEventListener('click',async()=>{if(mrec&&mrec.state==='recording'){stopRec();return}
  if(!navigator.mediaDevices||!window.MediaRecorder){$('#sndnote').textContent='Este navegador no permite grabar. Grabá con la app de grabadora del celular y usá “Elegir audio”.';return}
@@ -397,6 +404,45 @@ $('#grabar').addEventListener('click',async()=>{if(mrec&&mrec.state==='recording
   const tick=()=>{an.getByteTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v-128));$('#meter i').style.width=Math.min(100,m/1.1)+'%';manim=requestAnimationFrame(tick)};tick()}catch(e){}});
 $('#audiof').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){$('#sndnote').textContent='El audio es muy pesado (más de 10 MB). Recortalo a menos de un minuto.';return}setAudio(f)});
 $('#sndclear').addEventListener('click',()=>{setAudio(null);$('#audiof').value='';$('#grabar').textContent='Grabar sonido';$('#sndnote').textContent='Sonido borrado.'});
+// --- reconocimiento automático del sonido (modelo BirdNET+ V3.0, corre en el celular)
+const IA={cache:'pipore-ia',model:'modelo/birdnet-v3.onnx',wasm:'vendor/ort/ort-wasm-simd-threaded.wasm',sizes:[14239897,68058418],ind:null,worker:null,ready:null,last:null};
+const OTROS_ES={'Domestic Dog':'perro','Gun':'disparo de arma','Chainsaw':'motosierra','Aircraft':'avión','Boat':'lancha o bote a motor','Explosion':'explosión','Engine':'motor','Fire':'fuego','Fireworks':'pirotecnia','Hammer':'martillazos','Motor vehicle':'vehículo','Music':'música','Power tool':'herramienta eléctrica','Train':'tren','Sawing':'serrucho','Siren':'sirena','Vehicle horn':'bocina'};
+async function iaCached(){try{const c=await caches.open(IA.cache);return !!(await c.match(IA.model))&&!!(await c.match(IA.wasm))}catch(e){return false}}
+async function iaFetch(url,onp){const c=await caches.open(IA.cache);const hit=await c.match(url);if(hit)return hit.arrayBuffer();
+ const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('no se pudo descargar ('+res.status+')');
+ const rd=res.body.getReader(),parts=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;onp&&onp(n)}
+ const ct=url.endsWith('.wasm')?'application/wasm':res.headers.get('content-type')||'application/octet-stream',blob=new Blob(parts,{type:ct});await c.put(url,new Response(blob,{headers:{'content-type':ct}}));return blob.arrayBuffer()}
+function iaEnsure(onp){if(IA.ready)return IA.ready;const run=IA.ready=(async()=>{const tot=IA.sizes[0]+IA.sizes[1];
+ IA.ind=await fetch('modelo/indice.json').then(r=>r.json());
+ await iaFetch(IA.wasm,n=>onp&&onp(n,tot));const model=await iaFetch(IA.model,n=>onp&&onp(IA.sizes[0]+n,tot));
+ const w=new Worker('ident-worker.js',{type:'module'}),base=new URL('vendor/ort/',location.href).href;
+ await new Promise((res,rej)=>{w.onmessage=e=>{if(e.data.type==='ready')res();else if(e.data.type==='error')rej(new Error(e.data.error))};w.onerror=e=>rej(new Error(e.message||'error del reconocedor'));w.postMessage({type:'init',ortUrl:base+'ort.wasm.min.mjs',wasmBase:base,model},[model])});
+ IA.worker=w;return w})();run.catch(()=>{if(IA.ready===run)IA.ready=null});return run}
+async function to32k(blob){const AC=window.AudioContext||window.webkitAudioContext;const ctx=new AC();
+ try{const buf=await ctx.decodeAudioData(await blob.arrayBuffer());const len=Math.max(32000,Math.ceil(Math.min(buf.duration,60)*32000));
+  const off=new OfflineAudioContext(1,len,32000),src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start();return (await off.startRendering()).getChannelData(0)}
+ finally{ctx.close&&ctx.close()}}
+const iaMsg=(t,pct)=>{$('#ia').innerHTML=`<p class="note">${esc(t)}</p>${pct!=null?`<div class="iabar"><i style="width:${Math.round(pct)}%"></i></div>`:''}`};
+async function iaOffer(b){if(audio!==b)return;
+ if(await iaCached()){iaRun(b);return}
+ if(audio!==b)return;$('#ia').innerHTML=`<button type="button" class="btn ghost" id="iago">¿Qué especie es? Reconocer por el sonido</button><p class="note">La primera vez descarga el reconocedor (82 MB, mejor con wifi). Después funciona sin internet, en el celular.</p>`}
+async function iaRun(b){try{iaMsg('Preparando el reconocedor…');
+  await iaEnsure((n,t)=>iaMsg(`Descargando el reconocedor: ${Math.round(n/1e6)} de ${Math.round(t/1e6)} MB. Es una sola vez.`,n/t*100));
+  if(audio!==b)return;iaMsg('Escuchando el sonido…',0);const pcm=await to32k(b);if(audio!==b)return;
+  const I=IA.ind,oth=Object.keys(I.otros).map(Number),want=Int32Array.from(I.idx.concat(oth));
+  const best=await new Promise((res,rej)=>{IA.worker.onmessage=e=>{const d=e.data;if(d.type==='progress')iaMsg(`Escuchando el sonido… ${d.done} de ${d.total} partes`,d.done/d.total*100);else if(d.type==='result')res(d.best);else if(d.type==='error')rej(new Error(d.error))};IA.worker.postMessage({type:'run',audio:pcm,idx:want},[pcm.buffer])});
+  if(audio!==b)return;
+  const sp=I.sci.map((s,j)=>({sci:s,p:Math.min(1,best[j]*I.f[j])})).filter(x=>x.p>=.2).sort((a,c)=>c.p-a.p).slice(0,3);
+  const ot=oth.map((k,j)=>({n:OTROS_ES[I.otros[k]]||I.otros[k],p:best[I.idx.length+j]})).filter(x=>x.p>=.5);
+  IA.last={sp,ot,b};iaShow()}
+ catch(e){$('#ia').innerHTML=`<p class="note">No se pudo reconocer el sonido en este celular (${esc(e.message)}). El técnico lo identifica al escucharlo.</p>`}}
+function iaShow(){const L=IA.last;if(!L)return;let h='<h3>Qué puede ser</h3>';
+ if(L.sp.length)h+=L.sp.map(x=>{const r=spBy(x.sci);return`<button type="button" class="ia-op" data-ia="${esc(x.sci)}"><b>${esc(r?r[0]:x.sci)}</b><i>${esc(x.sci)}</i><span>${Math.round(x.p*100)}%</span></button>`}).join('')+'<p class="note">Sugerencia automática (a confirmar por los técnicos). Tocá una para elegirla. Usa el modelo BirdNET+ V3.0 (Cornell y TU Chemnitz).</p>';
+ else h+='<p class="note">No reconoció con seguridad ninguna especie de la lista de Corrientes. Elegila vos o dejá que la identifique un técnico.</p>';
+ if(L.ot.length)h+=`<div class="warn">También se oye: ${esc(L.ot.map(o=>o.n).join(', '))}.</div>`;$('#ia').innerHTML=h}
+$('#ia').addEventListener('click',e=>{if(e.target.closest('#iago')){if(audio)iaRun(audio);return}const b=e.target.closest('[data-ia]');if(!b)return;const r=spBy(b.dataset.ia);if(!r)return;sel=spObj(r);sel.ia=true;showSel();$('#selbox').scrollIntoView({behavior:'smooth',block:'center'})});
+const iaNota=()=>{const L=IA.last;if(!L||L.b!==audio)return'';const a=L.sp.map(x=>`${(spBy(x.sci)||[x.sci])[0]} ${Math.round(x.p*100)}%`).join(', ');
+ return`[Sugerencia automática por el sonido (BirdNET+ V3.0), a confirmar: ${a||'ninguna especie con seguridad'}${L.ot.length?'; también se oye: '+L.ot.map(o=>o.n).join(', '):''}]`};
 const sndExt=t=>/mp4|m4a|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':/mpeg|mp3/.test(t)?'mp3':/wav/.test(t)?'wav':'webm';
 
 // cola local en IndexedDB (registros con foto, sin límite práctico)
@@ -414,7 +460,7 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const st=$('#s
  const la=parseFloat($('#lat').value),lo=parseFloat($('#lon').value);
  if(!isFinite(la)||!isFinite(lo)){st.textContent='Falta la ubicación: marcá el punto en el mapa.';return}
  if(!sel){st.textContent='Falta la especie: buscala o tocá “No sé qué especie es”.';return}
- const rec={id:uid(),especie:sel.sci,comun:sel.comun,grupo:sel.grupo,origen:sel.origen,cat:sel.cat,flags:sel.flags,protegida:threatened(sel),lat:la,lon:lo,ubicacion_origen:locSrc||null,eco:ecoOf(lo,la)||'Fuera de Corrientes',depto:depOf(lo,la),tipo:$('#tipo').value,cantidad:Math.max(1,parseInt($('#cant').value)||1),fecha:$('#fecha').value||nowLocal(),nota:$('#nota').value.trim().slice(0,1000),estado:'pendiente'};
+ const rec={id:uid(),especie:sel.sci,comun:sel.comun,grupo:sel.grupo,origen:sel.origen,cat:sel.cat,flags:sel.flags,protegida:threatened(sel),lat:la,lon:lo,ubicacion_origen:locSrc||null,eco:ecoOf(lo,la)||'Fuera de Corrientes',depto:depOf(lo,la),tipo:$('#tipo').value,cantidad:Math.max(1,parseInt($('#cant').value)||1),fecha:$('#fecha').value||nowLocal(),nota:[$('#nota').value.trim(),iaNota()].filter(Boolean).join(' ').slice(0,1000),estado:'pendiente'};
  $('#enviar').disabled=true;st.textContent='Enviando…';
  try{await send(rec,photo,audio);st.textContent=`Enviado. Queda pendiente de validación${rec.origen==='Exótica invasora'?' y se generó una alerta de invasora':''}.`;loadRecs()}
  catch(err){await addQ({rec,foto:photo||null,sonido:audio||null});st.textContent=sb?'Sin conexión: el registro quedó guardado en el celular y se envía solo al volver la señal.':'Guardado en este celular. Se enviará cuando la app esté conectada al servidor.'}
