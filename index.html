@@ -32,7 +32,7 @@ header{background:linear-gradient(90deg,rgb(30 18 8/.45),rgb(30 18 8/0) 65%),lin
 h1{font:700 clamp(32px,5vw,46px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0}
 .sub{margin:2px 0 0;font-size:15px;opacity:.9}
 .role{font-size:14px;border:1px solid currentColor;border-radius:99px;padding:3px 10px;white-space:nowrap}
-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));background:#2a1a0c;box-shadow:0 -2px 12px rgb(0 0 0/.25)}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));background:#2a1a0c;box-shadow:0 -2px 12px rgb(0 0 0/.25)}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 nav button svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button{font:600 15px/1.1 "Barlow Condensed",sans-serif;background:transparent;color:#e9d9c2;border:0;padding:6px 4px;border-radius:10px;cursor:pointer;min-height:52px;max-width:200px;width:100%;justify-self:center}
@@ -126,6 +126,11 @@ svg.map{aspect-ratio:1/1;cursor:crosshair;background:var(--out);border-radius:10
 svg text{paint-order:stroke;stroke:var(--bg);stroke-width:calc(3px*var(--dot,1));font:500 var(--fs,9px) Barlow,sans-serif;fill:var(--ink);pointer-events:none}
 svg text.dl{fill:var(--mut);font-style:italic}
 svg text.al{fill:var(--park);font-weight:600}svg text.al.prov{fill:var(--prov)}svg text.al.mun{fill:var(--mun)}
+svg .portal{cursor:pointer}svg .portal path{fill:#5a3815;stroke:#f2b705;stroke-width:1.4px}svg text.pl{fill:#5a3815;font-weight:700}
+.porlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.porcard{border:1px solid var(--line);border-left:5px solid #c98f3e;border-radius:12px;padding:14px 16px;background:var(--pan)}
+.porcard h3{margin:0;font:700 22px/1.1 "Barlow Condensed",sans-serif}.porcard .loc{color:var(--mut);margin:2px 0 8px}
+.porcard h4{margin:10px 0 2px;font-size:13px;color:var(--g);text-transform:none}.porcard p{margin:0}.porcard .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 svg .isoro{r:calc(4px*var(--dot,1))}svg .town{r:calc(1.7px*var(--dot,1));fill:var(--ink)}
 svg .pin{r:calc(5px*var(--dot,1))}
 svg .rd{r:calc(4.5px*var(--dot,1))}
@@ -239,6 +244,13 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
     <div style="text-align:center;margin:16px 0"><button type="button" class="btn ghost" id="gmas" hidden>Ver más especies</button></div>
   </section>
 
+  <section id="v-por" hidden>
+    <h2 style="margin:4px 0 2px">Portales de acceso al Iberá</h2>
+    <p class="note" style="margin:0">Las entradas públicas al Gran Parque Iberá y al Parque Nacional Mburucuyá: cómo llegar, qué hacer y qué servicios hay.</p>
+    <div class="porlist" id="porlist"></div>
+    <p class="note" id="porgen" style="margin-top:16px"></p>
+  </section>
+
   <section id="v-mapa" class="mapview" hidden>
     <div class="card mapbox"><div class="chips" id="mapfil" style="padding:2px 6px 8px"></div><svg class="map" id="bigmap" role="img" aria-label="Mapa de registros; tocá un marcador para ver el registro o una zona para ver su ecorregión"></svg><div class="maphint"><span>Tocá un marcador para ver el registro · tocá el mapa para ver la ficha de la ecorregión</span><label id="ejwrap" hidden><input type="checkbox" id="ejemplos" checked style="width:18px;height:18px;min-height:0;vertical-align:-3px"> Mostrar registros de ejemplo</label></div><div class="legend" id="leg2"></div></div>
     <div><h2>Lo registrado hasta ahora</h2><div class="stats" id="stats"></div><p class="note">Las especies amenazadas se muestran en un área aproximada salvo para técnicos, para no facilitar la caza. Ecorregiones según la capa oficial del Ministerio de Ambiente.</p><div id="ecotab"></div><div id="ecoinfo"></div></div>
@@ -256,6 +268,7 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
 <nav role="tablist" aria-label="Secciones">
   <button role="tab" aria-selected="true" data-v="reg"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Registrar</button>
   <button role="tab" aria-selected="false" data-v="esp"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="4.2" ry="3.6"/><circle cx="6" cy="10.5" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18" cy="10.5" r="1.8"/></svg>Especies</button>
+  <button role="tab" aria-selected="false" data-v="por"><svg viewBox="0 0 24 24"><path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M9 21v-8a3 3 0 0 1 6 0v8"/><path d="M2 21h20"/></svg>Portales</button>
   <button role="tab" aria-selected="false" data-v="mapa"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button>
   <button role="tab" aria-selected="false" data-v="lista"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Registros</button>
 </nav>
@@ -296,9 +309,9 @@ function depOf(lo,la){if(!CAP)return null;for(const[n,g]of CAP.dep)if(inRings(lo
 const dPath=g=>{if(!g)return'';const line=l=>l.map((p,i)=>(i?'L':'M')+px(p[0],p[1]).join(',')).join('');if(g.type==='Polygon')return g.coordinates.map(r=>line(r)+'Z').join('');if(g.type==='MultiPolygon')return g.coordinates.map(p=>p.map(r=>line(r)+'Z').join('')).join('');if(g.type==='LineString')return line(g.coordinates);if(g.type==='MultiLineString')return g.coordinates.map(line).join('');if(g.type==='GeometryCollection')return g.geometries.map(dPath).join('');return''};
 const MAPS={};
 function baseMap(svg,id){
- const st={vb:null,lay:{eco:true,dep:false,ap:true},svg};MAPS[id]=st;
+ const st={vb:null,lay:{eco:true,dep:false,ap:true,por:true},svg};MAPS[id]=st;
  const box=svg.parentNode;const ctl=document.createElement('div');ctl.className='mapctl';
- ctl.innerHTML=`<label><input type="checkbox" data-l="eco"${st.lay.eco?' checked':''}> Ecorregiones</label><label><input type="checkbox" data-l="dep"> Departamentos</label><label><input type="checkbox" data-l="ap" checked> Áreas protegidas</label><span class="zoom"><button type="button" data-z="in" aria-label="Acercar">+</button><button type="button" data-z="out" aria-label="Alejar">−</button><button type="button" data-z="reset">Ver todo</button></span>`;
+ ctl.innerHTML=`<label><input type="checkbox" data-l="eco"${st.lay.eco?' checked':''}> Ecorregiones</label><label><input type="checkbox" data-l="dep"> Departamentos</label><label><input type="checkbox" data-l="ap" checked> Áreas protegidas</label><label><input type="checkbox" data-l="por" checked> Portales del Iberá</label><span class="zoom"><button type="button" data-z="in" aria-label="Acercar">+</button><button type="button" data-z="out" aria-label="Alejar">−</button><button type="button" data-z="reset">Ver todo</button></span>`;
  box.insertBefore(ctl,svg);
  ctl.addEventListener('change',e=>{const l=e.target.dataset.l;if(!l)return;st.lay[l]=e.target.checked;draw(id)});
  ctl.addEventListener('click',e=>{const z=e.target.dataset.z;if(!z)return;if(z==='reset')st.vb=full();else zoomAt(st,z==='in'?.6:1/.6,st.vb.x+st.vb.w/2,st.vb.y+st.vb.h/2);apply(st)});
@@ -308,7 +321,7 @@ function baseMap(svg,id){
  let drag=null;
  svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vb:{...st.vb},moved:false,t:e.target};svg.setPointerCapture(e.pointerId)});
  svg.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6)drag.moved=true;if(!drag.moved)return;const r=svg.getBoundingClientRect(),s=Math.max(st.vb.w/r.width,st.vb.h/r.height);st.vb.x=drag.vb.x-dx*s;st.vb.y=drag.vb.y-dy*s;apply(st)});
- svg.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const m=drag.t&&drag.t.closest&&drag.t.closest('[data-i]');if(m&&svg.onmark)svg.onmark(+m.dataset.i);else if(svg.onpick){const q=toUser(e.clientX,e.clientY);svg.onpick(B[0]+q.x/(K*100),B[3]-q.y/100)}}drag=null});
+ svg.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const pt=drag.t&&drag.t.closest&&drag.t.closest('[data-portal]');const m=drag.t&&drag.t.closest&&drag.t.closest('[data-i]');if(pt&&svg.onportal)svg.onportal(pt.dataset.portal);else if(m&&svg.onmark)svg.onmark(+m.dataset.i);else if(svg.onpick){const q=toUser(e.clientX,e.clientY);svg.onpick(B[0]+q.x/(K*100),B[3]-q.y/100)}}drag=null});
  svg.innerHTML=PAT(id)+`<g class="layers"></g><g class="labels"></g><g id="pts${id}"></g>`;apply(st);draw(id)}
 function zoomAt(st,f,cx,cy){const w=Math.min(W0()+16,Math.max(12,st.vb.w*f)),h=w*(st.vb.h/st.vb.w);st.vb={x:cx-(cx-st.vb.x)*(w/st.vb.w),y:cy-(cy-st.vb.y)*(h/st.vb.h),w,h}}
 function apply(st){const v=st.vb;st.svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);st.svg.style.setProperty('--fs',(9*v.w/(W0()+16)).toFixed(3)+'px');st.svg.style.setProperty('--dot',(v.w/(W0()+16)).toFixed(4));labels(st);if(st.svg.id==='bigmap'&&PTS_OK)drawPts()}
@@ -326,9 +339,10 @@ function draw(id){const st=MAPS[id];if(!CAP){st.svg.querySelector('.layers').inn
   for(const[n,c,lo,la,ley]of CAP.puntos_ap||[]){const[x,y]=px(lo,la);P.push(`<circle class="isoro" cx="${x}" cy="${y}" fill="var(--prov)" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke"><title>${esc(c)} ${esc(n)} (${esc(ley)})</title></circle>`)}}
  P.push(`<path d="${dPath(CAP.prov)}" fill="none" stroke="var(--ink)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`);
  st.svg.querySelector('.layers').innerHTML=P.join('');labels(st);
- const leg=st.svg.parentNode.querySelector('.legend');if(leg)leg.innerHTML=(L.eco?CAP.eco.slice().sort((a,b)=>b[2]-a[2]).map(([n,,p])=>`<button type="button" data-eco="${esc(n)}" title="Ver ficha de ${esc(n)}"><i style="background:${ecoColor(n)}"></i>${esc(n)} <em>&nbsp;${p}%</em></button>`).join(''):'')+(L.ap?`<span><i style="background:color-mix(in srgb,var(--park) 25%,transparent);border-color:var(--park)"></i>Parque o reserva nacional</span><span><i style="background:color-mix(in srgb,var(--prov) 12%,transparent);border:1.5px dashed var(--prov)"></i>Área provincial</span><span><i style="background:color-mix(in srgb,var(--mun) 30%,transparent);border-color:var(--mun)"></i>Área municipal</span><span><i style="border:1.5px dashed var(--park);background:transparent"></i>Sitio Ramsar</span><span><i style="background:var(--prov);border-radius:50%"></i>Reserva íctica</span>`:'')+(id==='b'?symLegend():'')}
+ const leg=st.svg.parentNode.querySelector('.legend');if(leg)leg.innerHTML=(L.eco?CAP.eco.slice().sort((a,b)=>b[2]-a[2]).map(([n,,p])=>`<button type="button" data-eco="${esc(n)}" title="Ver ficha de ${esc(n)}"><i style="background:${ecoColor(n)}"></i>${esc(n)} <em>&nbsp;${p}%</em></button>`).join(''):'')+(L.ap?`<span><i style="background:color-mix(in srgb,var(--park) 25%,transparent);border-color:var(--park)"></i>Parque o reserva nacional</span><span><i style="background:color-mix(in srgb,var(--prov) 12%,transparent);border:1.5px dashed var(--prov)"></i>Área provincial</span><span><i style="background:color-mix(in srgb,var(--mun) 30%,transparent);border-color:var(--mun)"></i>Área municipal</span><span><i style="border:1.5px dashed var(--park);background:transparent"></i>Sitio Ramsar</span><span><i style="background:var(--prov);border-radius:50%"></i>Reserva íctica</span>`:'')+(L.por?`<span><svg width="14" height="14" viewBox="-6 -6 12 12" style="vertical-align:-2px;margin-right:6px"><path d="M-5 5V-1a5 5 0 0 1 10 0v6h-3V0a2 2 0 0 0-4 0v5z" fill="#5a3815" stroke="#f2b705" stroke-width="1.2"/></svg>Portal del Iberá</span>`:'')+(id==='b'?symLegend():'')}
 const legend=()=>{};
 function labels(st){const g=st.svg.querySelector('.labels');if(!g||!CAP)return;const L=st.lay,k=st.vb.w/(W0()+16),P=[];
+ if(L.por&&PORT)for(const q of PORT.portales){if(q.lat==null)continue;const[x,y]=px(q.lon,q.lat);P.push(`<g class="portal" data-portal="${esc(q.n)}" transform="translate(${x} ${y})"><g style="scale:${(k*1).toFixed(4)}"><title>Portal ${esc(q.n)}</title><circle r="8" fill="transparent"/><path d="M-5 5V-1a5 5 0 0 1 10 0v6h-3V0a2 2 0 0 0-4 0v5z" vector-effect="non-scaling-stroke"/></g></g>`);if(k<.7&&q.n!=='Parque Nacional Mburucuyá')P.push(`<text class="pl" x="${x}" y="${y}" dy="1.9em" text-anchor="middle">Portal ${esc(q.n)}</text>`)}
  if(L.dep)for(const[n,,c]of CAP.dep){const[x,y]=px(c[0],c[1]);P.push(`<text class="dl" x="${x}" y="${y}" text-anchor="middle">${esc(n)}</text>`)}
  if(L.ap){for(const[n,c,,l,pt,lab,,a]of CAP.ap){if(!(l==='nac'&&a>100||k<.45))continue;if(l==='prov'&&n==='Iberá'&&k>.25)continue;const[x,y]=px(pt[0],pt[1]);P.push(`<text class="al ${l}" x="${x}" y="${y}" text-anchor="middle">${esc(lab)}</text>`)}
   if(k<.45)for(const[n,c,lo,la]of CAP.puntos_ap||[]){const[x,y]=px(lo,la);P.push(`<text class="al prov" x="${x}" y="${y}" dy="-1.2em" text-anchor="middle">Reserva íctica ${esc(n)}</text>`)}}
@@ -502,7 +516,7 @@ let flushing=false;async function flush(){if(flushing||!sb||!navigator.onLine)re
 $('#flush').addEventListener('click',flush);addEventListener('online',()=>{flush();estado()});addEventListener('offline',estado);
 
 // --- views
-function goTab(v){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));for(const k of['reg','esp','mapa','lista'])$('#v-'+k).hidden=k!==v;if(v==='esp')guia();scrollTo({top:0})}
+function goTab(v){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));for(const k of['reg','esp','por','mapa','lista'])$('#v-'+k).hidden=k!==v;if(v==='esp')guia();if(v==='por')porList();scrollTo({top:0})}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.v)});
 // --- guía de especies
 let gg='Todos',ge='Todas',gn=60,geco='',ECOSP=null;
@@ -573,11 +587,19 @@ function fichaHTML(sci,rec){const r=spBy(sci);const s=r?spObj(r):{comun:rec?.com
  if(!rec&&spBy(sci))html+=`<button type="button" class="btn regesta" data-registrar="${esc(sci)}">Registrar esta especie</button>`;
  html+=`<p style="margin-top:14px"><a href="${esc(argentinat(sci))}" target="_blank" rel="noopener">Ver más en ArgentiNat</a></p>`;return html}
 function abrirFicha(sci,rec){$('#fichabody').innerHTML=fichaHTML(sci,rec);const d=$('#ficha');d.showModal?d.showModal():d.setAttribute('open','');d.scrollTop=0}
+var PORT=null;fetch('portales.json').then(r=>r.json()).then(d=>{PORT=d;Object.values(MAPS).forEach(st=>st&&labels(st));if(!$('#v-por').hidden)porList()}).catch(()=>{});
+const porHTML=(q,enMapa)=>`<h3>${q.n==='Parque Nacional Mburucuyá'?esc(q.n):'Portal '+esc(q.n)}</h3><p class="loc">${esc(q.loc)}</p><h4>Cómo llegar</h4><p>${esc(q.como)}</p><h4>Qué hacer</h4><p>${esc(q.hacer)}</p><h4>Servicios</h4><p>${esc(q.serv)}</p>${q.dest?`<h4>Lo destacado</h4><p>${esc(q.dest)}</p>`:''}${q.horario?`<h4>Horario</h4><p>${esc(q.horario)}</p>`:''}
+ <div class="acts">${!enMapa&&q.lat!=null?`<button type="button" class="btn ghost" data-portal-map="${esc(q.n)}">Ver en el mapa</button>`:''}<button type="button" class="btn ghost" data-eco-esp="Esteros del Iberá">Especies del Iberá</button></div>
+ <p class="note" style="margin-top:8px">Fuente: ${q.f.map((u,i)=>/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${/rewilding/.test(u)?'Guía de Turismo de Naturaleza Iberá 2025':'Parques Nacionales'}</a>`:'').join(' · ')}${q.lat!=null?' · ubicación: OpenStreetMap':''}</p>`;
+function porList(){if(!PORT){$('#porlist').textContent='Cargando portales…';return}$('#porlist').innerHTML=PORT.portales.map(q=>`<article class="porcard">${porHTML(q,false)}</article>`).join('');$('#porgen').textContent=PORT.general}
+function porCard(n){const q=PORT&&PORT.portales.find(x=>x.n===n);if(!q)return;$('#ecoinfo').innerHTML=`<div class="eco-card porcard" style="border-left-color:#c98f3e">${porHTML(q,true)}</div>`;$('#ecoinfo').scrollIntoView({behavior:'smooth',block:'start'})}
+function porMapa(n){const q=PORT&&PORT.portales.find(x=>x.n===n);if(!q||q.lat==null)return;goTab('mapa');const st=MAPS.b;if(!st)return;st.lay.por=true;const cb=st.svg.parentNode.querySelector('[data-l=por]');if(cb)cb.checked=true;const[x,y]=px(q.lon,q.lat),w=(W0()+16)*.3,h=(H0()+16)*.3;st.vb={x:x-w/2,y:y-h/2,w,h};draw('b');apply(st);porCard(n)}
 function ecoCard(n,scroll){const E=ECOINFO[n];if(!E)return;ecoSel=n;const pct=(CAP?.eco||[]).find(e=>e[0]===n)?.[2];const recs=MAPREC.filter(r=>r.eco===n);const dest=[...new Set(recs.filter(r=>kindOf(r)!=='nat').map(r=>r.especie))];
  const chip=sci=>{const s=spBy(sci);if(!s)return'';const ph=FOTO[sci];return`<button type="button" data-ficha="${esc(sci)}">${ph?`<img src="${esc(ph.f)}" alt="">`:'<span class="mini"></span>'}${esc(s[0])}</button>`};
  $('#ecoinfo').innerHTML=`<div class="eco-card" style="border-left-color:${ecoColor(n)}"><h3>${esc(n)}</h3>${pct?`<p class="note">${pct}% de la superficie de Corrientes</p>`:''}<p>${esc(E.resumen)}</p><h4>Paisaje</h4><p>${esc(E.paisaje)}</p><h4>Fauna emblemática</h4><div class="spchips">${E.fauna.map(chip).join('')}</div><button type="button" class="btn ghost" style="margin-top:10px" data-eco-esp="${esc(n)}">Ver todas las especies de esta ecorregión</button>${E.nacional?`<h4>En todo el país</h4><p>${esc(E.nacional)}</p>`:''}<h4>Áreas protegidas</h4><p>${esc(E.areas)}</p><h4>Amenazas</h4><p>${esc(E.amenazas)}</p><h4>Un dato</h4><p>${esc(E.dato)}</p>${E.fuente&&/^https:\/\/www\.argentina\.gob\.ar\//.test(E.fuente)?`<p class="note" style="margin-top:8px">Fuente: <a href="${esc(E.fuente)}" target="_blank" rel="noopener">Parques Nacionales, argentina.gob.ar</a></p>`:''}<h4>En la app</h4><p>${recs.length} ${recs.length===1?'registro':'registros'}${dest.length?'; destacados: ':''}</p>${dest.length?`<div class="spchips">${dest.map(chip).join('')}</div>`:''}</div>`;
  if(scroll)$('#ecoinfo').scrollIntoView({behavior:'smooth',block:'start'})}
-document.addEventListener('click',e=>{const ve=e.target.closest('[data-eco-esp]');if(ve){e.preventDefault();verEspeciesEco(ve.dataset.ecoEsp);return}const rg=e.target.closest('[data-registrar]');if(rg){e.preventDefault();registrarEsta(rg.dataset.registrar);return}const f=e.target.closest('[data-ficha]');if(f){e.preventDefault();const d=$('#ficha');if(d.open)d.close();abrirFicha(f.dataset.ficha);return}const c=e.target.closest('[data-eco]');if(c){e.preventDefault();ecoCard(c.dataset.eco,true)}});
+document.addEventListener('click',e=>{const pm=e.target.closest('[data-portal-map]');if(pm){e.preventDefault();porMapa(pm.dataset.portalMap);return}const ve=e.target.closest('[data-eco-esp]');if(ve){e.preventDefault();verEspeciesEco(ve.dataset.ecoEsp);return}const rg=e.target.closest('[data-registrar]');if(rg){e.preventDefault();registrarEsta(rg.dataset.registrar);return}const f=e.target.closest('[data-ficha]');if(f){e.preventDefault();const d=$('#ficha');if(d.open)d.close();abrirFicha(f.dataset.ficha);return}const c=e.target.closest('[data-eco]');if(c){e.preventDefault();ecoCard(c.dataset.eco,true)}});
+big.onportal=n=>porCard(n);
 big.onpick=(lo,la)=>{const n=ecoOf(lo,la);if(n&&ECOINFO[n])ecoCard(n,true)};
 big.onmark=i=>{const r=MAPREC[i];if(!r)return;if(r.especie)abrirFicha(r.especie,r);else{$('#fichabody').innerHTML=`<h3>${esc(r.comun)}</h3><p>${esc(r.tipo)} · ${esc(String(r.fecha).replace('T',' '))}</p><p>${esc(r.eco||'')}</p>`;$('#ficha').showModal()}};
 fetch('fichas.json').then(r=>r.json()).then(f=>{FICHA=f}).catch(()=>{});

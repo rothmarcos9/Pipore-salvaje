@@ -18,6 +18,7 @@ La app se instala en el celular y funciona sin internet. Los registros que se ha
 
 ## Qué incluye
 
+- **Portales del Iberá:** pestaña Portales con los 10 accesos públicos (cómo llegar, qué hacer, servicios, horarios) y su ubicación en el mapa. Fuentes: Guía de Turismo de Naturaleza Iberá 2025, Parques Nacionales y OpenStreetMap (`portales.json`).
 - **Especies por ecorregión:** en la pestaña Especies se elige una ecorregión y aparecen las especies con registros ahí, de la más registrada a la menos (datos de GBIF: iNaturalist, eBird y museos; ver `eco_especies.json`).
 - **Áreas protegidas oficiales (IGN):** parques y reservas nacionales, provinciales y municipales, la Reserva Natural de la Defensa Campo Avalos, el sitio Ramsar Iberá y la reserva íctica Isoró.
 - **Registro por sonido:** se graba hasta un minuto de canto o llamada (aves, ranas, carayá) o se elige un audio ya grabado. La app muestra el espectrograma y el técnico lo escucha al validar. Los audios se guardan en el depósito `sonidos` de Supabase.
