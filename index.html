@@ -38,12 +38,13 @@ nav button svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:none;
 nav button{font:600 15px/1.1 "Barlow Condensed",sans-serif;background:transparent;color:#e9d9c2;border:0;padding:6px 4px;border-radius:10px;cursor:pointer;min-height:52px;max-width:200px;width:100%;justify-self:center}
 nav button[aria-selected=true]{background:#f2b705;color:#2a1a0c;text-shadow:none}
 .guia-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px}.guia-top input{flex:1 1 260px}
-.guia{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
+.guia{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
 .gcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--pan)}
 .gcard:hover,.gcard:focus-visible{border-color:var(--g);outline:none}
 .gcard .gph{aspect-ratio:4/3;background:var(--line) center/cover;display:grid;place-items:center;color:var(--mut);font-size:13px}
 .gcard .gtx{padding:8px 10px 10px}.gcard b{display:block;line-height:1.2}.gcard i{display:block;font-size:13px;color:var(--mut);line-height:1.25}
-.gcard .gn{display:block;font-size:12px;color:var(--mut);margin-top:4px}.gcard .tags{margin-top:6px}
+.gcard .gn{display:block;font-size:12px;color:var(--mut);margin-top:4px}
+@media (max-width:600px){.res em,.gcard i{display:none}.guia,.res{gap:6px}.gcard{border-radius:10px}.gcard .gph{aspect-ratio:1}.gcard .gtx{padding:5px 6px 7px}.gcard b{font-size:13px;overflow-wrap:anywhere}.gcard i{font-size:11px;overflow-wrap:anywhere}.gcard .gn{font-size:11px}.gcard .tag{font-size:10px;padding:1px 5px}.res .sp b{font-size:13px}.res em{font-size:11px}}.gcard .tags{margin-top:6px}
 .glug{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-weight:600}.glug select{flex:1 1 240px;max-width:420px;font:inherit;font-weight:400;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .toplist{margin-top:6px}
 #geco button i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}.gcard .tag{font-size:12px}
@@ -91,10 +92,15 @@ canvas.sono{display:block;width:100%;height:96px;margin-top:10px;border-radius:8
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{font:500 14px Barlow,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.res{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.res button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;width:100%;padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.res{list-style:none;margin:0;padding:8px;max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start}
+.res li.note{grid-column:1/-1}
+.res button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;width:100%;height:100%;padding:0 0 6px;cursor:pointer;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pan)}
+.res .sp{flex-direction:column;align-items:stretch;gap:4px}.res .sp>span:last-child{padding:0 6px;line-height:1.2;overflow-wrap:anywhere}.res .sp b{font-size:14px}
+.res .mini{width:100%;height:auto;aspect-ratio:1;border-radius:0}.res .tag{align-self:flex-start;margin:0 6px;font-size:11px}
 .res button:hover{background:var(--pan)}
-.res em{color:var(--mut);font-size:14px}
+.res em{color:var(--mut);font-size:12px}
+.nofoto{display:grid!important;place-items:center;font-size:11px;color:var(--mut);font-style:normal}
+.res .tag,.gcard .tag{white-space:normal;max-width:calc(100% - 8px);line-height:1.15;hyphens:auto;overflow-wrap:anywhere}.res .sp>span:last-child,.gcard .gtx{overflow-wrap:normal;word-break:normal;hyphens:auto}
 .sp{display:flex;gap:10px;align-items:center}
 .mini{width:46px;height:46px;border-radius:8px;object-fit:cover;flex:none;background:var(--pan)}
 .selph{display:block;width:100%;aspect-ratio:4/3;max-height:280px;object-fit:cover;border-radius:8px}
@@ -161,9 +167,9 @@ dialog h2{margin-bottom:10px}
 .eco-card h3{margin:0;font:700 26px/1.05 "Barlow Condensed",sans-serif}
 .eco-card h4{margin:12px 0 2px;font:700 17px "Barlow Condensed",sans-serif;color:var(--g)}
 .eco-card p{margin:2px 0}
-.spchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.spchips button{display:flex;gap:6px;align-items:center;font:500 14px Barlow,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:3px 10px 3px 3px;min-height:36px;cursor:pointer}
-.spchips img,.spchips .mini{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.spchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.spchips button{display:flex;flex-direction:column;gap:4px;align-items:stretch;text-align:center;font:500 13px/1.15 Barlow,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:0 0 6px;overflow:hidden;cursor:pointer;overflow-wrap:anywhere}
+.spchips img,.spchips .mini{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:0;object-fit:cover;background:var(--pan)}
 .legend button{all:unset;cursor:pointer;display:inline-flex;align-items:center}
 .legend button:hover{text-decoration:underline}
 .linkbtn{all:unset;cursor:pointer;color:var(--g);font-weight:600;text-decoration:underline}
@@ -397,7 +403,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function search(){const q=norm($('#q').value.trim());let r=SP.filter(s=>(grp==='Todos'||s[2]===grp)&&(!q||norm(s[0]+' '+s[1]).includes(q)));
  if(!q&&grp==='Todos')r=r.filter(s=>s[4]!=='LC'&&s[4]!=='SC').concat(r.filter(s=>s[4]==='LC'));
- $('#res').innerHTML=r.slice(0,40).map(s=>`<li><button type="button" data-s="${esc(s[1])}"><span class="sp">${FOTO[s[1]]?`<img class="mini" src="${esc(FOTO[s[1]].f)}" alt="" loading="lazy">`:'<span class="mini"></span>'}<span><b>${esc(s[0]||s[1])}</b><br><em>${esc(s[1])}</em></span></span>${s[5].includes('i')?'<span class="tag t-inv">Invasora</span>':tagCat(s[4])}</button></li>`).join('')||'<li class="note" style="padding:12px">No aparece. Usá “No sé qué especie es” y un técnico la identifica.</li>'}
+ $('#res').innerHTML=r.slice(0,40).map(s=>`<li><button type="button" data-s="${esc(s[1])}"><span class="sp">${FOTO[s[1]]?`<img class="mini" src="${esc(FOTO[s[1]].f)}" alt="" loading="lazy">`:'<span class="mini nofoto">Sin foto</span>'}<span><b>${esc(s[0]||s[1])}</b><br><em>${esc(s[1])}</em></span></span>${s[5].includes('i')?'<span class="tag t-inv">Invasora</span>':tagCat(s[4])}</button></li>`).join('')||'<li class="note" style="padding:12px">No aparece. Usá “No sé qué especie es” y un técnico la identifica.</li>'}
 $('#q').addEventListener('input',search);
 $('#res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=SP.find(s=>s[1]===b.dataset.s);sel=spObj(r);showSel()});
 $('#nose').addEventListener('click',()=>{sel={comun:'Especie sin identificar',sci:'',grupo:grp==='Todos'?'':grp,origen:'',cat:'?',flags:'',aviso:''};showSel()});
@@ -532,7 +538,7 @@ $('#glugar').addEventListener('change',e=>{geco=e.target.value;gecoChips();gn=60
 // Especies de un lugar, de la más registrada a la menos
 function lugTop(n,max){if(!ECOSP||lugIdx(n)<0)return[];const i=lugIdx(n),min=(s)=>ECOSP.tipo[i]==='eco'&&s[2]==='Ave'?2:1;
  const r=SP.filter(s=>{const v=ECOSP.sp[s[1]];return v&&v[i]>=min(s)}).sort((a,b)=>ECOSP.sp[b[1]][i]-ECOSP.sp[a[1]][i]);return max?r.slice(0,max):r}
-const spChip=sci=>{const s=spBy(sci);if(!s)return'';const ph=FOTO[sci];return`<button type="button" data-ficha="${esc(sci)}">${ph?`<img src="${esc(ph.f)}" alt="">`:'<span class="mini"></span>'}${esc(s[0])}</button>`};
+const spChip=sci=>{const s=spBy(sci);if(!s)return'';const ph=FOTO[sci];return`<button type="button" data-ficha="${esc(sci)}">${ph?`<img src="${esc(ph.f)}" alt="" loading="lazy">`:'<span class="mini nofoto">Sin foto</span>'}${esc(s[0])}</button>`};
 function lugBloque(n){const all=lugTop(n);if(!ECOSP)return'';if(!all.length)return`<h4>Especies registradas</h4><p>Todavía no hay registros con ubicación en GBIF para este lugar. ¡Tus registros pueden ser los primeros!</p>`;
  return`<h4>Especies más registradas</h4><div class="spchips toplist">${all.slice(0,12).map(s=>spChip(s[1])).join('')}</div><button type="button" class="btn" style="margin-top:10px" data-eco-esp="${esc(n)}">Ver las ${all.length} especies de ${esc(lugNombre(n))}</button>`}
 const gecoChips=()=>{const sl=$('#glugar');if(sl)sl.value=lugTipo(geco)==='eco'||!geco?'':geco;$('#geco').innerHTML=`<button type="button" aria-pressed="${!geco}" data-eco-f="">Toda la provincia</button>`+ECO.map(e=>`<button type="button" aria-pressed="${geco===e.n}" data-eco-f="${esc(e.n)}"><i style="background:${e.c}"></i>${esc(e.n)}</button>`).join('')};gecoChips();
@@ -609,7 +615,7 @@ function porList(){if(!PORT){$('#porlist').textContent='Cargando portales…';re
 function porCard(n){const q=PORT&&PORT.portales.find(x=>x.n===n);if(!q)return;$('#ecoinfo').innerHTML=`<div class="eco-card porcard" style="border-left-color:#c98f3e">${porHTML(q,true)}</div>`;$('#ecoinfo').scrollIntoView({behavior:'smooth',block:'start'})}
 function porMapa(n){const q=PORT&&PORT.portales.find(x=>x.n===n);if(!q||q.lat==null)return;goTab('mapa');const st=MAPS.b;if(!st)return;st.lay.por=true;const cb=st.svg.parentNode.querySelector('[data-l=por]');if(cb)cb.checked=true;const[x,y]=px(q.lon,q.lat),w=(W0()+16)*.3,h=(H0()+16)*.3;st.vb={x:x-w/2,y:y-h/2,w,h};draw('b');apply(st);porCard(n)}
 function ecoCard(n,scroll){const E=ECOINFO[n];if(!E)return;ecoSel=n;const pct=(CAP?.eco||[]).find(e=>e[0]===n)?.[2];const recs=MAPREC.filter(r=>r.eco===n);const dest=[...new Set(recs.filter(r=>kindOf(r)!=='nat').map(r=>r.especie))];
- const chip=sci=>{const s=spBy(sci);if(!s)return'';const ph=FOTO[sci];return`<button type="button" data-ficha="${esc(sci)}">${ph?`<img src="${esc(ph.f)}" alt="">`:'<span class="mini"></span>'}${esc(s[0])}</button>`};
+ const chip=sci=>{const s=spBy(sci);if(!s)return'';const ph=FOTO[sci];return`<button type="button" data-ficha="${esc(sci)}">${ph?`<img src="${esc(ph.f)}" alt="" loading="lazy">`:'<span class="mini nofoto">Sin foto</span>'}${esc(s[0])}</button>`};
  $('#ecoinfo').innerHTML=`<div class="eco-card" style="border-left-color:${ecoColor(n)}"><h3>${esc(n)}</h3>${pct?`<p class="note">${pct}% de la superficie de Corrientes</p>`:''}<p>${esc(E.resumen)}</p><h4>Paisaje</h4><p>${esc(E.paisaje)}</p><h4>Fauna emblemática</h4><div class="spchips">${E.fauna.map(chip).join('')}</div>${lugBloque(n)}${E.nacional?`<h4>En todo el país</h4><p>${esc(E.nacional)}</p>`:''}<h4>Áreas protegidas</h4><p>${esc(E.areas)}</p><h4>Amenazas</h4><p>${esc(E.amenazas)}</p><h4>Un dato</h4><p>${esc(E.dato)}</p>${E.fuente&&/^https:\/\/www\.argentina\.gob\.ar\//.test(E.fuente)?`<p class="note" style="margin-top:8px">Fuente: <a href="${esc(E.fuente)}" target="_blank" rel="noopener">Parques Nacionales, argentina.gob.ar</a></p>`:''}<h4>En la app</h4><p>${recs.length} ${recs.length===1?'registro':'registros'}${dest.length?'; destacados: ':''}</p>${dest.length?`<div class="spchips">${dest.map(chip).join('')}</div>`:''}</div>`;
  if(scroll)$('#ecoinfo').scrollIntoView({behavior:'smooth',block:'start'})}
 document.addEventListener('click',e=>{const ec=e.target.closest('[data-eco-card]');if(ec){e.preventDefault();ecoCard(ec.dataset.ecoCard,true);return}const pm=e.target.closest('[data-portal-map]');if(pm){e.preventDefault();porMapa(pm.dataset.portalMap);return}const ve=e.target.closest('[data-eco-esp]');if(ve){e.preventDefault();verEspeciesEco(ve.dataset.ecoEsp);return}const rg=e.target.closest('[data-registrar]');if(rg){e.preventDefault();registrarEsta(rg.dataset.registrar);return}const f=e.target.closest('[data-ficha]');if(f){e.preventDefault();const d=$('#ficha');if(d.open)d.close();abrirFicha(f.dataset.ficha);return}const c=e.target.closest('[data-eco]');if(c){e.preventDefault();ecoCard(c.dataset.eco,true)}});
