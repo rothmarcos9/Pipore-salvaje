@@ -101,3 +101,25 @@ create policy "subir sonidos de registros" on storage.objects
 -- correr esto con su correo:
 -- insert into public.tecnicos (user_id, nombre)
 -- select id, 'Nombre Apellido' from auth.users where email = 'correo@ejemplo.com';
+
+-- Contador de visitas: cada apertura de la app (una vez por sesión del navegador) suma una visita.
+-- "visitante" es un identificador al azar guardado en el navegador, sin datos personales.
+create table if not exists public.visitas (
+  id bigint generated always as identity primary key,
+  creado timestamptz not null default now(),
+  visitante uuid
+);
+alter table public.visitas enable row level security;
+
+create or replace function public.sumar_visita(v uuid default null)
+returns json language plpgsql security definer set search_path = public as $$
+begin
+  if v is not null then insert into public.visitas (visitante) values (v); end if;
+  return json_build_object(
+    'visitas', (select count(*) from public.visitas),
+    'visitantes', (select count(distinct visitante) from public.visitas),
+    'hoy', (select count(*) from public.visitas where creado >= date_trunc('day', now() at time zone 'America/Argentina/Buenos_Aires') at time zone 'America/Argentina/Buenos_Aires')
+  );
+end $$;
+revoke all on function public.sumar_visita(uuid) from public;
+grant execute on function public.sumar_visita(uuid) to anon, authenticated;
