@@ -18,6 +18,8 @@ La app se instala en el celular y funciona sin internet. Los registros que se ha
 
 ## Qué incluye
 
+- **Especies por ecorregión:** en la pestaña Especies se elige una ecorregión y aparecen las especies con registros ahí, de la más registrada a la menos (datos de GBIF: iNaturalist, eBird y museos; ver `eco_especies.json`).
+- **Áreas protegidas oficiales (IGN):** parques y reservas nacionales, provinciales y municipales, la Reserva Natural de la Defensa Campo Avalos, el sitio Ramsar Iberá y la reserva íctica Isoró.
 - **Registro por sonido:** se graba hasta un minuto de canto o llamada (aves, ranas, carayá) o se elige un audio ya grabado. La app muestra el espectrograma y el técnico lo escucha al validar. Los audios se guardan en el depósito `sonidos` de Supabase.
 - **Reconocimiento automático del sonido:** con el modelo BirdNET+ V3.0 (Cornell Lab of Ornithology y TU Chemnitz, licencia Apache 2.0) la app sugiere hasta tres especies de la lista de Corrientes, siempre como sugerencia a confirmar por los técnicos. También avisa si se oyen disparos, motosierras o motores. Corre en el celular: la primera vez descarga 82 MB y después funciona sin internet. Ver `modelo/LEEME.md`.
 - **915 especies de Corrientes:** aves, peces, mamíferos, reptiles, anfibios e invasoras. Traen la categoría nacional de conservación, las especies Monumento Natural y avisos para las especies venenosas.
