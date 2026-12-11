@@ -123,3 +123,57 @@ begin
 end $$;
 revoke all on function public.sumar_visita(uuid) from public;
 grant execute on function public.sumar_visita(uuid) to anon, authenticated;
+
+-- ============ Herramientas de la Dirección: recorridas e incidentes ============
+-- Solo los técnicos y guardaparques habilitados (tabla tecnicos) pueden cargar y ver estos datos.
+create table if not exists public.recorridas (
+  id uuid primary key default gen_random_uuid(),
+  creado timestamptz not null default now(),
+  inicio timestamptz not null,
+  fin timestamptz,
+  km numeric(8,2),
+  puntos integer,
+  track jsonb,                -- [[lon, lat, segundos_unix], ...]
+  area text,
+  nota text check (char_length(nota) <= 1000),
+  autor uuid default auth.uid()
+);
+create table if not exists public.incidentes (
+  id uuid primary key default gen_random_uuid(),
+  creado timestamptz not null default now(),
+  fecha timestamptz not null,
+  tipo text not null check (tipo in ('fuego','caza','pesca','tala','ganado','basura','camino','intrusion','fauna_herida','otro')),
+  gravedad text not null default 'media' check (gravedad in ('baja','media','alta')),
+  lat double precision not null check (lat between -90 and 90),
+  lon double precision not null check (lon between -180 and 180),
+  area text,
+  eco text,
+  nota text check (char_length(nota) <= 1000),
+  foto text,
+  recorrida uuid references public.recorridas on delete set null,
+  estado text not null default 'abierto' check (estado in ('abierto','atendido')),
+  autor uuid default auth.uid(),
+  atendido_por uuid,
+  atendido_en timestamptz
+);
+create index if not exists incidentes_fecha_idx on public.incidentes (fecha desc);
+alter table public.recorridas enable row level security;
+alter table public.incidentes enable row level security;
+
+drop policy if exists "tecnicos recorridas" on public.recorridas;
+create policy "tecnicos recorridas" on public.recorridas
+  for all to authenticated using (public.es_tecnico()) with check (public.es_tecnico());
+drop policy if exists "tecnicos incidentes" on public.incidentes;
+create policy "tecnicos incidentes" on public.incidentes
+  for all to authenticated using (public.es_tecnico()) with check (public.es_tecnico());
+
+-- Fotos de incidentes: depósito privado, solo técnicos
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('incidentes', 'incidentes', false, 10485760, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do nothing;
+drop policy if exists "tecnicos suben fotos de incidentes" on storage.objects;
+create policy "tecnicos suben fotos de incidentes" on storage.objects
+  for insert to authenticated with check (bucket_id = 'incidentes' and public.es_tecnico());
+drop policy if exists "tecnicos ven fotos de incidentes" on storage.objects;
+create policy "tecnicos ven fotos de incidentes" on storage.objects
+  for select to authenticated using (bucket_id = 'incidentes' and public.es_tecnico());

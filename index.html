@@ -134,7 +134,17 @@ svg.map{aspect-ratio:1/1;cursor:crosshair;background:var(--out);border-radius:10
 svg text{paint-order:stroke;stroke:var(--bg);stroke-width:calc(3px*var(--dot,1));font:500 var(--fs,9px) Barlow,sans-serif;fill:var(--ink);pointer-events:none}
 svg text.dl{fill:var(--mut);font-style:italic}
 svg text.al{fill:var(--park);font-weight:600}svg text.al.prov{fill:var(--prov)}svg text.al.mun{fill:var(--mun)}
-svg .foco{cursor:pointer}svg .foco path{fill:#e4572e;stroke:#fff;stroke-width:1.2px}
+svg .incm{cursor:pointer}svg .foco{cursor:pointer}
+.gestion-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-left:5px solid var(--g);border-radius:10px;background:var(--pan);font-size:15px}.gb-btns{display:flex;flex-wrap:wrap;gap:8px}
+.gp-grid,.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}@media (max-width:760px){.gp-grid,.tgrid{grid-template-columns:1fr}}
+h3.sub{font:700 19px "Barlow Condensed",sans-serif;margin:16px 0 6px;color:var(--g)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.kpis>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--pan)}.kpis b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--ink)}.kpis span{display:block;font-weight:600}.kpis em{display:block;font-style:normal;font-size:13px;color:var(--mut)}.kpis .warn-k{border-color:#c0392b;background:color-mix(in srgb,#c0392b 9%,var(--bg))}
+.kpis-sm{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis-sm b{font-size:20px;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl .n{text-align:right;font-variant-numeric:tabular-nums}
+svg.chart{width:100%;height:auto;display:block}
+.inc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;background:var(--bg)}.inc-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.inc-acc{display:flex;gap:10px;align-items:center;margin-top:6px}
+.tab-ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:10px 0}.tab-ctrl label{display:flex;flex-direction:column;font-weight:600;gap:4px}.tab-ctrl select{font:inherit;font-weight:400;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.lbl{display:block;font-weight:600;margin:10px 0 4px}svg .foco path{fill:#e4572e;stroke:#fff;stroke-width:1.2px}
 .focoaviso{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--pan);font-size:15px}.focoaviso.alerta{border-color:#e4572e;background:color-mix(in srgb,#e4572e 12%,var(--bg))}.focoaviso svg{flex:none;margin-top:2px}.focoaviso p{margin:0}.focoaviso .note{margin-top:2px}
 svg .portal{cursor:pointer}svg .portal path{fill:#5a3815;stroke:#f2b705;stroke-width:1.4px}svg text.pl{fill:#5a3815;font-weight:700}
 .porlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
@@ -191,6 +201,7 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
 
 <main class="gut">
   <section id="v-reg" class="reg">
+    <div class="gestion-bar" hidden><span><b>Dirección de Parques y Reservas</b> · herramientas internas</span><span class="gb-btns"><button type="button" class="btn ghost" data-gestion="gp">Modo guardaparque</button><button type="button" class="btn ghost" data-gestion="tab">Tablero e informes</button></span></div>
     <div class="card mapbox">
       <svg class="map" id="pickmap" role="img" aria-label="Mapa de Corrientes con ecorregiones; tocá para marcar el lugar"></svg>
       <div class="maphint"><span>Tocá el mapa para marcar el punto · rueda o botones para acercar · arrastrá para moverte</span><span id="pickinfo"></span></div>
@@ -262,12 +273,42 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
     <p class="note" id="porgen" style="margin-top:16px"></p>
   </section>
 
+  <section id="v-gp" hidden>
+    <h2 style="margin:4px 0 2px">Modo guardaparque</h2>
+    <p class="note" style="margin:0">Recorridas con trayecto GPS e incidentes en el área. Funciona sin señal: lo cargado se envía al recuperar la conexión.</p>
+    <p class="banner" id="gpmsg" hidden></p>
+    <div class="gp-grid">
+      <div class="card"><h3 class="sub" style="margin-top:0">Recorrida</h3>
+        <svg class="map" id="gpmap" role="img" aria-label="Mapa con el trayecto de la recorrida" style="aspect-ratio:4/3"></svg>
+        <div id="recinfo"></div>
+        <label class="lbl" for="recnota">Nota de la recorrida (opcional)</label><input id="recnota" type="text" maxlength="1000" placeholder="Ej.: recorrida por el camino al estero">
+        <button type="button" class="btn" id="recbtn" style="width:100%;margin-top:10px">Iniciar recorrida</button></div>
+      <div class="card"><h3 class="sub" style="margin-top:0">Reportar un incidente</h3>
+        <div class="chips" id="inctipos"></div>
+        <p class="lbl" style="margin-top:12px">Gravedad</p><div class="chips" id="incgrav"></div>
+        <p class="lbl" style="margin-top:12px">Ubicación</p><p id="incpos" class="note" style="margin:0">—</p><button type="button" class="linkbtn" id="incubicar">Actualizar ubicación</button>
+        <label class="lbl" for="incnota" style="margin-top:10px">Qué pasó</label><textarea id="incnota" rows="3" maxlength="1000" placeholder="Ej.: cartuchos y huellas de vehículo cerca del estero"></textarea>
+        <span class="file btn ghost" style="margin-top:8px">Agregar foto<input id="incfoto" type="file" accept="image/*" capture="environment"></span> <span class="note" id="incfotoinfo"></span>
+        <button type="button" class="btn" id="incguardar" style="width:100%;margin-top:12px">Guardar incidente</button>
+        <p class="note">Las fotos e incidentes solo los ve el personal de la Dirección.</p></div>
+    </div>
+    <div class="card"><h3 class="sub" style="margin-top:0">Incidentes</h3><div id="inclist"></div></div>
+    <div class="card"><h3 class="sub" style="margin-top:0">Últimas recorridas</h3><div id="reclist"></div></div>
+  </section>
+
+  <section id="v-tab" hidden>
+    <h2 style="margin:4px 0 2px">Tablero de la Dirección</h2>
+    <div class="tab-ctrl"><label>Período <select id="tabper"><option value="30d">Últimos 30 días</option><option value="12m" selected>Últimos 12 meses</option><option value="todo">Todo</option></select></label><label>Lugar <select id="tablug"><option value="">Toda la provincia</option></select></label><button type="button" class="btn" id="tabpdf">Informe en PDF</button></div>
+    <div id="tabbody"></div>
+  </section>
+
   <section id="v-mapa" class="mapview" hidden>
     <div class="card mapbox"><div class="focoaviso" id="focoaviso" hidden></div><div class="chips" id="mapfil" style="padding:2px 6px 8px"></div><svg class="map" id="bigmap" role="img" aria-label="Mapa de registros; tocá un marcador para ver el registro o una zona para ver su ecorregión"></svg><div class="maphint"><span>Tocá un marcador para ver el registro · tocá una ecorregión, parque, reserva o portal para ver sus especies</span><label id="ejwrap" hidden><input type="checkbox" id="ejemplos" checked style="width:18px;height:18px;min-height:0;vertical-align:-3px"> Mostrar registros de ejemplo</label></div><div class="legend" id="leg2"></div></div>
     <div><h2>Lo registrado hasta ahora</h2><div class="stats" id="stats"></div><p class="note">Las especies amenazadas se muestran en un área aproximada salvo para técnicos, para no facilitar la caza. Ecorregiones según la capa oficial del Ministerio de Ambiente.</p><div id="ecotab"></div><div id="ecoinfo"></div></div>
   </section>
 
   <section id="v-lista" hidden>
+    <div class="gestion-bar" hidden><span><b>Dirección de Parques y Reservas</b> · herramientas internas</span><span class="gb-btns"><button type="button" class="btn ghost" data-gestion="gp">Modo guardaparque</button><button type="button" class="btn ghost" data-gestion="tab">Tablero e informes</button></span></div>
     <div id="alertas"></div>
     <div id="modo"></div>
     <div class="bar"><div class="chips" id="fil"></div><span class="hdr-actions"><button class="btn ghost" id="refrescar" type="button">Actualizar</button><button class="btn ghost" id="csv" type="button" hidden>Descargar CSV</button></span></div>
@@ -320,9 +361,9 @@ function depOf(lo,la){if(!CAP)return null;for(const[n,g]of CAP.dep)if(inRings(lo
 const dPath=g=>{if(!g)return'';const line=l=>l.map((p,i)=>(i?'L':'M')+px(p[0],p[1]).join(',')).join('');if(g.type==='Polygon')return g.coordinates.map(r=>line(r)+'Z').join('');if(g.type==='MultiPolygon')return g.coordinates.map(p=>p.map(r=>line(r)+'Z').join('')).join('');if(g.type==='LineString')return line(g.coordinates);if(g.type==='MultiLineString')return g.coordinates.map(line).join('');if(g.type==='GeometryCollection')return g.geometries.map(dPath).join('');return''};
 const MAPS={};
 function baseMap(svg,id){
- const st={vb:null,lay:{eco:true,dep:false,ap:true,por:true,fuego:true},svg};MAPS[id]=st;
+ const st={vb:null,lay:{eco:true,dep:false,ap:true,por:true,fuego:true,inc:true},svg};MAPS[id]=st;
  const box=svg.parentNode;const ctl=document.createElement('div');ctl.className='mapctl';
- ctl.innerHTML=`<label><input type="checkbox" data-l="eco"${st.lay.eco?' checked':''}> Ecorregiones</label><label><input type="checkbox" data-l="dep"> Departamentos</label><label><input type="checkbox" data-l="ap" checked> Áreas protegidas</label><label><input type="checkbox" data-l="por" checked> Portales del Iberá</label><label><input type="checkbox" data-l="fuego" checked> Focos de calor (48 h)</label><span class="zoom"><button type="button" data-z="in" aria-label="Acercar">+</button><button type="button" data-z="out" aria-label="Alejar">−</button><button type="button" data-z="reset">Ver todo</button></span>`;
+ ctl.innerHTML=`<label><input type="checkbox" data-l="eco"${st.lay.eco?' checked':''}> Ecorregiones</label><label><input type="checkbox" data-l="dep"> Departamentos</label><label><input type="checkbox" data-l="ap" checked> Áreas protegidas</label><label><input type="checkbox" data-l="por" checked> Portales del Iberá</label><label><input type="checkbox" data-l="fuego" checked> Focos de calor (48 h)</label><label hidden><input type="checkbox" data-l="inc" checked> Incidentes abiertos</label><span class="zoom"><button type="button" data-z="in" aria-label="Acercar">+</button><button type="button" data-z="out" aria-label="Alejar">−</button><button type="button" data-z="reset">Ver todo</button></span>`;
  box.insertBefore(ctl,svg);
  ctl.addEventListener('change',e=>{const l=e.target.dataset.l;if(!l)return;st.lay[l]=e.target.checked;draw(id)});
  ctl.addEventListener('click',e=>{const z=e.target.dataset.z;if(!z)return;if(z==='reset')st.vb=full();else zoomAt(st,z==='in'?.6:1/.6,st.vb.x+st.vb.w/2,st.vb.y+st.vb.h/2);apply(st)});
@@ -332,7 +373,7 @@ function baseMap(svg,id){
  let drag=null;
  svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vb:{...st.vb},moved:false,t:e.target};svg.setPointerCapture(e.pointerId)});
  svg.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6)drag.moved=true;if(!drag.moved)return;const r=svg.getBoundingClientRect(),s=Math.max(st.vb.w/r.width,st.vb.h/r.height);st.vb.x=drag.vb.x-dx*s;st.vb.y=drag.vb.y-dy*s;apply(st)});
- svg.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const pt=drag.t&&drag.t.closest&&drag.t.closest('[data-portal]');const fc=drag.t&&drag.t.closest&&drag.t.closest('[data-foco]');if(fc&&svg.onfoco){svg.onfoco(+fc.dataset.foco);drag=null;return}const lg=drag.t&&drag.t.closest&&drag.t.closest('[data-lug]');if(lg&&svg.onlug){svg.onlug(lg.dataset.lug,lg.dataset.lugsub);drag=null;return}const m=drag.t&&drag.t.closest&&drag.t.closest('[data-i]');if(pt&&svg.onportal)svg.onportal(pt.dataset.portal);else if(m&&svg.onmark)svg.onmark(+m.dataset.i);else if(svg.onpick){const q=toUser(e.clientX,e.clientY);svg.onpick(B[0]+q.x/(K*100),B[3]-q.y/100)}}drag=null});
+ svg.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const pt=drag.t&&drag.t.closest&&drag.t.closest('[data-portal]');const ic=drag.t&&drag.t.closest&&drag.t.closest('[data-inc]');if(ic&&window.incCard&&id==='b'){window.incCard(ic.dataset.inc);drag=null;return}const fc=drag.t&&drag.t.closest&&drag.t.closest('[data-foco]');if(fc&&svg.onfoco){svg.onfoco(+fc.dataset.foco);drag=null;return}const lg=drag.t&&drag.t.closest&&drag.t.closest('[data-lug]');if(lg&&svg.onlug){svg.onlug(lg.dataset.lug,lg.dataset.lugsub);drag=null;return}const m=drag.t&&drag.t.closest&&drag.t.closest('[data-i]');if(pt&&svg.onportal)svg.onportal(pt.dataset.portal);else if(m&&svg.onmark)svg.onmark(+m.dataset.i);else if(svg.onpick){const q=toUser(e.clientX,e.clientY);svg.onpick(B[0]+q.x/(K*100),B[3]-q.y/100)}}drag=null});
  svg.innerHTML=PAT(id)+`<g class="layers"></g><g class="labels"></g><g id="pts${id}"></g>`;apply(st);draw(id)}
 function zoomAt(st,f,cx,cy){const w=Math.min(W0()+16,Math.max(12,st.vb.w*f)),h=w*(st.vb.h/st.vb.w);st.vb={x:cx-(cx-st.vb.x)*(w/st.vb.w),y:cy-(cy-st.vb.y)*(h/st.vb.h),w,h}}
 function apply(st){const v=st.vb;st.svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);st.svg.style.setProperty('--fs',(9*v.w/(W0()+16)).toFixed(3)+'px');st.svg.style.setProperty('--dot',(v.w/(W0()+16)).toFixed(4));labels(st);if(st.svg.id==='bigmap'&&PTS_OK)drawPts()}
@@ -353,6 +394,7 @@ function draw(id){const st=MAPS[id];if(!CAP){st.svg.querySelector('.layers').inn
  const leg=st.svg.parentNode.querySelector('.legend');if(leg)leg.innerHTML=(L.eco?CAP.eco.slice().sort((a,b)=>b[2]-a[2]).map(([n,,p])=>`<button type="button" data-eco="${esc(n)}" title="Ver ficha de ${esc(n)}"><i style="background:${ecoColor(n)}"></i>${esc(n)} <em>&nbsp;${p}%</em></button>`).join(''):'')+(L.ap?`<span><i style="background:color-mix(in srgb,var(--park) 25%,transparent);border-color:var(--park)"></i>Parque o reserva nacional</span><span><i style="background:color-mix(in srgb,var(--prov) 12%,transparent);border:1.5px dashed var(--prov)"></i>Área provincial</span><span><i style="background:color-mix(in srgb,var(--mun) 30%,transparent);border-color:var(--mun)"></i>Área municipal</span><span><i style="border:1.5px dashed var(--park);background:transparent"></i>Sitio Ramsar</span><span><i style="background:var(--prov);border-radius:50%"></i>Reserva íctica</span>`:'')+(L.fuego?`<span><svg width="14" height="14" viewBox="-7 -8 14 16" style="vertical-align:-2px;margin-right:6px"><path d="M0 -7c3 3 6 6 6 10a6 6 0 0 1-12 0c0-2 1-4 2-5c0 2 1 3 2 3c-1-3 0-6 2-8z" fill="#e4572e"/></svg>Foco de calor (satélite)</span>`:'')+(L.por?`<span><svg width="14" height="14" viewBox="-6 -6 12 12" style="vertical-align:-2px;margin-right:6px"><path d="M-5 5V-1a5 5 0 0 1 10 0v6h-3V0a2 2 0 0 0-4 0v5z" fill="#5a3815" stroke="#f2b705" stroke-width="1.2"/></svg>Portal del Iberá</span>`:'')+(id==='b'?symLegend():'')}
 const legend=()=>{};
 function labels(st){const g=st.svg.querySelector('.labels');if(!g||!CAP)return;const L=st.lay,k=st.vb.w/(W0()+16),P=[];
+ if(window.incMarks)P.push(window.incMarks(L,k));
  if(L.fuego&&FOC)FOC.focos.forEach((f,i)=>{const[x,y]=px(f.lon,f.lat);P.push(`<g class="foco" data-foco="${i}" transform="translate(${x} ${y})"><g style="scale:${(k*1).toFixed(4)}"><title>Foco de calor ${esc(horaAR(f.utc))}</title><circle r="8" fill="transparent"/><path d="M0 -7c3 3 6 6 6 10a6 6 0 0 1-12 0c0-2 1-4 2-5c0 2 1 3 2 3c-1-3 0-6 2-8z" vector-effect="non-scaling-stroke"/></g></g>`)});
  if(L.por&&PORT)for(const q of PORT.portales){if(q.lat==null)continue;const[x,y]=px(q.lon,q.lat);P.push(`<g class="portal" data-portal="${esc(q.n)}" transform="translate(${x} ${y})"><g style="scale:${(k*1).toFixed(4)}"><title>Portal ${esc(q.n)}</title><circle r="8" fill="transparent"/><path d="M-5 5V-1a5 5 0 0 1 10 0v6h-3V0a2 2 0 0 0-4 0v5z" vector-effect="non-scaling-stroke"/></g></g>`);if(k<.7&&q.n!=='Parque Nacional Mburucuyá')P.push(`<text class="pl" x="${x}" y="${y}" dy="1.9em" text-anchor="middle">Portal ${esc(q.n)}</text>`)}
  if(L.dep)for(const[n,,c]of CAP.dep){const[x,y]=px(c[0],c[1]);P.push(`<text class="dl" x="${x}" y="${y}" text-anchor="middle">${esc(n)}</text>`)}
@@ -528,7 +570,7 @@ let flushing=false;async function flush(){if(flushing||!sb||!navigator.onLine)re
 $('#flush').addEventListener('click',flush);addEventListener('online',()=>{flush();estado()});addEventListener('offline',estado);
 
 // --- views
-function goTab(v){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));for(const k of['reg','esp','por','mapa','lista'])$('#v-'+k).hidden=k!==v;if(v==='esp')guia();if(v==='por')porList();scrollTo({top:0})}
+function goTab(v){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));for(const k of['reg','esp','por','mapa','lista','gp','tab'])$('#v-'+k).hidden=k!==v;if(v==='esp')guia();if(v==='por')porList();if(window.alAbrir)window.alAbrir(v);scrollTo({top:0})}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.v)});
 // --- guía de especies
 let gg='Todos',ge='Todas',gn=60,geco='',ECOSP=null;
@@ -688,7 +730,7 @@ function estado(){$('#role').textContent=!navigator.onLine?'Sin conexión: se gu
 async function loadRecs(){if(!sb||!navigator.onLine)return;const q=tech?sb.from('registros').select('*'):sb.from('registros_publicos').select('*');const{data,error}=await q.order('creado',{ascending:false}).limit(1000);if(!error){recs=data||[];render()}}
 $('#refrescar').addEventListener('click',()=>{flush();loadRecs()});
 async function sesion(){if(!sb)return;const{data}=await sb.auth.getSession();me=data.session?.user?.id||null;tech=false;
- if(me){const r=await sb.rpc('es_tecnico');tech=r.data===true}estado();loadRecs()}
+ if(me){const r=await sb.rpc('es_tecnico');tech=r.data===true}estado();loadRecs();if(window.gestionRecargar)window.gestionRecargar()}
 const C=window.FC_CONFIG||{};
 // Contador de visitas (una por sesión del navegador; el visitante es un id al azar, sin datos personales)
 async function visitas(){try{let v=null,nueva=false;try{if(!sessionStorage.getItem('ps-visita')){nueva=true;v=localStorage.getItem('ps-visitante');if(!v){v=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));localStorage.setItem('ps-visitante',v)}}}catch(e){}
@@ -708,5 +750,8 @@ $('#instalar').addEventListener('click',async()=>{if(!deferred)return;deferred.p
 if('serviceWorker' in navigator){let recargando=false;const habia=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!habia||recargando)return;recargando=true;location.reload()});
  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const chk=()=>reg.update().catch(()=>{});setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})}).catch(()=>{}))}
+// Puente para gestion.js (herramientas de la Dirección)
+window.PS={get tech(){return tech},get sb(){return sb},get me(){return me},get MAPREC(){return MAPREC},get CAP(){return CAP},$,esc,px,apAt,ecoOf,uid,W0,H0,apply,draw,baseMap,labels,MAPS,ECO,goTab};
 }
 </script>
+<script src="gestion.js"></script>
