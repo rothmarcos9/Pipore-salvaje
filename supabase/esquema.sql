@@ -177,3 +177,25 @@ create policy "tecnicos suben fotos de incidentes" on storage.objects
 drop policy if exists "tecnicos ven fotos de incidentes" on storage.objects;
 create policy "tecnicos ven fotos de incidentes" on storage.objects
   for select to authenticated using (bucket_id = 'incidentes' and public.es_tecnico());
+
+-- Monitoreo con protocolo (ciervo de los pantanos, yaguareté, invasoras, cámaras trampa)
+create table if not exists public.monitoreos (
+  id uuid primary key default gen_random_uuid(),
+  creado timestamptz not null default now(),
+  fecha timestamptz not null,
+  protocolo text not null check (protocolo in ('ciervo','yaguarete','invasora','camara')),
+  datos jsonb not null default '{}'::jsonb,
+  lat double precision not null check (lat between -90 and 90),
+  lon double precision not null check (lon between -180 and 180),
+  area text,
+  eco text,
+  nota text check (char_length(nota) <= 1000),
+  foto text,
+  recorrida uuid references public.recorridas on delete set null,
+  autor uuid default auth.uid()
+);
+create index if not exists monitoreos_fecha_idx on public.monitoreos (fecha desc);
+alter table public.monitoreos enable row level security;
+drop policy if exists "tecnicos monitoreos" on public.monitoreos;
+create policy "tecnicos monitoreos" on public.monitoreos
+  for all to authenticated using (public.es_tecnico()) with check (public.es_tecnico());

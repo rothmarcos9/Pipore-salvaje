@@ -144,7 +144,7 @@ h3.sub{font:700 19px "Barlow Condensed",sans-serif;margin:16px 0 6px;color:var(-
 svg.chart{width:100%;height:auto;display:block}
 .inc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;background:var(--bg)}.inc-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.inc-acc{display:flex;gap:10px;align-items:center;margin-top:6px}
 .tab-ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:10px 0}.tab-ctrl label{display:flex;flex-direction:column;font-weight:600;gap:4px}.tab-ctrl select{font:inherit;font-weight:400;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.lbl{display:block;font-weight:600;margin:10px 0 4px}svg .foco path{fill:#e4572e;stroke:#fff;stroke-width:1.2px}
+.lbl{display:block;font-weight:600;margin:10px 0 4px}.inp{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.moncampos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}@media (max-width:520px){.moncampos{grid-template-columns:1fr}}svg .foco path{fill:#e4572e;stroke:#fff;stroke-width:1.2px}
 .focoaviso{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--pan);font-size:15px}.focoaviso.alerta{border-color:#e4572e;background:color-mix(in srgb,#e4572e 12%,var(--bg))}.focoaviso svg{flex:none;margin-top:2px}.focoaviso p{margin:0}.focoaviso .note{margin-top:2px}
 svg .portal{cursor:pointer}svg .portal path{fill:#5a3815;stroke:#f2b705;stroke-width:1.4px}svg text.pl{fill:#5a3815;font-weight:700}
 .porlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
@@ -292,6 +292,13 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
         <button type="button" class="btn" id="incguardar" style="width:100%;margin-top:12px">Guardar incidente</button>
         <p class="note">Las fotos e incidentes solo los ve el personal de la Dirección.</p></div>
     </div>
+    <div class="card"><h3 class="sub" style="margin-top:0">Monitoreo con protocolo</h3>
+      <p class="note" style="margin-top:0">Planillas estandarizadas para especies clave. Usa la misma ubicación del reporte de incidentes.</p>
+      <div class="chips" id="monproto"></div><div id="moncampos" class="moncampos"></div>
+      <label class="lbl" for="monnota">Observaciones</label><textarea id="monnota" rows="2" maxlength="1000"></textarea>
+      <span class="file btn ghost" style="margin-top:8px">Agregar foto<input id="monfoto" type="file" accept="image/*" capture="environment"></span>
+      <button type="button" class="btn" id="monguardar" style="width:100%;margin-top:12px">Guardar monitoreo</button>
+      <h3 class="sub">Últimos monitoreos</h3><div id="monlist"></div></div>
     <div class="card"><h3 class="sub" style="margin-top:0">Incidentes</h3><div id="inclist"></div></div>
     <div class="card"><h3 class="sub" style="margin-top:0">Últimas recorridas</h3><div id="reclist"></div></div>
   </section>

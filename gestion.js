@@ -32,15 +32,17 @@ async function cargar(){
  let inc=[],rec=[];
  if(PS.sb&&PS.tech&&navigator.onLine){
   try{const a=await PS.sb.from('incidentes').select('*').order('fecha',{ascending:false}).limit(2000);if(!a.error)inc=a.data||[]}catch(e){}
+  try{const c=await PS.sb.from('monitoreos').select('*').order('fecha',{ascending:false}).limit(2000);if(!c.error)MONS=c.data||[]}catch(e){}
   try{const b=await PS.sb.from('recorridas').select('id,inicio,fin,km,puntos,area,nota,autor').order('inicio',{ascending:false}).limit(500);if(!b.error)rec=b.data||[]}catch(e){}
  }
  const li=LOCAL.filter(x=>x.kind==='inc').map(x=>({...x.data,_k:x.k,_local:true,_foto:x.foto}));
  const lr=LOCAL.filter(x=>x.kind==='rec').map(x=>({...x.data,_k:x.k,_local:true}));
  INCS=li.concat(inc);RECS=lr.concat(rec);
+ const lm=LOCAL.filter(x=>x.kind==='mon').map(x=>({...x.data,_k:x.k,_local:true}));MONS=lm.concat(MONS.filter(m=>!m._local));
  if(demo()&&!INCS.length&&$('#ejemplos')&&$('#ejemplos').checked)INCS=ejemplosInc();
  window.INCS=INCS;
  Object.values(MAPS).forEach(st=>st&&typeof labels==='function'&&labels(st));
- if(!$('#v-gp').hidden)gpLista();
+ if(!$('#v-gp').hidden){gpLista();monLista()}
  if(!$('#v-tab').hidden)tablero();
 }
 function ejemplosInc(){const d=k=>new Date(Date.now()-k*864e5).toISOString();return[
@@ -55,6 +57,7 @@ async function subirPend(){
  for(const it of await pendAll()){
   try{
    if(it.kind==='rec'){const{error}=await PS.sb.from('recorridas').insert(it.data);if(error)throw error}
+   else if(it.kind==='mon'){let foto=null;if(it.foto){const path=`monitoreo/${new Date().toISOString().slice(0,7)}/${uid()}.jpg`;const up=await PS.sb.storage.from('incidentes').upload(path,it.foto,{contentType:'image/jpeg'});if(up.error)throw up.error;foto=path}const{error}=await PS.sb.from('monitoreos').insert({...it.data,foto});if(error)throw error}
    else{let foto=null;if(it.foto){const path=`${new Date().toISOString().slice(0,7)}/${uid()}.jpg`;const up=await PS.sb.storage.from('incidentes').upload(path,it.foto,{contentType:'image/jpeg'});if(up.error)throw up.error;foto=path}
     const{error}=await PS.sb.from('incidentes').insert({...it.data,foto});if(error)throw error}
    await pendDel(it.k)
@@ -167,7 +170,7 @@ function tablero(){if(!$('#tabbody'))return;const{regs,incs,recs}=datosTablero()
   <div><h3 class="sub">Especies más registradas</h3>${top.length?`<table class="tbl"><thead><tr><th>Especie</th><th class="n">Registros</th></tr></thead><tbody>${top.map(([k,v])=>{const[c,s]=k.split('|');return`<tr><td>${esc(c)} <i class="note">${esc(s)}</i></td><td class="n">${v}</td></tr>`}).join('')}</tbody></table>`:'<p class="note">Sin registros en el período.</p>'}</div>
   <div><h3 class="sub">Registros por área protegida</h3>${porArea.length?`<table class="tbl"><tbody>${porArea.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Sin registros.</p>'}
    <h3 class="sub">Incidentes por tipo</h3>${porTipo.length?`<table class="tbl"><tbody>${porTipo.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Sin incidentes en el período.</p>'}</div>
- </div>`}
+ </div>${tableroMon()}`}
 function lugSelTab(){const s=$('#tablug');if(!s||!PS.CAP)return;const ap=PS.CAP.ap.map(a=>`${a[1]} ${a[0]}`);s.innerHTML=`<option value="">Toda la provincia</option><optgroup label="Ecorregiones">${(ECO||[]).map(e=>`<option>${esc(e.n)}</option>`).join('')}</optgroup><optgroup label="Áreas protegidas">${ap.map(a=>`<option>${esc(a)}</option>`).join('')}</optgroup>`;s.value=tLug}
 
 // Informe en PDF: abre una página lista para imprimir o guardar como PDF
@@ -194,6 +197,76 @@ function informe(){const{regs,incs,recs}=datosTablero();const w=window.open('','
 window.incMarks=function(L,k){if(!L.inc||!habilitado())return'';return INCS.filter(x=>x.estado==='abierto').map((x,i)=>{const[X,Y]=px(+x.lon,+x.lat);return`<g class="incm" data-inc="${esc(String(x.id))}" transform="translate(${X} ${Y})"><g style="scale:${(k*1).toFixed(4)}"><title>${esc(TIPOS[x.tipo]||x.tipo)}</title><circle r="8" fill="transparent"/><path d="M0 -7L7 6H-7Z" fill="${GCOL[x.gravedad]||'#c0392b'}" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M0 -2V2M0 3.6V4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g></g>`}).join('')};
 window.incCard=function(id){const x=INCS.find(y=>String(y.id)===String(id));if(!x)return;$('#ecoinfo').innerHTML=`<div class="eco-card" style="border-left-color:${GCOL[x.gravedad]||'#c0392b'}"><h3>Incidente: ${esc(TIPOS[x.tipo]||x.tipo)}</h3>${incHTML(x)}</div>`;$('#ecoinfo').scrollIntoView({behavior:'smooth',block:'start'})};
 
+// ---------- MONITOREO CON PROTOCOLO
+const PROTO={
+ ciervo:{n:'Conteo de ciervo de los pantanos',campos:[
+  ['metodo','Método','sel',['Punto fijo','Transecta a pie','Transecta en lancha','Transecta en vehículo','Conteo aéreo']],
+  ['minutos','Duración (minutos)','num'],['km','Largo de la transecta (km, si corresponde)','num'],
+  ['machos','Machos adultos','num'],['hembras','Hembras adultas','num'],['crias','Crías o juveniles','num'],['sinid','Sin identificar','num'],
+  ['habitat','Ambiente','sel',['Estero','Pastizal inundable','Embalsado','Borde de monte','Otro']]]},
+ yaguarete:{n:'Seguimiento de yaguareté',campos:[
+  ['evidencia','Evidencia','sel',['Avistaje directo','Huella','Cámara trampa','Presa','Heces','Rascadero','Señal de collar']],
+  ['individuo','Individuo (nombre o código, si se conoce)','txt'],['cantidad','Cantidad de individuos','num'],
+  ['crias','¿Con crías?','sel',['No','Sí','No se sabe']],['conducta','Conducta o situación','txt']]},
+ invasora:{n:'Control de especies invasoras',campos:[
+  ['especie','Especie','sel',['Jabalí','Ciervo axis','Antílope negro','Caracol gigante africano','Otra']],
+  ['evidencia','Evidencia','sel',['Avistaje','Hozadas o daño','Huellas','Cámara trampa','Ejemplar abatido en control','Ejemplar capturado']],
+  ['cantidad','Cantidad','num'],['accion','Acción tomada','sel',['Ninguna','Aviso a la Dirección','Control realizado','Seguimiento programado']]]},
+ camara:{n:'Revisión de cámara trampa',campos:[
+  ['estacion','Código de la estación','txt'],['instalada','Fecha de instalación','date'],['dias','Días de funcionamiento','num'],
+  ['eventos','Eventos con fauna','num'],['especies','Especies detectadas (separadas por coma)','txt'],
+  ['estado','Estado de la cámara','sel',['Funcionando','Batería agotada','Memoria llena','Dañada o robada']]]}};
+let MONS=[],monP='ciervo',monFoto=null;
+function monForm(){$('#monproto').innerHTML=Object.entries(PROTO).map(([k,v])=>`<button type="button" aria-pressed="${k===monP}" data-mp="${k}">${esc(v.n)}</button>`).join('');
+ $('#moncampos').innerHTML=PROTO[monP].campos.map(([id,lab,t,ops])=>{const i='mon-'+id;
+  if(t==='sel')return`<label class="lbl" for="${i}">${esc(lab)}</label><select id="${i}" class="inp">${ops.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+  return`<label class="lbl" for="${i}">${esc(lab)}</label><input id="${i}" class="inp" type="${t==='num'?'number':t==='date'?'date':'text'}"${t==='num'?' min="0" inputmode="numeric"':''} maxlength="200">`}).join('')}
+async function guardarMon(){if(!incPos){msg('Falta la ubicación: tocá “Actualizar ubicación” en el reporte de incidentes.');return}
+ const d={};for(const[id,,t]of PROTO[monP].campos){const v=($('#mon-'+id).value||'').trim();if(v!=='')d[id]=t==='num'?+v:v}
+ if(monP==='ciervo')d.total=['machos','hembras','crias','sinid'].reduce((s,k)=>s+(+d[k]||0),0);
+ const l=lugarDe(incPos[0],incPos[1]);
+ const data={id:uid(),fecha:ahora().toISOString(),protocolo:monP,datos:d,lat:incPos[1],lon:incPos[0],area:l.area,eco:l.eco,nota:($('#monnota').value||'').trim().slice(0,1000)||null,recorrida:ACT?ACT.id:null};
+ await pendAdd({kind:'mon',data,foto:monFoto});monFoto=null;$('#monfoto').value='';$('#monnota').value='';monForm();
+ msg(`Monitoreo guardado: ${PROTO[monP].n}${monP==='ciervo'?` · ${d.total} ciervos`:''}.`);subirPend().then(cargar).catch(()=>{})}
+function monLista(){const el=$('#monlist');if(!el)return;const r=MONS.slice(0,8);
+ el.innerHTML=r.length?`<table class="tbl"><thead><tr><th>Fecha</th><th>Protocolo</th><th>Resultado</th></tr></thead><tbody>${r.map(m=>`<tr><td>${esc(fmt(m.fecha))}${m._local?' · <b>sin enviar</b>':''}</td><td>${esc(PROTO[m.protocolo]?.n||m.protocolo)}</td><td>${esc(monRes(m))}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Todavía no hay monitoreos cargados.</p>'}
+function monRes(m){const d=m.datos||{};return m.protocolo==='ciervo'?`${d.total||0} ciervos (${d.machos||0} M, ${d.hembras||0} H, ${d.crias||0} crías) · ${d.metodo||''}`:m.protocolo==='yaguarete'?`${d.evidencia||''}${d.individuo?' · '+d.individuo:''}`:m.protocolo==='invasora'?`${d.especie||''} · ${d.evidencia||''}${d.cantidad?' · '+d.cantidad:''}`:`Estación ${d.estacion||'s/c'} · ${d.eventos||0} eventos${d.especies?' · '+d.especies:''}`}
+
+// ---------- EXPORTACIÓN (CSV, GeoJSON, Darwin Core)
+function bajar(nombre,texto,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const csvq=v=>{const s=v==null?'':String(v);return/[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+const csv=(H,rows)=>'﻿'+[H.join(',')].concat(rows.map(r=>H.map(h=>csvq(r[h])).join(','))).join('\n');
+const hoyS=()=>new Date().toISOString().slice(0,10);
+function regsExport(){const{regs}=datosTablero();return regs.filter(r=>r.lat!=null)}
+function expCSV(){const H=['id','fecha','comun','especie','grupo','origen','cat','tipo','cantidad','lat','lon','eco','depto','area_protegida','estado','nota','foto','sonido'];
+ bajar(`pipore-registros-${hoyS()}.csv`,csv(H,regsExport().map(r=>({...r,area_protegida:lugarDe(+r.lon,+r.lat).area||''}))),'text/csv;charset=utf-8')}
+function expGeo(){const{incs,recs}=datosTablero();const F=[];
+ regsExport().forEach(r=>F.push({type:'Feature',geometry:{type:'Point',coordinates:[+r.lon,+r.lat]},properties:{capa:'registro',fecha:r.fecha,especie:r.especie,comun:r.comun,cat:r.cat,origen:r.origen,tipo:r.tipo,cantidad:r.cantidad,estado:r.estado}}));
+ incs.forEach(x=>F.push({type:'Feature',geometry:{type:'Point',coordinates:[+x.lon,+x.lat]},properties:{capa:'incidente',fecha:x.fecha,tipo:TIPOS[x.tipo]||x.tipo,gravedad:x.gravedad,estado:x.estado,nota:x.nota}}));
+ MONS.forEach(m=>F.push({type:'Feature',geometry:{type:'Point',coordinates:[+m.lon,+m.lat]},properties:{capa:'monitoreo',fecha:m.fecha,protocolo:PROTO[m.protocolo]?.n||m.protocolo,resultado:monRes(m),...m.datos}}));
+ LOCAL.filter(x=>x.kind==='rec'&&x.data.track&&x.data.track.length>1).concat(RECS.filter(x=>x.track&&x.track.length>1).map(x=>({data:x}))).forEach(({data:x})=>F.push({type:'Feature',geometry:{type:'LineString',coordinates:x.track.map(p=>[p[0],p[1]])},properties:{capa:'recorrida',inicio:x.inicio,fin:x.fin,km:x.km}}));
+ bajar(`pipore-capas-${hoyS()}.geojson`,JSON.stringify({type:'FeatureCollection',name:'Pipore Salvaje',features:F}),'application/geo+json')}
+function expDwC(){const H=['occurrenceID','basisOfRecord','eventDate','scientificName','vernacularName','kingdom','taxonRank','individualCount','decimalLatitude','decimalLongitude','geodeticDatum','coordinateUncertaintyInMeters','country','countryCode','stateProvince','county','locality','occurrenceRemarks','identificationVerificationStatus','associatedMedia','dataGeneralizations','informationWithheld','institutionCode','license'];
+ const rows=regsExport().filter(r=>r.especie).map(r=>{const sens=!!r.protegida||['CR','EN','VU'].includes(r.cat)||/m/.test(r.flags||'');const l=lugarDe(+r.lon,+r.lat);
+  return{occurrenceID:'pipore:'+r.id,basisOfRecord:r.sonido&&!r.foto?'MachineObservation':'HumanObservation',eventDate:(r.fecha||r.creado||'').slice(0,19),scientificName:r.especie,vernacularName:r.comun,kingdom:'Animalia',taxonRank:'species',individualCount:r.cantidad||'',
+   decimalLatitude:sens?(+r.lat).toFixed(1):(+r.lat).toFixed(5),decimalLongitude:sens?(+r.lon).toFixed(1):(+r.lon).toFixed(5),geodeticDatum:'WGS84',coordinateUncertaintyInMeters:sens?'11000':(r.ubicacion_origen==='gps'?'30':'1000'),
+   country:'Argentina',countryCode:'AR',stateProvince:'Corrientes',county:r.depto||'',locality:l.area||l.eco||'',occurrenceRemarks:[r.tipo,r.nota].filter(Boolean).join('. '),
+   identificationVerificationStatus:r.estado==='validado'?'verified':'unverified',associatedMedia:'',dataGeneralizations:sens?'Coordenadas redondeadas a 0,1° por tratarse de una especie sensible':'',informationWithheld:sens?'Ubicación exacta disponible en la Dirección de Parques y Reservas de Corrientes':'',institutionCode:'Piporé Salvaje',license:'http://creativecommons.org/licenses/by/4.0/legalcode'}});
+ bajar(`pipore-darwin-core-${hoyS()}.csv`,csv(H,rows),'text/csv;charset=utf-8');msg(`Exportados ${rows.length} registros en formato Darwin Core. Las especies sensibles van con coordenadas redondeadas.`)}
+function tableroMon(){const{incs}=datosTablero();const desde=Date.now()-PER[tPer][1]*864e5;const ms=MONS.filter(m=>new Date(m.fecha)>=desde&&(!tLug||m.area===tLug||m.eco===tLug));
+ const ci=ms.filter(m=>m.protocolo==='ciervo'),ya=ms.filter(m=>m.protocolo==='yaguarete'),iv=ms.filter(m=>m.protocolo==='invasora'),ca=ms.filter(m=>m.protocolo==='camara');
+ const maxC=ci.reduce((s,m)=>Math.max(s,m.datos?.total||0),0);
+ const atrop=((PS.MAPREC||[])).filter(r=>/atropell/i.test(r.tipo||'')&&new Date(r.fecha||r.creado)>=desde&&r.lat!=null);
+ const celdas=contar(atrop,r=>{const a=Math.round(+r.lat*20)/20,b=Math.round(+r.lon*20)/20;return`${a}|${b}`}).slice(0,8);
+ return`<h3 class="sub">Monitoreo con protocolo</h3>${ms.length?`<table class="tbl"><tbody>
+  <tr><td>Conteos de ciervo de los pantanos</td><td class="n">${ci.length}${ci.length?` · máximo ${maxC} ciervos en un conteo`:''}</td></tr>
+  <tr><td>Evidencias de yaguareté</td><td class="n">${ya.length}</td></tr>
+  <tr><td>Registros de control de invasoras</td><td class="n">${iv.length}${iv.length?' · '+contar(iv,m=>m.datos?.especie).map(([k,v])=>`${esc(k)} ${v}`).join(', '):''}</td></tr>
+  <tr><td>Revisiones de cámaras trampa</td><td class="n">${ca.length}${ca.length?` · ${ca.reduce((s,m)=>s+(+m.datos?.eventos||0),0)} eventos con fauna`:''}</td></tr></tbody></table>`:'<p class="note">Sin monitoreos en el período. Se cargan desde el modo guardaparque.</p>'}
+ <h3 class="sub">Fauna atropellada: puntos críticos</h3>${celdas.length?`<table class="tbl"><thead><tr><th>Zona (celda de unos 5 km)</th><th class="n">Animales</th></tr></thead><tbody>${celdas.map(([k,v])=>{const[a,b]=k.split('|').map(Number);const l=lugarDe(b,a);return`<tr><td>${a.toFixed(2)}, ${b.toFixed(2)}${l.area?' · '+esc(l.area):l.eco?' · '+esc(l.eco):''}</td><td class="n">${v}</td></tr>`}).join('')}</tbody></table><p class="note">Se cuentan los registros de tipo “Animal atropellado”. Las zonas que se repiten sirven para pedir cartelería o reductores de velocidad a Vialidad.</p>`:'<p class="note">Sin registros de fauna atropellada en el período.</p>'}
+ <h3 class="sub">Exportar datos</h3><div class="gb-btns"><button type="button" class="btn ghost" data-exp="csv">Registros (CSV)</button><button type="button" class="btn ghost" data-exp="geo">Capas para QGIS (GeoJSON)</button><button type="button" class="btn ghost" data-exp="dwc">Darwin Core (SNDB y GBIF)</button></div>
+ <p class="note">El GeoJSON incluye registros, incidentes, monitoreos y trayectos de recorridas. El archivo Darwin Core redondea las coordenadas de especies sensibles.</p>`}
+
 // ---------- interfaz
 function mostrarAccesos(){document.querySelectorAll('.gestion-bar').forEach(b=>{b.hidden=!habilitado()});
  document.querySelectorAll('[data-l="inc"]').forEach(c=>{c.closest('label').hidden=!habilitado()})}
@@ -201,14 +274,18 @@ setInterval(mostrarAccesos,3000);mostrarAccesos();
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-gestion]');if(g){e.preventDefault();goTab(g.dataset.gestion);return}
  const a=e.target.closest('[data-atender]');if(a){e.preventDefault();atender(a.dataset.atender);return}
+ const x=e.target.closest('[data-exp]');if(x){e.preventDefault();({csv:expCSV,geo:expGeo,dwc:expDwC})[x.dataset.exp]();return}
+ const mp=e.target.closest('[data-mp]');if(mp){monP=mp.dataset.mp;monForm();return}
 });
-window.alAbrir=function(v){if(v==='gp'){chipsInc();estadoRec();gpLista();if(!incPos)ubicar();setTimeout(()=>{if(PS.CAP&&MAPS.g){if(!MAPS.g.vb||ACT&&ACT.pts.length)centrar();trazar()}},50)}if(v==='tab'){lugSelTab();tablero()}};
+window.alAbrir=function(v){if(v==='gp'){chipsInc();estadoRec();gpLista();monForm();monLista();if(!incPos)ubicar();setTimeout(()=>{if(PS.CAP&&MAPS.g){if(!MAPS.g.vb||ACT&&ACT.pts.length)centrar();trazar()}},50)}if(v==='tab'){lugSelTab();tablero()}};
 $('#recbtn').addEventListener('click',()=>{if(ACT){finalizar();return}ACT={id:uid(),inicio:ahora().toISOString(),pts:[]};guardarAct();seguir();estadoRec();msg('Recorrida iniciada: el GPS marca tu trayecto.')});
 $('#inctipos').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){incTipo=b.dataset.t;chipsInc()}});
 $('#incgrav').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){incGrav=b.dataset.g;chipsInc()}});
 $('#incubicar').addEventListener('click',ubicar);
 $('#incfoto').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;incFoto=await achicar(f);$('#incfotoinfo').textContent='Foto lista ('+Math.round(incFoto.size/1024)+' KB)'});
 $('#incguardar').addEventListener('click',guardarInc);
+$('#monguardar').addEventListener('click',guardarMon);
+$('#monfoto').addEventListener('change',async e=>{const f=e.target.files[0];if(f)monFoto=await achicar(f)});
 $('#tabper').addEventListener('change',e=>{tPer=e.target.value;tablero()});
 $('#tablug').addEventListener('change',e=>{tLug=e.target.value;tablero()});
 $('#tabpdf').addEventListener('click',informe);
