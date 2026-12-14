@@ -18,6 +18,8 @@ La app se instala en el celular y funciona sin internet. Los registros que se ha
 
 ## Qué incluye
 
+- **Avisos al celular (Web Push)** para el personal técnico: focos de calor dentro de áreas protegidas e incidentes de gravedad alta. Los envía la tarea `.github/workflows/avisos.yml` cada 15 minutos; necesita los secretos `SUPABASE_SERVICE_KEY` y `VAPID_PRIVATE_KEY` en GitHub (Settings → Secrets and variables → Actions).
+- **Términos de uso y privacidad:** `privacidad.html`.
 - **Portales del Iberá:** pestaña Portales con los 10 accesos públicos (cómo llegar, qué hacer, servicios, horarios) y su ubicación en el mapa. Fuentes: Guía de Turismo de Naturaleza Iberá 2025, Parques Nacionales y OpenStreetMap (`portales.json`).
 - **Especies por lugar:** al tocar en el mapa una ecorregión, parque, reserva o portal se ven sus especies más registradas; en la pestaña Especies se elige el lugar (ecorregión, área protegida o zona de 10 km alrededor de cada portal) y aparecen las especies con registros ahí, de la más registrada a la menos (datos de GBIF: iNaturalist, eBird y museos; ver `lugares_especies.json`).
 - **Áreas protegidas oficiales (IGN):** parques y reservas nacionales, provinciales y municipales, la Reserva Natural de la Defensa Campo Avalos, el sitio Ramsar Iberá y la reserva íctica Isoró.

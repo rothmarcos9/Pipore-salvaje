@@ -267,6 +267,24 @@ function tableroMon(){const{incs}=datosTablero();const desde=Date.now()-PER[tPer
  <h3 class="sub">Exportar datos</h3><div class="gb-btns"><button type="button" class="btn ghost" data-exp="csv">Registros (CSV)</button><button type="button" class="btn ghost" data-exp="geo">Capas para QGIS (GeoJSON)</button><button type="button" class="btn ghost" data-exp="dwc">Darwin Core (SNDB y GBIF)</button></div>
  <p class="note">El GeoJSON incluye registros, incidentes, monitoreos y trayectos de recorridas. El archivo Darwin Core redondea las coordenadas de especies sensibles.</p>`}
 
+// ---------- AVISOS AL CELULAR (Web Push)
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function avisEstado(){const c=$('#aviscard');if(!c)return;const ok=PS.sb&&PS.tech;c.hidden=!ok;if(!ok)return;
+ const inf=$('#avisinfo'),btn=$('#avisbtn');
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){inf.textContent='Este navegador no permite avisos. En iPhone, primero agregá la app a la pantalla de inicio (Compartir → Agregar a inicio) y abrila desde ahí.';btn.hidden=true;return}
+ let sub=null;try{const reg=await navigator.serviceWorker.ready;sub=await reg.pushManager.getSubscription()}catch(e){}
+ if(Notification.permission==='denied'){inf.textContent='Los avisos están bloqueados en este navegador. Habilitalos en la configuración del sitio (el candado junto a la dirección).';btn.hidden=true;return}
+ btn.hidden=false;btn.textContent=sub?'Desactivar avisos':'Activar avisos';
+ inf.textContent=sub?'Activados: vas a recibir un aviso cuando aparezca un foco de calor dentro de un área protegida o se cargue un incidente de gravedad alta.':'Recibí un aviso cuando aparezca un foco de calor dentro de un área protegida o alguien cargue un incidente de gravedad alta.'}
+async function avisToggle(){const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+ if(sub){const ep=sub.endpoint;await sub.unsubscribe().catch(()=>{});await PS.sb.from('suscripciones').delete().eq('endpoint',ep);msg('Avisos desactivados en este celular.');avisEstado();return}
+ const key=(window.FC_CONFIG||{}).vapidPublic;if(!key){msg('Falta configurar la clave de avisos.');return}
+ const perm=await Notification.requestPermission();if(perm!=='granted'){msg('No se activaron los avisos: no se dio el permiso.');avisEstado();return}
+ try{sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});const j=sub.toJSON();
+  const{error}=await PS.sb.from('suscripciones').upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:'endpoint'});if(error)throw error;
+  msg('Avisos activados en este celular.')}catch(e){msg('No se pudieron activar los avisos: '+(e.message||e))}
+ avisEstado()}
+
 // ---------- interfaz
 function mostrarAccesos(){document.querySelectorAll('.gestion-bar').forEach(b=>{b.hidden=!habilitado()});
  document.querySelectorAll('[data-l="inc"]').forEach(c=>{c.closest('label').hidden=!habilitado()})}
@@ -277,13 +295,14 @@ document.addEventListener('click',e=>{
  const x=e.target.closest('[data-exp]');if(x){e.preventDefault();({csv:expCSV,geo:expGeo,dwc:expDwC})[x.dataset.exp]();return}
  const mp=e.target.closest('[data-mp]');if(mp){monP=mp.dataset.mp;monForm();return}
 });
-window.alAbrir=function(v){if(v==='gp'){chipsInc();estadoRec();gpLista();monForm();monLista();if(!incPos)ubicar();setTimeout(()=>{if(PS.CAP&&MAPS.g){if(!MAPS.g.vb||ACT&&ACT.pts.length)centrar();trazar()}},50)}if(v==='tab'){lugSelTab();tablero()}};
+window.alAbrir=function(v){if(v==='gp'){avisEstado();chipsInc();estadoRec();gpLista();monForm();monLista();if(!incPos)ubicar();setTimeout(()=>{if(PS.CAP&&MAPS.g){if(!MAPS.g.vb||ACT&&ACT.pts.length)centrar();trazar()}},50)}if(v==='tab'){lugSelTab();tablero()}};
 $('#recbtn').addEventListener('click',()=>{if(ACT){finalizar();return}ACT={id:uid(),inicio:ahora().toISOString(),pts:[]};guardarAct();seguir();estadoRec();msg('Recorrida iniciada: el GPS marca tu trayecto.')});
 $('#inctipos').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){incTipo=b.dataset.t;chipsInc()}});
 $('#incgrav').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){incGrav=b.dataset.g;chipsInc()}});
 $('#incubicar').addEventListener('click',ubicar);
 $('#incfoto').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;incFoto=await achicar(f);$('#incfotoinfo').textContent='Foto lista ('+Math.round(incFoto.size/1024)+' KB)'});
 $('#incguardar').addEventListener('click',guardarInc);
+$('#avisbtn').addEventListener('click',()=>avisToggle().catch(e=>msg('Error: '+e.message)));
 $('#monguardar').addEventListener('click',guardarMon);
 $('#monfoto').addEventListener('change',async e=>{const f=e.target.files[0];if(f)monFoto=await achicar(f)});
 $('#tabper').addEventListener('change',e=>{tPer=e.target.value;tablero()});
@@ -293,5 +312,7 @@ const gpm=$('#gpmap');if(gpm){baseMap(gpm,'g');MAPS.g.lay.por=true;if(PS.CAP){MA
 if(ACT)seguir();
 cargar().then(()=>subirPend()).then(cargar).catch(()=>{});
 setInterval(()=>{if(PS.tech)cargar()},5*60*1000);
-window.gestionRecargar=cargar;
+window.gestionRecargar=()=>{avisEstado();return cargar()};
+// Abrir una pantalla desde la dirección (#mapa, #gp, #tab...), por ejemplo al tocar un aviso
+const hs=location.hash.slice(1);if(['mapa','gp','tab','esp','por','lista'].includes(hs))setTimeout(()=>goTab(hs),400);
 })();

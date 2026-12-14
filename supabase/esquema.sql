@@ -199,3 +199,19 @@ alter table public.monitoreos enable row level security;
 drop policy if exists "tecnicos monitoreos" on public.monitoreos;
 create policy "tecnicos monitoreos" on public.monitoreos
   for all to authenticated using (public.es_tecnico()) with check (public.es_tecnico());
+
+-- Avisos al celular: suscripciones Web Push del personal técnico
+create table if not exists public.suscripciones (
+  id uuid primary key default gen_random_uuid(),
+  creado timestamptz not null default now(),
+  user_id uuid not null default auth.uid(),
+  endpoint text not null unique,
+  p256dh text not null,
+  auth text not null
+);
+alter table public.suscripciones enable row level security;
+drop policy if exists "tecnicos sus suscripciones" on public.suscripciones;
+create policy "tecnicos sus suscripciones" on public.suscripciones
+  for all to authenticated
+  using (user_id = auth.uid() and public.es_tecnico())
+  with check (user_id = auth.uid() and public.es_tecnico());

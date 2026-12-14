@@ -247,6 +247,7 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
         </div>
         <div><label for="nota">Notas</label><textarea id="nota" placeholder="Comportamiento, ambiente, si había crías…"></textarea></div>
         <button class="btn" id="enviar" type="submit">Enviar registro</button>
+        <p class="note" style="margin-top:6px">Al enviar aceptás los <a href="privacidad.html">términos de uso y privacidad</a>.</p>
         <div class="status" id="status" aria-live="polite"></div>
         <button type="button" class="btn ghost" id="flush" hidden>Enviar registros guardados en el celular</button>
       </div>
@@ -277,6 +278,7 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
     <h2 style="margin:4px 0 2px">Modo guardaparque</h2>
     <p class="note" style="margin:0">Recorridas con trayecto GPS e incidentes en el área. Funciona sin señal: lo cargado se envía al recuperar la conexión.</p>
     <p class="banner" id="gpmsg" hidden></p>
+    <div class="card" id="aviscard" hidden style="margin-top:12px"><h3 class="sub" style="margin-top:0">Avisos en este celular</h3><p class="note" id="avisinfo" style="margin-top:0"></p><button type="button" class="btn ghost" id="avisbtn">Activar avisos</button></div>
     <div class="gp-grid">
       <div class="card"><h3 class="sub" style="margin-top:0">Recorrida</h3>
         <svg class="map" id="gpmap" role="img" aria-label="Mapa con el trayecto de la recorrida" style="aspect-ratio:4/3"></svg>
@@ -322,7 +324,7 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
     <div id="recs"></div>
   </section>
 </main>
-<footer class="gut"><p class="visitas" id="visitas" hidden></p>Piporé Salvaje (pypore: "huella" en guaraní) · prototipo de registro de fauna silvestre de Corrientes. Mapas: IGN y Ministerio de Ambiente de la Nación (IDE Ambiental). Fotos de referencia: autores de iNaturalist, con licencias Creative Commons.</footer>
+<footer class="gut"><p class="visitas" id="visitas" hidden></p><p style="margin:0 0 6px"><a href="privacidad.html">Términos de uso y privacidad</a></p>Piporé Salvaje (pypore: "huella" en guaraní) · prototipo de registro de fauna silvestre de Corrientes. Mapas: IGN y Ministerio de Ambiente de la Nación (IDE Ambiental). Fotos de referencia: autores de iNaturalist, con licencias Creative Commons.</footer>
 
 <nav role="tablist" aria-label="Secciones">
   <button role="tab" aria-selected="true" data-v="reg"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Registrar</button>

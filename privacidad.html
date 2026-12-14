@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Términos y privacidad · Piporé Salvaje</title>
+<meta name="theme-color" content="#5a3815">
+<link rel="icon" href="icons/huella.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#14110d);--ink:light-dark(#2a1d12,#efe7db);--mut:light-dark(#6e5f50,#b5a693);--line:light-dark(#e6dccd,#382e23);--pan:light-dark(#f7f1e6,#1f1a14);--g:light-dark(#8a4b17,#e3a862)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(180deg,rgb(30 18 8/.35),rgb(30 18 8/.65)),url('jaguar.svg') 0 0/260px 260px,#c98f3e;color:#fff;padding:28px max(5vw,16px) 22px;text-shadow:0 1px 3px rgb(0 0 0/.5)}
+header a{color:#fff}
+h1{margin:6px 0 4px;font-size:32px;line-height:1.1}
+main{max-width:760px;margin:0 auto;padding:12px max(5vw,16px) 48px}
+h2{font-size:22px;margin:30px 0 8px;color:var(--g)}
+p,li{max-width:68ch}
+.box{border:1px solid var(--line);border-left:5px solid var(--g);background:var(--pan);border-radius:10px;padding:12px 16px;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}
+small,.mut{color:var(--mut)}
+a{color:var(--g)}
+</style>
+</head>
+<body>
+<header>
+  <a href="./">← Volver a Piporé Salvaje</a>
+  <h1>Términos de uso y privacidad</h1>
+  <p style="margin:0">Qué datos guarda la app, quién los ve y cómo usarla de forma responsable.</p>
+</header>
+<main>
+  <div class="box"><b>En pocas palabras:</b> para registrar fauna no hace falta dar tu nombre ni crear una cuenta. La app guarda la especie, el lugar, la fecha y, si los agregás, una foto, un sonido y una nota. La ubicación exacta de especies sensibles solo la ve el personal técnico. Los datos se usan para conocer y proteger la fauna de Corrientes.</div>
+  <p class="mut">Versión del 14 de diciembre de 2026.</p>
+
+  <h2>1. Quién es responsable</h2>
+  <p>Piporé Salvaje es un prototipo desarrollado por Marcos Roth (licenciado en Geografía, UNNE) para su presentación a la Dirección de Parques y Reservas de la Provincia de Corrientes. Mientras sea un prototipo, el responsable de la base de datos es Marcos Roth. Si la Dirección adopta la app, la base de datos pasará a su nombre y esta página se actualizará.</p>
+  <p>Contacto: <a href="mailto:rothmarcos9@gmail.com">rothmarcos9@gmail.com</a> · WhatsApp 3782-474731.</p>
+
+  <h2>2. Qué datos se guardan</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Dato</th><th>Cuándo</th><th>Para qué</th></tr></thead>
+    <tbody>
+      <tr><td>Especie, tipo de registro, cantidad, fecha y hora</td><td>Al enviar un registro</td><td>Saber qué fauna hay, dónde y cuándo</td></tr>
+      <tr><td>Ubicación (GPS del celular, de la foto o marcada en el mapa)</td><td>Al enviar un registro</td><td>Ubicar el registro y su ecorregión o área protegida</td></tr>
+      <tr><td>Foto y grabación de sonido</td><td>Solo si las agregás</td><td>Que un técnico confirme la especie. La app achica la foto y le quita los datos internos (EXIF) antes de enviarla</td></tr>
+      <tr><td>Nota escrita</td><td>Solo si la escribís</td><td>Contexto del registro. No incluyas datos personales tuyos ni de otras personas</td></tr>
+      <tr><td>Identificador al azar del navegador</td><td>Al abrir la app</td><td>Contar visitas y personas distintas. No está asociado a tu nombre ni a tu correo</td></tr>
+      <tr><td>Correo electrónico</td><td>Solo personal técnico y guardaparques</td><td>Iniciar sesión con un enlace, sin contraseña</td></tr>
+      <tr><td>Recorridas, incidentes y monitoreos</td><td>Solo personal técnico y guardaparques</td><td>Gestión de las áreas protegidas. Uso interno</td></tr>
+      <tr><td>Suscripción a avisos del celular</td><td>Solo si el personal técnico activa los avisos</td><td>Enviar alertas de focos de calor e incidentes graves</td></tr>
+    </tbody>
+  </table></div>
+  <p>La app no pide nombre, documento ni teléfono para registrar fauna, y no usa publicidad ni rastreadores de terceros.</p>
+
+  <h2>3. Quién ve cada cosa</h2>
+  <ul>
+    <li><b>Público:</b> los registros con su especie, fecha y ubicación. En las especies amenazadas, en los Monumentos Naturales y en el yaguareté, la ubicación se muestra redondeada a unos 10 km y la nota queda oculta, para no facilitar la caza ni las molestias.</li>
+    <li><b>Personal técnico habilitado:</b> todos los registros con su ubicación exacta, para validarlos, y las herramientas internas (recorridas, incidentes, monitoreos, tablero).</li>
+    <li><b>Publicación científica:</b> la Dirección puede publicar registros validados en el Sistema Nacional de Datos Biológicos y en GBIF. En las especies sensibles, las coordenadas se publican redondeadas.</li>
+  </ul>
+
+  <h2>4. Dónde se guardan y por cuánto tiempo</h2>
+  <p>Los datos se guardan en Supabase (base de datos PostgreSQL), en servidores ubicados en Estados Unidos. El acceso está protegido por reglas de seguridad de la base de datos. Los registros de fauna se conservan mientras sirvan para la conservación. Si la app pasa a la Dirección, los datos pueden trasladarse a un servidor provincial.</p>
+  <p>Mientras no haya conexión, los registros quedan guardados en tu celular y se envían solos al recuperarla.</p>
+
+  <h2>5. Tus derechos</h2>
+  <p>Según la Ley 25.326 de Protección de los Datos Personales, podés pedir ver, corregir o borrar los datos personales que la app tenga sobre vos (por ejemplo, tu correo si tenés cuenta de técnico), escribiendo al contacto de arriba. Se responde dentro de los plazos que fija la ley. La Agencia de Acceso a la Información Pública es el organismo de control de esa ley.</p>
+
+  <h2>6. Uso de lo que aportás</h2>
+  <p>Al enviar un registro, aceptás que sus datos, fotos y sonidos se usen para la conservación y la investigación, y que puedan publicarse con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">Creative Commons Atribución 4.0</a>, citando a Piporé Salvaje como fuente. Enviá solo fotos y sonidos que hayas tomado vos.</p>
+
+  <h2>7. Uso responsable</h2>
+  <ul>
+    <li>No persigas, alimentes ni molestes a los animales para registrarlos. Mantené distancia, sobre todo de crías y nidos.</li>
+    <li>No entres a campos privados ni a zonas restringidas de las áreas protegidas sin permiso.</li>
+    <li>No compartas en redes sociales la ubicación exacta de especies amenazadas.</li>
+    <li>La app <b>no es un canal de emergencias</b>. Ante un incendio, caza en curso o un animal en peligro, llamá al 911 o a la Policía Rural, y avisá a la Dirección de Parques y Reservas o a un guardaparque.</li>
+    <li>Las sugerencias automáticas de especie (por el sonido) son orientativas y siempre las confirma un técnico.</li>
+  </ul>
+
+  <h2>8. Fuentes y garantías</h2>
+  <p>Mapas: Instituto Geográfico Nacional y Ministerio de Ambiente de la Nación. Especies y registros de referencia: GBIF, iNaturalist, eBird y bibliografía citada en cada ficha. Focos de calor: NASA FIRMS. Reconocimiento de cantos: modelo BirdNET+ (Cornell Lab of Ornithology y TU Chemnitz). La información se ofrece como referencia y puede contener errores; la normativa vigente debe consultarse en los organismos oficiales.</p>
+
+  <h2>9. Cambios</h2>
+  <p>Si estos términos cambian, se actualiza esta página y su fecha de versión.</p>
+  <p><a href="./">← Volver a la app</a></p>
+</main>
+</body>
+</html>
