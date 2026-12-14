@@ -748,7 +748,7 @@ async function visitas(){try{let v=null,nueva=false;try{if(!sessionStorage.getIt
  const f=n=>Number(n).toLocaleString('es-AR');const el=$('#visitas');el.innerHTML=`<b>${f(data.visitas)}</b> visitas · <b>${f(data.visitantes)}</b> personas distintas · <b>${f(data.hoy)}</b> hoy`;el.hidden=false}catch(e){}}
 // ?demo en la dirección: modo demostración para presentaciones (no se conecta al servidor)
 const DEMO=/[?&]demo\b/.test(location.search);
-if(!DEMO&&C.supabaseUrl&&C.supabaseKey&&window.supabase){sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);sb.auth.onAuthStateChange(()=>sesion());sesion();flush();visitas();setInterval(()=>{if(document.visibilityState==='visible'){loadRecs()}},60000)}
+if(!DEMO&&C.supabaseUrl&&C.supabaseKey&&window.supabase){sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);sb.auth.onAuthStateChange(()=>{setTimeout(sesion,0)});sesion();flush();visitas();setInterval(()=>{if(document.visibilityState==='visible'){loadRecs()}},60000)}
 estado();render();
 // acceso técnicos
 const dlg=$('#login');
