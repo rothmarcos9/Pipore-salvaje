@@ -717,7 +717,7 @@ function render(){const local=queue.map(x=>({...x.rec,id:'local',estado:'local',
  const F=['Todos','pendiente','validado','rechazado'];$('#fil').innerHTML=F.map(f=>`<button type="button" aria-pressed="${f===filt}" data-f="${f}">${f==='Todos'?'Todos':f[0].toUpperCase()+f.slice(1)+'s'}</button>`).join('');
  const L=all.filter(r=>filt==='Todos'||r.estado===filt);
  $('#recs').innerHTML=L.length?`<div class="recs">${L.map(card).join('')}</div>`:`<div class="empty"><strong>${all.length?'Nada con este filtro':'Todavía no hay registros'}</strong>Cargá el primero desde “Registrar”: foto o sonido, punto en el mapa y especie.</div>`;
- $('#csv').hidden=!(tech&&recs.length);$('#modo').innerHTML=sb?'':'<div class="banner">Modo demostración: todavía no hay servidor conectado. Los registros quedan guardados en este celular.</div>'}
+ $('#csv').hidden=!(tech&&recs.length);$('#modo').innerHTML=sb?'':DEMO?'<div class="banner">Modo demostración para presentaciones: se ven todas las herramientas con datos de ejemplo y nada se envía al servidor. <a href="./">Salir de la demostración</a></div>':'<div class="banner">Modo demostración: todavía no hay servidor conectado. Los registros quedan guardados en este celular.</div>'}
 function card(r){const fz=fuzz(r);const pos=fz?'Ubicación protegida':`${(+r.lat).toFixed(4)}, ${(+r.lon).toFixed(4)}`;
  const fu=r._blob?blobURL(r._blob):r.foto&&sb?sb.storage.from('fotos').getPublicUrl(r.foto).data.publicUrl:'';const th=fu&&/^(https:|blob:)/.test(fu)?`<div class="thumb" style="background-image:url('${esc(fu)}')"></div>`:`<div class="thumb">Sin foto</div>`;
  const act=tech&&r.id!=='local'&&r.estado==='pendiente'?`<div style="display:flex;gap:8px;margin-top:8px"><button class="btn" type="button" data-ok="${esc(r.id)}">Validar</button><button class="btn ghost" type="button" data-no="${esc(r.id)}">Rechazar</button></div>`:'';
@@ -743,7 +743,9 @@ const C=window.FC_CONFIG||{};
 async function visitas(){try{let v=null,nueva=false;try{if(!sessionStorage.getItem('ps-visita')){nueva=true;v=localStorage.getItem('ps-visitante');if(!v){v=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));localStorage.setItem('ps-visitante',v)}}}catch(e){}
  const{data,error}=await sb.rpc('sumar_visita',{v:nueva?v:null});if(error||!data)return;try{if(nueva)sessionStorage.setItem('ps-visita','1')}catch(e){}
  const f=n=>Number(n).toLocaleString('es-AR');const el=$('#visitas');el.innerHTML=`<b>${f(data.visitas)}</b> visitas · <b>${f(data.visitantes)}</b> personas distintas · <b>${f(data.hoy)}</b> hoy`;el.hidden=false}catch(e){}}
-if(C.supabaseUrl&&C.supabaseKey&&window.supabase){sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);sb.auth.onAuthStateChange(()=>sesion());sesion();flush();visitas();setInterval(()=>{if(document.visibilityState==='visible'){loadRecs()}},60000)}
+// ?demo en la dirección: modo demostración para presentaciones (no se conecta al servidor)
+const DEMO=/[?&]demo\b/.test(location.search);
+if(!DEMO&&C.supabaseUrl&&C.supabaseKey&&window.supabase){sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);sb.auth.onAuthStateChange(()=>sesion());sesion();flush();visitas();setInterval(()=>{if(document.visibilityState==='visible'){loadRecs()}},60000)}
 estado();render();
 // acceso técnicos
 const dlg=$('#login');
