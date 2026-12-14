@@ -341,7 +341,8 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
     <h2>Acceso de técnicos</h2>
     <p class="note" id="loginmsg">Ingresá tu correo y te llega un enlace para entrar. Solo los técnicos habilitados pueden validar registros.</p>
     <div id="loginfields"><label for="email">Correo</label><input id="email" type="email" autocomplete="email" required>
-    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="enviarlink" type="button">Enviarme el enlace</button><button class="btn ghost" value="cancel">Cerrar</button></div></div>
+    <label for="clave" style="margin-top:10px">Contraseña <span style="font-weight:400;opacity:.7">(si tenés una; si no, dejala vacía y te mandamos un enlace)</span></label><input id="clave" type="password" autocomplete="current-password">
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="enviarlink" type="button">Entrar</button><button class="btn ghost" value="cancel">Cerrar</button></div></div>
     <div id="logoutbox" hidden><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="salir" type="button">Cerrar sesión</button><button class="btn ghost" value="cancel">Cerrar</button></div></div>
   </form>
 </dialog>
@@ -752,7 +753,7 @@ estado();render();
 // acceso técnicos
 const dlg=$('#login');
 $('#role').addEventListener('click',()=>{if(!sb){$('#loginmsg').textContent='El acceso de técnicos se activa cuando la app esté conectada al servidor.';$('#loginfields').hidden=true;$('#logoutbox').hidden=true}else if(me){$('#loginmsg').textContent=tech?'Entraste como técnico: podés validar registros y descargar el CSV.':'Entraste, pero tu cuenta todavía no está habilitada como técnico.';$('#loginfields').hidden=true;$('#logoutbox').hidden=false}else{$('#loginmsg').textContent='Ingresá tu correo y te llega un enlace para entrar. Solo los técnicos habilitados pueden validar registros.';$('#loginfields').hidden=false;$('#logoutbox').hidden=true}dlg.showModal?dlg.showModal():dlg.setAttribute('open','')});
-$('#enviarlink').addEventListener('click',async()=>{const em=$('#email').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){$('#loginmsg').textContent='Revisá el correo.';return}const{error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});$('#loginmsg').textContent=error?'No se pudo enviar el enlace. Probá de nuevo.':'Listo: revisá tu correo y abrí el enlace desde este mismo dispositivo.'});
+$('#enviarlink').addEventListener('click',async()=>{const em=$('#email').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){$('#loginmsg').textContent='Revisá el correo.';return}const cl=$('#clave').value;if(cl){$('#loginmsg').textContent='Entrando…';const{error}=await sb.auth.signInWithPassword({email:em,password:cl});if(error){$('#loginmsg').textContent='Correo o contraseña incorrectos.';return}$('#clave').value='';$('#loginmsg').textContent='Listo, entraste.';setTimeout(()=>location.reload(),600);return}const{error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});$('#loginmsg').textContent=error?'No se pudo enviar el enlace ('+(error.message||'error')+'). Probá más tarde o usá contraseña.':'Listo: revisá tu correo y abrí el enlace desde este mismo dispositivo.'});
 $('#salir').addEventListener('click',async()=>{await sb.auth.signOut();dlg.close()});
 // instalar como app
 let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#instalar').hidden=false});
