@@ -188,6 +188,25 @@ dialog h2{margin-bottom:10px}
 .mk{stroke:var(--bg);stroke-width:1.4px;vector-effect:non-scaling-stroke;cursor:pointer}
 footer .visitas{margin:0 0 8px;font:600 16px Barlow,sans-serif;color:var(--ink)}footer .visitas b{color:var(--g)}
 footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font-size:14px}
+
+/* tarjetas de especie v2 */
+.res{padding:8px}
+.res button.scard,.gcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;width:100%;height:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:0 1px 2px rgb(60 35 10/.08);transition:transform .12s ease,box-shadow .12s ease,border-color .12s;-webkit-tap-highlight-color:transparent}
+.res button.scard:hover,.gcard:hover{border-color:var(--g);box-shadow:0 4px 12px rgb(60 35 10/.14)}
+.res button.scard:active,.gcard:active{transform:scale(.96)}
+.scard .gph,.gcard .gph{position:relative;display:block;aspect-ratio:1;background:var(--pan);overflow:hidden}
+.scard .gph img,.gcard .gph img{display:block;width:100%;height:100%;object-fit:cover}
+.noph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2px;color:var(--mut);font-size:11px;background:repeating-linear-gradient(135deg,var(--pan) 0 8px,var(--line) 8px 9px)}.noph svg{width:30%;height:auto;opacity:.55}
+.bdg{position:absolute;left:5px;bottom:5px;max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 11.5px/1 "Barlow Condensed",system-ui,sans-serif;letter-spacing:.02em;padding:3px 6px;border-radius:999px;color:#fff;background:#555;box-shadow:0 1px 3px rgb(0 0 0/.35)}
+.b-CR{background:#a1161a}.b-EN{background:#d2381e}.b-VU{background:#d9730d}.b-NT{background:#b88a00}.b-inv{background:#5b2a86}.b-mon{background:#1f5f8b}
+.scard .gtx,.gcard .gtx{padding:6px 7px 8px;display:block}
+.scard b,.gcard b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 15px/1.12 "Barlow Condensed",system-ui,sans-serif;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;word-break:normal}
+.scard i,.gcard i{display:block;font-size:11.5px;color:var(--mut);line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){.res{grid-template-columns:repeat(3,minmax(0,1fr))}.scard i,.gcard i{display:none}.scard b,.gcard b{font-size:14px}.bdg{font-size:10.5px;letter-spacing:0;padding:2px 4px;left:3px;bottom:3px;max-width:calc(100% - 6px)}.scard .gtx,.gcard .gtx{padding:5px 5px 7px}}
+.step.elegida .selwrap{display:none}.step.elegida #nose{display:none}
+.cambiar{margin-top:12px;width:100%}
+.sel.pop{animation:selpop .28s ease-out}@keyframes selpop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sel.pop{animation:none}.res button.scard:active,.gcard:active{transform:none}}
 </style>
 </head>
 <body>
@@ -232,9 +251,9 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
       </div>
       <div class="step">
         <h2><b>3</b>Especie</h2>
-        <input id="q" type="search" placeholder="Buscar: yacaré, carpincho, Salminus…" autocomplete="off" aria-label="Buscar especie">
+        <div class="selwrap"><input id="q" type="search" placeholder="Buscar: yacaré, carpincho, Salminus…" autocomplete="off" aria-label="Buscar especie">
         <div class="chips" id="chips"></div>
-        <ul class="res" id="res"></ul>
+        <ul class="res" id="res"></ul></div>
         <div id="selbox"></div>
         <button type="button" class="btn ghost" id="nose">No sé qué especie es</button>
       </div>
@@ -417,6 +436,8 @@ const TOP=['Corrientes','Goya','Paso de los Libres','Curuzú Cuatiá','Mercedes'
 
 let audio=null,FOTO={},SP=[],grp='Todos',sel=null,photo=null,photoUrl=null,sb=null,tech=false,me=null,recs=[],filt='Todos',queue=[],locSrc='',fix=null;
 const CAT={CR:'En peligro crítico',EN:'En peligro',VU:'Vulnerable',NT:'Casi amenazada',LC:'Preocupación menor',DD:'Datos insuficientes',EX:'Extinta y reintroducida',SC:'Sin categoría oficial',NA:'No aplica','?':'Categoría a verificar'};
+const BADGE=s=>{if(s[5]?.includes('i'))return'<span class="bdg b-inv">Invasora</span>';if(s[5]?.includes('m'))return'<span class="bdg b-mon">Monumento</span>';const c=s[4];const L={CR:'Crítico',EN:'En peligro',VU:'Vulnerable',NT:'Casi amenaz.'};return L[c]?`<span class="bdg b-${c}" title="${esc(CAT[c])}">${L[c]}</span>`:''};
+const NOPH=g=>`<span class="noph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 13c-3 0-5.5 2.6-5.5 5 0 1.4 1.1 2.2 2.4 2.2 1.2 0 2-.6 3.1-.6s1.9.6 3.1.6c1.3 0 2.4-.8 2.4-2.2 0-2.4-2.5-5-5.5-5zM6.2 12.4c1.1-.3 1.6-1.7 1.2-3.1-.4-1.4-1.6-2.3-2.7-2s-1.6 1.7-1.2 3.1c.4 1.4 1.6 2.3 2.7 2zm3.3-3.6c1.2 0 2.1-1.3 2.1-2.9S10.7 3 9.5 3 7.4 4.3 7.4 5.9s.9 2.9 2.1 2.9zm5 0c1.2 0 2.1-1.3 2.1-2.9S15.7 3 14.5 3s-2.1 1.3-2.1 2.9.9 2.9 2.1 2.9zm4.8 1.6c.4-1.4-.1-2.8-1.2-3.1s-2.3.6-2.7 2c-.4 1.4.1 2.8 1.2 3.1 1.1.3 2.3-.6 2.7-2z"/></svg>${esc(g||'')}</span>`;
 const tagCat=c=>`<span class="tag ${['CR','EN','VU','NT','LC','EX'].includes(c)?'t-'+c:'t-x'}">${esc(CAT[c]||c)}</span>`;
 const threatened=s=>['CR','EN','VU','EX'].includes(s.cat)||s.flags?.includes('m');
 const spObj=r=>({comun:r[0],sci:r[1],grupo:r[2],origen:r[3],cat:r[4],flags:r[5],aviso:r[6]});
@@ -458,7 +479,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function search(){const q=norm($('#q').value.trim());let r=SP.filter(s=>(grp==='Todos'||s[2]===grp)&&(!q||norm(s[0]+' '+s[1]).includes(q)));
  if(!q&&grp==='Todos')r=r.filter(s=>s[4]!=='LC'&&s[4]!=='SC').concat(r.filter(s=>s[4]==='LC'));
- $('#res').innerHTML=r.slice(0,40).map(s=>`<li><button type="button" data-s="${esc(s[1])}"><span class="sp">${FOTO[s[1]]?`<img class="mini" src="${esc(FOTO[s[1]].f)}" alt="" loading="lazy">`:'<span class="mini nofoto">Sin foto</span>'}<span><b>${esc(s[0]||s[1])}</b><br><em>${esc(s[1])}</em></span></span>${s[5].includes('i')?'<span class="tag t-inv">Invasora</span>':tagCat(s[4])}</button></li>`).join('')||'<li class="note" style="padding:12px">No aparece. Usá “No sé qué especie es” y un técnico la identifica.</li>'}
+ $('#res').innerHTML=r.slice(0,40).map(s=>`<li><button type="button" class="scard" data-s="${esc(s[1])}"><span class="gph">${FOTO[s[1]]?`<img src="${esc(FOTO[s[1]].f)}" alt="" loading="lazy" decoding="async">`:NOPH(GL[s[2]])}${BADGE(s)}</span><span class="gtx"><b>${esc(s[0]||s[1])}</b><i>${esc(s[1])}</i></span></button></li>`).join('')||'<li class="note" style="padding:12px">No aparece. Usá “No sé qué especie es” y un técnico la identifica.</li>'}
 $('#q').addEventListener('input',search);
 $('#res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=SP.find(s=>s[1]===b.dataset.s);sel=spObj(r);showSel()});
 $('#nose').addEventListener('click',()=>{sel={comun:'Especie sin identificar',sci:'',grupo:grp==='Todos'?'':grp,origen:'',cat:'?',flags:'',aviso:''};showSel()});
@@ -469,7 +490,9 @@ function showSel(){const s=sel;let w='';
  if(threatened(s))w+=`<div class="warn" style="border-color:var(--w);background:var(--pan)">Especie protegida: el punto exacto solo lo ven los técnicos.</div>`;
  if(s.ia)w+=`<div class="note"><b>Sugerida por el sonido</b> (a confirmar por los técnicos).</div>`;
  if(!s.sci)w+=`<div class="note">Un técnico la identifica a partir de la foto o del sonido.</div>`;
- const ph=FOTO[s.sci];$('#selbox').innerHTML=`<div class="sel">${ph?`<img class="selph" src="${esc(ph.f)}" alt="Foto de referencia de ${esc(s.comun||s.sci)}"><div class="cred">Foto de referencia: ${esc(ph.a)} · vía iNaturalist</div>`:''}<h3>${esc(s.comun||s.sci)}</h3>${s.sci?`<div class="sci">${esc(s.sci)}</div>`:''}<div class="tags">${cardTags(s)}</div>${w}${s.sci?`<p style="margin:10px 0 0"><button type="button" class="linkbtn" data-ficha="${esc(s.sci)}">Ver ficha completa de la especie</button></p>`:''}</div>`}
+ const ph=FOTO[s.sci];$('#selbox').innerHTML=`<div class="sel">${ph?`<img class="selph" src="${esc(ph.f)}" alt="Foto de referencia de ${esc(s.comun||s.sci)}"><div class="cred">Foto de referencia: ${esc(ph.a)} · vía iNaturalist</div>`:''}<h3>${esc(s.comun||s.sci)}</h3>${s.sci?`<div class="sci">${esc(s.sci)}</div>`:''}<div class="tags">${cardTags(s)}</div>${w}${s.sci?`<p style="margin:10px 0 0"><button type="button" class="linkbtn" data-ficha="${esc(s.sci)}">Ver ficha completa de la especie</button></p>`:''}<button type="button" class="btn ghost cambiar" id="cambiar">Cambiar especie</button></div>`;
+ const st=$('#selbox').closest('.step');st.classList.add('elegida');$('#selbox .sel').classList.add('pop');requestAnimationFrame(()=>st.scrollIntoView({behavior:'smooth',block:'start'}))}
+document.addEventListener('click',e=>{if(e.target.closest('#cambiar')){sel=null;$('#selbox').innerHTML='';const st=$('#res').closest('.step');st.classList.remove('elegida');st.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#q').focus({preventScroll:true}),350)}});
 
 // --- submit + offline queue
 const pad=n=>String(n).padStart(2,'0');const nowLocal=()=>{const d=new Date();return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
@@ -575,7 +598,7 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const st=$('#s
  $('#enviar').disabled=true;st.textContent='Enviando…';
  try{await send(rec,photo,audio);st.textContent=`Enviado. Queda pendiente de validación${rec.origen==='Exótica invasora'?' y se generó una alerta de invasora':''}.`;loadRecs()}
  catch(err){await addQ({rec,foto:photo||null,sonido:audio||null});st.textContent=sb?'Sin conexión: el registro quedó guardado en el celular y se envía solo al volver la señal.':'Guardado en este celular. Se enviará cuando la app esté conectada al servidor.'}
- $('#enviar').disabled=false;sel=null;photo=null;$('#selbox').innerHTML='';$('#thumb').style.backgroundImage='';$('#thumb').textContent='Sin foto';$('#foto').value='';setAudio(null);$('#audiof').value='';$('#grabar').textContent='Grabar sonido';$('#sndnote').textContent='Para aves, ranas, el carayá y otros que se oyen pero no se ven. Grabá hasta 1 minuto.';$('#tipo').value='Avistaje';$('#nota').value='';$('#cant').value=1;$('#fecha').value=nowLocal();if(fix)useFix()});
+ $('#enviar').disabled=false;sel=null;photo=null;$('#selbox').innerHTML='';$('#res').closest('.step').classList.remove('elegida');$('#thumb').style.backgroundImage='';$('#thumb').textContent='Sin foto';$('#foto').value='';setAudio(null);$('#audiof').value='';$('#grabar').textContent='Grabar sonido';$('#sndnote').textContent='Para aves, ranas, el carayá y otros que se oyen pero no se ven. Grabá hasta 1 minuto.';$('#tipo').value='Avistaje';$('#nota').value='';$('#cant').value=1;$('#fecha').value=nowLocal();if(fix)useFix()});
 let flushing=false;async function flush(){if(flushing||!sb||!navigator.onLine)return;await loadQ();if(!queue.length)return;flushing=true;let n=0;for(const it of queue){try{await send(it.rec,it.foto,it.sonido);await delQ(it.k);n++}catch(e){}}flushing=false;await loadQ();$('#status').textContent=queue.length?`Se enviaron ${n}; quedan ${queue.length} sin enviar.`:`Se enviaron ${n} registros guardados en el celular.`;loadRecs()}
 $('#flush').addEventListener('click',flush);addEventListener('online',()=>{flush();estado()});addEventListener('offline',estado);
 
@@ -615,7 +638,7 @@ function guia(){if(!SP.length){$('#gcount').textContent='Cargando especies…';r
  else r=r.filter(s=>FOTO[s[1]]).concat(r.filter(s=>!FOTO[s[1]]));
  $('#gcount').textContent=`${r.length} ${r.length===1?'especie':'especies'}${geco?' en '+lugNombre(geco):''}`;
  const gnote=$('#gecon');gnote.hidden=!geco;if(geco)gnote.textContent=`Ordenadas de la más registrada a la menos, según registros con ubicación en GBIF (iNaturalist, eBird y museos).${extra.length?` Al final van ${extra.length} especies sin registros con ubicación: pueden estar igual.`:''}${!POCOS.has(gg)?' Peces, reptiles y serpientes tienen pocos registros: elegí ese grupo para ver también los que no tienen datos.':''}`;
- $('#guia').innerHTML=r.slice(0,gn).map(s=>{const o=spObj(s),ph=FOTO[s[1]];return`<button type="button" class="gcard" data-ficha="${esc(s[1])}"><span class="gph"${ph?` style="background-image:url('${esc(ph.f)}')"`:''}>${ph?'':esc(GL[s[2]]||s[2]||'')}</span><span class="gtx"><b>${esc(s[0]||s[1])}</b><i>${esc(s[1])}</i>${geco?`<span class="gn">${ecoN(s[1])?ecoN(s[1]).toLocaleString('es-AR')+' registros acá':'Sin registros con ubicación'}</span>`:''}<span class="tags">${cardTags(o)}</span></span></button>`}).join('');
+ $('#guia').innerHTML=r.slice(0,gn).map(s=>{const ph=FOTO[s[1]];return`<button type="button" class="gcard" data-ficha="${esc(s[1])}"><span class="gph">${ph?`<img src="${esc(ph.f)}" alt="" loading="lazy" decoding="async">`:NOPH(GL[s[2]])}${BADGE(s)}</span><span class="gtx"><b>${esc(s[0]||s[1])}</b><i>${esc(s[1])}</i>${geco?`<span class="gn">${ecoN(s[1])?ecoN(s[1]).toLocaleString('es-AR')+' registros acá':'Sin registros con ubicación'}</span>`:''}</span></button>`}).join('');
  $('#gmas').hidden=r.length<=gn}
 function registrarEsta(sci){const r=spBy(sci);if(!r)return;const d=$('#ficha');if(d.open)d.close();goTab('reg');sel=spObj(r);showSel();
  $('#status').textContent='';const n=$('#fotonote');if(n)n.textContent=`Especie elegida: ${r[0]||r[1]}. Ahora sumá foto o sonido y la ubicación.`}
