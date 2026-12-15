@@ -1,0 +1,24 @@
+name: Fotos candidatas de portada
+on:
+  workflow_dispatch:
+    inputs:
+      especies: { description: 'Nombres científicos separados por coma', required: true }
+permissions:
+  contents: write
+jobs:
+  cand:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow==11.0.0
+      - env: { ESP: "${{ inputs.especies }}" }
+        run: python -c "import os,subprocess,sys;subprocess.run([sys.executable,'scripts/candidatos.py',*[x.strip() for x in os.environ['ESP'].split(',')]],check=True)"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add fotos/candidatos
+          git diff --cached --quiet && exit 0
+          git commit -m "Fotos candidatas de portada"
+          git pull --rebase && git push
