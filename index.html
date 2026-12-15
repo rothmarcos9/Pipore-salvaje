@@ -50,8 +50,7 @@ nav button[aria-selected=true]{background:#f2b705;color:#2a1a0c;text-shadow:none
 #geco button i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}.gcard .tag{font-size:12px}
 .regesta{width:100%;margin-top:16px}
 main{max-width:1240px;margin:0 auto;padding-block:20px 48px}
-.reg{display:grid;gap:20px}
-@media(min-width:900px){.reg{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.mapbox{position:sticky;top:12px}}
+.reg{display:block}
 .card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px}
 .mapbox{padding:10px}
 svg.map{width:100%;height:auto;display:block;touch-action:manipulation}
@@ -207,6 +206,60 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
 .cambiar{margin-top:12px;width:100%}
 .sel.pop{animation:selpop .28s ease-out}@keyframes selpop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sel.pop{animation:none}.res button.scard:active,.gcard:active{transform:none}}
+
+/* portada */
+.hero{position:relative;border-radius:18px;overflow:hidden;min-height:clamp(360px,60vh,520px);display:flex;align-items:flex-end;background:#3b2a17;color:#fff;box-shadow:0 10px 30px rgb(40 22 6/.25);isolation:isolate}
+.hero-ph{position:absolute;inset:0;z-index:-1}.hero-ph img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}.hero.lista .hero-ph img{opacity:1}
+.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(20 12 4/0) 25%,rgb(20 12 4/.55) 58%,rgb(20 12 4/.9))}
+.hero-cred{position:absolute;right:10px;top:10px;z-index:1;font-size:11.5px;color:#fff;background:rgb(0 0 0/.45);padding:3px 8px;border-radius:999px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-tx{padding:clamp(20px,4vw,40px);max-width:640px;text-shadow:0 1px 6px rgb(0 0 0/.5)}
+.hero-k{margin:0 0 6px;font:600 14px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f2c14e}
+.hero h2{display:block;margin:0;font:700 clamp(36px,7vw,56px)/1.02 "Barlow Condensed",sans-serif;letter-spacing:-.01em}
+.hero-p{margin:10px 0 18px;font-size:clamp(16px,2.2vw,18px);max-width:34em}
+.hero-btns,.gr-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.big{font-size:19px;padding:14px 22px;min-height:54px;border-radius:12px}
+.hero .btn.big{background:#f2b705;color:#2a1a0c;box-shadow:0 4px 14px rgb(0 0 0/.3)}
+.hero .btn.big:hover{background:#ffc928}
+.btn.hero-g{color:#fff;border-color:rgb(255 255 255/.8);background:rgb(0 0 0/.15);min-height:54px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpis button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--pan);display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpis button:hover{border-color:var(--g)}.kpis b{font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--g)}.kpis span{font-size:13.5px;color:var(--mut);line-height:1.25}
+.kpis .hot b{color:#d2381e}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{border-radius:14px}}
+/* registro en pasos */
+.wizard{max-width:860px;margin:0 auto}
+#form{padding-bottom:0}
+#form .step{display:none}#form .step.on{display:grid;animation:wzin .25s ease-out}
+#form .step+.step{margin-top:0;padding-top:0;border-top:0}
+@keyframes wzin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+#form .step h2{font:700 clamp(26px,5vw,32px)/1.1 "Barlow Condensed",sans-serif;margin:4px 0 2px}
+.opt{font:500 15px Barlow,sans-serif;color:var(--mut);vertical-align:middle;margin-left:6px;padding:2px 8px;border:1px solid var(--line);border-radius:999px}
+.note.lead{font-size:15.5px;margin:0}
+.wzhead{margin:-2px 0 16px}
+.wzsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.wzsteps button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:7px;min-width:0;font-size:14px;color:var(--mut);padding:4px 2px}
+.wzsteps b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);font-size:13px;background:var(--bg)}
+.wzsteps span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wzsteps .on{color:var(--ink);font-weight:700}.wzsteps .on b{background:var(--g);border-color:var(--g);color:var(--gi)}
+.wzsteps .ok b{background:color-mix(in srgb,var(--park) 18%,var(--bg));border-color:var(--park);color:var(--park)}
+.wzbar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}.wzbar i{display:block;height:100%;width:25%;background:var(--g);border-radius:99px;transition:width .3s ease}
+@media (max-width:560px){.wzsteps span{display:none}.wzsteps .on span{display:inline}.wzsteps{grid-template-columns:auto auto auto auto;justify-content:space-between}}
+.wznav{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px -16px 0;padding:12px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);border-radius:0 0 12px 12px}
+.wznav #wznext{margin-left:auto;min-width:min(60%,260px)}.wzmsg{flex:1 0 100%;order:-1;margin:0;color:#c0392b;font-weight:600;font-size:15px}.wzmsg:empty{display:none}
+.lugarbox{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:var(--pan);border:1px solid var(--line)}.lugarbox .lk{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.lugarbox .eco{font-weight:600}
+.mapbox{padding:0;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--pan)}
+.resumen{display:flex;gap:12px;align-items:stretch;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--pan)}
+.rs-ph{flex:none;width:88px;aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;background:var(--line)}.rs-ph img{width:100%;height:100%;object-fit:cover}
+.rs-tx{display:flex;flex-direction:column;gap:4px;min-width:0;justify-content:center}
+.rs-l{all:unset;cursor:pointer;font-size:15px;line-height:1.3;color:var(--ink)}.rs-l b{font:700 20px/1.1 "Barlow Condensed",sans-serif}.rs-l i{color:var(--mut)}.rs-l em{color:#c0392b;font-style:normal;font-weight:600}.rs-l:hover{text-decoration:underline}
+/* gracias */
+.gracias{text-align:center;padding:0 0 22px;overflow:hidden}
+.gr-ph{position:relative;height:200px;background:var(--pan);margin-bottom:34px}.gr-ph img{width:100%;height:100%;object-fit:cover}
+.gr-ok{position:absolute;left:50%;bottom:-28px;translate:-50% 0;width:56px;height:56px;border-radius:50%;background:var(--park);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 5px var(--bg);animation:grok .45s cubic-bezier(.2,1.4,.4,1)}.gr-ok svg{width:30px}
+@keyframes grok{from{scale:.3;opacity:0}to{scale:1;opacity:1}}
+.gracias h2{display:block;font:700 42px/1 "Barlow Condensed",sans-serif;margin:0 16px 6px}.gr-l{font-size:18px;margin:0 16px 6px}.gracias .note{margin:0 16px 16px}
+.gr-btns{justify-content:center;padding:0 16px}
+@media (prefers-reduced-motion:reduce){#form .step.on,.gr-ok{animation:none}.hero-ph img{transition:none}}
 </style>
 </head>
 <body>
@@ -221,14 +274,22 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
 <main class="gut">
   <section id="v-reg" class="reg">
     <div class="gestion-bar" hidden><span><b>Dirección de Parques y Reservas</b> · herramientas internas</span><span class="gb-btns"><button type="button" class="btn ghost" data-gestion="gp">Modo guardaparque</button><button type="button" class="btn ghost" data-gestion="tab">Tablero e informes</button></span></div>
-    <div class="card mapbox">
-      <svg class="map" id="pickmap" role="img" aria-label="Mapa de Corrientes con ecorregiones; tocá para marcar el lugar"></svg>
-      <div class="maphint"><span>Tocá el mapa para marcar el punto · rueda o botones para acercar · arrastrá para moverte</span><span id="pickinfo"></span></div>
-      <div class="legend" id="leg1"></div><p class="note" style="margin:4px 6px 0">Fuentes: límites y localidades IGN; ecorregiones, ríos y áreas protegidas del Ministerio de Ambiente (IDE Ambiental).</p>
+    <div class="hero" id="hero">
+      <div class="hero-ph"><img id="heroimg" alt="" decoding="async"><span class="hero-cred" id="herocred"></span></div>
+      <div class="hero-tx">
+        <p class="hero-k">Corrientes · fauna silvestre</p>
+        <h2>¿Viste un animal silvestre?</h2>
+        <p class="hero-p">Registralo en menos de un minuto. Tu dato ayuda a cuidar la fauna correntina.</p>
+        <div class="hero-btns"><button type="button" class="btn big" id="empezar">Registrar un animal</button><button type="button" class="btn ghost hero-g" id="heroesp">Explorar especies</button></div>
+      </div>
     </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="wizard" id="wizard" hidden>
     <form class="card" id="form" novalidate>
-      <div class="step">
-        <h2><b>1</b>Foto o sonido</h2>
+      <div class="wzhead"><div class="wzsteps" id="wzsteps"></div><div class="wzbar"><i id="wzfill"></i></div></div>
+      <div class="step" data-paso="0">
+        <h2>Foto o sonido <span class="opt">opcional</span></h2>
+        <p class="note lead">Si tenés una foto o grabaste el canto, sumalo. Por el sonido la app puede sugerir qué ave es.</p>
         <div class="photo">
           <div class="thumb" id="thumb">Sin foto</div>
           <div><span class="file btn ghost">Sacar o elegir foto<input id="foto" type="file" accept="image/*" capture="environment"></span>
@@ -240,25 +301,31 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
           <div id="sndout" hidden><canvas class="sono" id="sono" width="800" height="200" aria-label="Espectrograma del sonido grabado"></canvas><div class="sono-ax"><span>0 s</span><span>Frecuencia: abajo graves, arriba agudos (hasta 11 kHz)</span><span id="sndlen"></span></div><audio id="sndplay" controls></audio><button type="button" class="linkbtn" id="sndclear">Borrar sonido</button><div class="ia" id="ia" aria-live="polite"></div></div>
         </div>
       </div>
-      <div class="step">
-        <h2><b>2</b>Ubicación</h2>
-        <div class="row">
-          <div><label for="lat">Latitud</label><input id="lat" inputmode="decimal" placeholder="-28.5412"></div>
-          <div><label for="lon">Longitud</label><input id="lon" inputmode="decimal" placeholder="-57.1734"></div>
-        </div>
-        <div class="gpsrow"><button type="button" class="btn ghost" id="gps">Usar mi ubicación (GPS)</button><span class="note" id="gpsinfo"></span></div>
-        <div>Ecorregión: <span class="eco" id="eco">marcá un punto</span></div>
-      </div>
-      <div class="step">
-        <h2><b>3</b>Especie</h2>
+      <div class="step" data-paso="1">
+        <h2>¿Qué animal viste?</h2>
         <div class="selwrap"><input id="q" type="search" placeholder="Buscar: yacaré, carpincho, Salminus…" autocomplete="off" aria-label="Buscar especie">
         <div class="chips" id="chips"></div>
         <ul class="res" id="res"></ul></div>
         <div id="selbox"></div>
         <button type="button" class="btn ghost" id="nose">No sé qué especie es</button>
       </div>
-      <div class="step">
-        <h2><b>4</b>Detalle</h2>
+      <div class="step" data-paso="2">
+        <h2>¿Dónde lo viste?</h2>
+        <div class="mapbox">
+      <svg class="map" id="pickmap" role="img" aria-label="Mapa de Corrientes con ecorregiones; tocá para marcar el lugar"></svg>
+      <div class="maphint"><span>Tocá el mapa para marcar el punto · rueda o botones para acercar · arrastrá para moverte</span><span id="pickinfo"></span></div>
+      <div class="legend" id="leg1"></div><p class="note" style="margin:4px 6px 0">Fuentes: límites y localidades IGN; ecorregiones, ríos y áreas protegidas del Ministerio de Ambiente (IDE Ambiental).</p>
+    </div>
+        <div class="row">
+          <div><label for="lat">Latitud</label><input id="lat" inputmode="decimal" placeholder="-28.5412"></div>
+          <div><label for="lon">Longitud</label><input id="lon" inputmode="decimal" placeholder="-57.1734"></div>
+        </div>
+        <div class="gpsrow"><button type="button" class="btn ghost" id="gps">Usar mi ubicación (GPS)</button><span class="note" id="gpsinfo"></span></div>
+        <div class="lugarbox"><span class="lk">Lugar</span><span class="eco" id="eco">marcá un punto en el mapa</span></div>
+      </div>
+      <div class="step" data-paso="3">
+        <h2>Detalles y envío</h2>
+        <div class="resumen" id="resumen"></div>
         <div class="row">
           <div><label for="tipo">Qué viste</label><select id="tipo"><option>Avistaje</option><option>Canto o sonido</option><option>Huella o rastro</option><option>Animal atropellado</option><option>Animal herido</option><option>Animal muerto</option><option>Caza o tráfico</option><option>Venta o tenencia de fauna</option></select></div>
           <div><label for="cant">Cantidad</label><input id="cant" type="number" min="1" value="1" inputmode="numeric"></div>
@@ -270,7 +337,10 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
         <div class="status" id="status" aria-live="polite"></div>
         <button type="button" class="btn ghost" id="flush" hidden>Enviar registros guardados en el celular</button>
       </div>
+      <div class="wznav"><button type="button" class="btn ghost" id="wzback">Atrás</button><button type="button" class="btn" id="wznext">Siguiente</button></div>
     </form>
+    <div class="card gracias" id="gracias" hidden></div>
+    </div>
   </section>
 
   <section id="v-esp" hidden>
@@ -492,7 +562,7 @@ $('#q').addEventListener('input',search);
 $('#res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=SP.find(s=>s[1]===b.dataset.s);sel=spObj(r);showSel()});
 $('#nose').addEventListener('click',()=>{sel={comun:'Especie sin identificar',sci:'',grupo:grp==='Todos'?'':grp,origen:'',cat:'?',flags:'',aviso:''};showSel()});
 function cardTags(s){const t=[];if(s.origen==='Exótica invasora')t.push('<span class="tag t-inv">Exótica invasora</span>');else if(s.origen)t.push(`<span class="tag t-x">${esc(s.origen)}</span>`);if(s.sci||s.especie)t.push(tagCat(s.cat));if(s.flags?.includes('m'))t.push('<span class="tag t-mon">Monumento Natural</span>');return t.join('')}
-function showSel(){const s=sel;let w='';
+function showSel(){const s=sel;let w='';const wm=document.getElementById('wzmsg');if(wm)wm.textContent='';
  if(s.origen==='Exótica invasora')w+=`<div class="warn">Especie invasora: el registro genera una alerta para el área técnica.</div>`;
  if(s.aviso)w+=`<div class="warn">${esc(s.aviso)}</div>`;
  if(threatened(s))w+=`<div class="warn" style="border-color:var(--w);background:var(--pan)">Especie protegida: el punto exacto solo lo ven los técnicos.</div>`;
@@ -602,11 +672,11 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const st=$('#s
  const la=parseFloat($('#lat').value),lo=parseFloat($('#lon').value);
  if(!isFinite(la)||!isFinite(lo)){st.textContent='Falta la ubicación: marcá el punto en el mapa.';return}
  if(!sel){st.textContent='Falta la especie: buscala o tocá “No sé qué especie es”.';return}
- const rec={id:uid(),especie:sel.sci,comun:sel.comun,grupo:sel.grupo,origen:sel.origen,cat:sel.cat,flags:sel.flags,protegida:threatened(sel),lat:la,lon:lo,ubicacion_origen:[locSrc,lugarTxt(lo,la)].filter(Boolean).join(' · ')||null,eco:ecoOf(lo,la)||'Fuera de Corrientes',depto:depOf(lo,la),tipo:$('#tipo').value,cantidad:Math.max(1,parseInt($('#cant').value)||1),fecha:$('#fecha').value||nowLocal(),nota:[$('#nota').value.trim(),iaNota()].filter(Boolean).join(' ').slice(0,1000),estado:'pendiente'};
+ const rec={id:uid(),especie:sel.sci,comun:sel.comun,grupo:sel.grupo,origen:sel.origen,cat:sel.cat,flags:sel.flags,protegida:threatened(sel),lat:la,lon:lo,ubicacion_origen:[locSrc,lugarTxt(lo,la)].filter(Boolean).join(' · ')||null,eco:ecoOf(lo,la)||'Fuera de Corrientes',depto:depOf(lo,la),tipo:$('#tipo').value,cantidad:Math.max(1,parseInt($('#cant').value)||1),fecha:$('#fecha').value||nowLocal(),nota:[$('#nota').value.trim(),iaNota()].filter(Boolean).join(' ').slice(0,1000),estado:'pendiente'};const spF=sel&&FOTO[sel.sci];
  $('#enviar').disabled=true;st.textContent='Enviando…';
  try{await send(rec,photo,audio);st.textContent=`Enviado. Queda pendiente de validación${rec.origen==='Exótica invasora'?' y se generó una alerta de invasora':''}.`;loadRecs()}
  catch(err){await addQ({rec,foto:photo||null,sonido:audio||null});st.textContent=sb?'Sin conexión: el registro quedó guardado en el celular y se envía solo al volver la señal.':'Guardado en este celular. Se enviará cuando la app esté conectada al servidor.'}
- $('#enviar').disabled=false;sel=null;photo=null;$('#selbox').innerHTML='';$('#res').closest('.step').classList.remove('elegida');$('#thumb').style.backgroundImage='';$('#thumb').textContent='Sin foto';$('#foto').value='';setAudio(null);$('#audiof').value='';$('#grabar').textContent='Grabar sonido';$('#sndnote').textContent='Para aves, ranas, el carayá y otros que se oyen pero no se ven. Grabá hasta 1 minuto.';$('#tipo').value='Avistaje';$('#nota').value='';$('#cant').value=1;$('#fecha').value=nowLocal();if(fix)useFix()});
+ $('#enviar').disabled=false;sel=null;photo=null;$('#selbox').innerHTML='';$('#res').closest('.step').classList.remove('elegida');$('#thumb').style.backgroundImage='';$('#thumb').textContent='Sin foto';$('#foto').value='';setAudio(null);$('#audiof').value='';$('#grabar').textContent='Grabar sonido';$('#sndnote').textContent='Para aves, ranas, el carayá y otros que se oyen pero no se ven. Grabá hasta 1 minuto.';$('#tipo').value='Avistaje';$('#nota').value='';$('#cant').value=1;$('#fecha').value=nowLocal();if(fix)useFix();if(rec.comun)gracias(rec,spF,st.textContent)});
 let flushing=false;async function flush(){if(flushing||!sb||!navigator.onLine)return;await loadQ();if(!queue.length)return;flushing=true;let n=0;for(const it of queue){try{await send(it.rec,it.foto,it.sonido);await delQ(it.k);n++}catch(e){}}flushing=false;await loadQ();$('#status').textContent=queue.length?`Se enviaron ${n}; quedan ${queue.length} sin enviar.`:`Se enviaron ${n} registros guardados en el celular.`;loadRecs()}
 $('#flush').addEventListener('click',flush);addEventListener('online',()=>{flush();estado()});addEventListener('offline',estado);
 
@@ -648,7 +718,7 @@ function guia(){if(!SP.length){$('#gcount').textContent='Cargando especies…';r
  const gnote=$('#gecon');gnote.hidden=!geco;if(geco)gnote.textContent=`Ordenadas de la más registrada a la menos, según registros con ubicación en GBIF (iNaturalist, eBird y museos).${extra.length?` Al final van ${extra.length} especies sin registros con ubicación: pueden estar igual.`:''}${!POCOS.has(gg)?' Peces, reptiles y serpientes tienen pocos registros: elegí ese grupo para ver también los que no tienen datos.':''}`;
  $('#guia').innerHTML=r.slice(0,gn).map(s=>{const ph=FOTO[s[1]];return`<button type="button" class="gcard" data-ficha="${esc(s[1])}"><span class="gph">${ph?`<img src="${esc(ph.f)}" alt="" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'noph'}))">`:NOPH(GL[s[2]])}${BADGE(s)}</span><span class="gtx"><b>${esc(s[0]||s[1])}</b><i>${esc(s[1])}</i>${geco?`<span class="gn">${ecoN(s[1])?ecoN(s[1]).toLocaleString('es-AR')+' registros acá':'Sin registros con ubicación'}</span>`:''}</span></button>`}).join('');
  $('#gmas').hidden=r.length<=gn}
-function registrarEsta(sci){const r=spBy(sci);if(!r)return;const d=$('#ficha');if(d.open)d.close();goTab('reg');sel=spObj(r);showSel();
+function registrarEsta(sci){const r=spBy(sci);if(!r)return;const d=$('#ficha');if(d.open)d.close();goTab('reg');sel=spObj(r);showSel();abrirWz(0);
  $('#status').textContent='';const n=$('#fotonote');if(n)n.textContent=`Especie elegida: ${r[0]||r[1]}. Ahora sumá foto o sonido y la ubicación.`}
 const big=$('#bigmap');baseMap(big,'b');
 const fuzz=r=>(r.protegida??threatened(r))&&!tech;
@@ -794,6 +864,51 @@ if('serviceWorker' in navigator){let recargando=false;const habia=!!navigator.se
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!habia||recargando)return;recargando=true;location.reload()});
  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const chk=()=>reg.update().catch(()=>{});setInterval(chk,30*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})}).catch(()=>{}))}
 // Puente para gestion.js (herramientas de la Dirección)
+
+// --- Portada y registro en pasos
+const PASOS=['Foto o sonido','Especie','Lugar','Detalles'];let paso=0;
+const wzEl=$('#wizard'),heroEl=$('#hero'),kpiEl=$('#kpis');
+$('#wzsteps').innerHTML=PASOS.map((n,i)=>`<button type="button" data-p="${i}"><b>${i+1}</b><span>${n}</span></button>`).join('');
+$('#wznext').insertAdjacentHTML('beforebegin','<p class="wzmsg" id="wzmsg" aria-live="polite"></p>');
+const latlon=()=>[parseFloat($('#lat').value),parseFloat($('#lon').value)];
+function pasoOk(j){if(j===0)return!!(photo||audio);if(j===1)return!!sel;if(j===2){const[la,lo]=latlon();return isFinite(la)&&isFinite(lo)}return false}
+function irPaso(i){paso=Math.max(0,Math.min(3,i));$('#wzmsg').textContent='';
+ document.querySelectorAll('#form .step').forEach(x=>x.classList.toggle('on',+x.dataset.paso===paso));
+ document.querySelectorAll('#wzsteps button').forEach((b,j)=>{b.classList.toggle('on',j===paso);b.classList.toggle('ok',j!==paso&&pasoOk(j));b.setAttribute('aria-current',j===paso?'step':'false')});
+ $('#wzfill').style.width=((paso+1)*25)+'%';
+ $('#wzback').textContent=paso?'Atrás':'Cancelar';
+ $('#wznext').hidden=paso===3;$('#wznext').textContent=['Siguiente: la especie','Siguiente: el lugar','Siguiente: detalles'][paso]||'';
+ if(paso===1&&!sel)setTimeout(()=>$('#q').focus({preventScroll:true}),200);
+ if(paso===2&&MAPS.a)apply(MAPS.a);
+ if(paso===3)resumen();
+ const y=wzEl.getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:'smooth'})}
+function abrirWz(p=0){heroEl.hidden=true;kpiEl.hidden=true;$('#gracias').hidden=true;$('#form').hidden=false;wzEl.hidden=false;irPaso(p)}
+function cerrarWz(){wzEl.hidden=true;heroEl.hidden=false;kpiEl.hidden=false;kpi();scrollTo({top:0})}
+$('#empezar').addEventListener('click',()=>abrirWz(0));
+$('#heroesp').addEventListener('click',()=>goTab('esp'));
+$('#wzback').addEventListener('click',()=>paso?irPaso(paso-1):cerrarWz());
+$('#wznext').addEventListener('click',()=>{if(paso===1&&!sel){$('#wzmsg').textContent='Elegí la especie, o tocá “No sé qué especie es”.';return}if(paso===2&&!pasoOk(2)){$('#wzmsg').textContent='Marcá el lugar en el mapa o tocá “Usar mi ubicación”.';return}irPaso(paso+1)});
+$('#wzsteps').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)irPaso(+b.dataset.p)});
+function resumen(){const[la,lo]=latlon(),ok=isFinite(la)&&isFinite(lo),f=sel&&sel.sci&&FOTO[sel.sci];
+ const im=photoUrl?`<img src="${photoUrl}" alt="Tu foto">`:f?`<img src="${esc(f.f)}" alt="">`:NOPH('');
+ $('#resumen').innerHTML=`<div class="rs-ph">${im}</div><div class="rs-tx">
+  <button type="button" data-p="1" class="rs-l"><b>${sel?esc(sel.comun||sel.sci):'Falta elegir la especie'}</b>${sel&&sel.sci?` <i>${esc(sel.sci)}</i>`:''}</button>
+  <button type="button" data-p="2" class="rs-l">${ok?esc(lugarTxt(lo,la)||ecoOf(lo,la)||'Fuera de Corrientes'):'<em>Falta marcar el lugar</em>'}</button>
+  <button type="button" data-p="0" class="rs-l">${photo&&audio?'Con foto y sonido':photo?'Con foto':audio?'Con sonido':'Sin foto ni sonido'}</button></div>`}
+$('#resumen').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)irPaso(+b.dataset.p)});
+function gracias(rec,f,msg){const g=$('#gracias');$('#form').hidden=true;g.hidden=false;
+ g.innerHTML=`<div class="gr-ph">${f?`<img src="${esc(f.f)}" alt="">`:''}<span class="gr-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+ <h2>¡Gracias!</h2><p class="gr-l">Tu registro de <b>${esc(rec.comun)}</b>${rec.especie?` <i>(${esc(rec.especie)})</i>`:''} ya está cargado.</p><p class="note">${esc(msg)}</p>
+ <div class="gr-btns"><button type="button" class="btn big" data-gr="otro">Registrar otro</button><button type="button" class="btn ghost" data-gr="mapa">Ver en el mapa</button><button type="button" class="btn ghost" data-gr="inicio">Volver al inicio</button></div>`;
+ const y=wzEl.getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:'smooth'})}
+$('#gracias').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;const a=b.dataset.gr;if(a==='otro')abrirWz(0);else if(a==='mapa'){cerrarWz();goTab('mapa')}else cerrarWz()});
+function kpi(){if(kpiEl.hidden)return;const n=(recs||[]).length,ns=new Set((recs||[]).map(r=>r.especie).filter(Boolean)).size,fo=typeof FOC!=='undefined'&&FOC?FOC.focos.length:0;
+ kpiEl.innerHTML=`<button type="button" data-k="lista"><b>${n.toLocaleString('es-AR')}</b><span>registros de la comunidad</span></button><button type="button" data-k="lista"><b>${ns.toLocaleString('es-AR')}</b><span>especies ya registradas</span></button><button type="button" data-k="esp"><b>${SP.length.toLocaleString('es-AR')}</b><span>especies en la guía</span></button><button type="button" data-k="mapa" class="${fo?'hot':''}"><b>${fo}</b><span>focos de calor en 48 h</span></button>`}
+kpiEl.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)goTab(b.dataset.k)});
+kpi();setInterval(kpi,4000);
+const PORTADA0=[{sci:'Panthera onca',comun:'Yaguareté'},{sci:'Blastocerus dichotomus',comun:'Ciervo de los pantanos'},{sci:'Caiman latirostris',comun:'Yacaré overo'},{sci:'Hydrochoerus hydrochaeris',comun:'Carpincho'},{sci:'Chrysocyon brachyurus',comun:'Aguará guazú'},{sci:'Jabiru mycteria',comun:'Yabirú'}];
+function portada(L){const h=L[Math.floor(Math.random()*L.length)];const im=$('#heroimg');im.onload=()=>$('#hero').classList.add('lista');im.src=h.f;im.alt=h.comun||'';const nom=(spBy(h.sci)||[])[0]||h.comun||h.sci;$('#herocred').textContent=`${nom} · Foto: ${(h.a||'').replace(/, uploaded by.*$/,'').replace(/, some rights reserved/,'').replace(/\(c\) /,'© ')}${h.a?' · iNaturalist':''}`}
+fetch('fotos/portada/portada.json').then(r=>r.ok?r.json():Promise.reject()).then(L=>{if(!L.length)throw 0;portada(L)}).catch(()=>{const t=setInterval(()=>{if(!Object.keys(FOTO).length)return;clearInterval(t);portada(PORTADA0.filter(x=>FOTO[x.sci]).map(x=>({...x,f:FOTO[x.sci].f,a:FOTO[x.sci].a})))},300)});
 window.PS={get tech(){return tech},get sb(){return sb},get me(){return me},get MAPREC(){return MAPREC},get CAP(){return CAP},$,esc,px,apAt,ecoOf,uid,W0,H0,apply,draw,baseMap,labels,MAPS,ECO,goTab};
 }
 </script>

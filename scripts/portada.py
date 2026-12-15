@@ -3,8 +3,8 @@ import io, json, os, urllib.request
 from PIL import Image
 OK = {'cc0', 'cc-by', 'cc-by-nc', 'cc-by-sa', 'cc-by-nc-sa', 'cc-by-nd', 'cc-by-nc-nd'}
 UA = {'User-Agent': 'PiporeSalvaje/1.0 (app de registro de fauna, Corrientes)'}
-SP = ['Panthera onca', 'Blastocerus dichotomus', 'Caiman latirostris', 'Hydrochoerus hydrochaeris',
-      'Chrysocyon brachyurus', 'Lontra longicaudis', 'Jabiru mycteria', 'Alouatta caraya']
+SP = ['Caiman latirostris', 'Hydrochoerus hydrochaeris',
+      'Chrysocyon brachyurus', 'Lontra longicaudis', 'Jabiru mycteria']
 fo = json.load(open('fotos.json'))
 os.makedirs('fotos/portada', exist_ok=True)
 out = []

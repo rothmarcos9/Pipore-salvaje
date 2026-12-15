@@ -1,19 +1,5 @@
 [
 {
-"sci": "Panthera onca",
-"comun": "Jaguar",
-"f": "fotos/portada/panthera-onca.jpg",
-"a": "(c) KENNEDY BORGES, some rights reserved (CC BY-NC), uploaded by KENNEDY BORGES",
-"l": "cc-by-nc"
-},
-{
-"sci": "Blastocerus dichotomus",
-"comun": "Marsh Deer",
-"f": "fotos/portada/blastocerus-dichotomus.jpg",
-"a": "(c) Francisco V. Bezerra Neto, some rights reserved (CC BY-SA), uploaded by Francisco V. Bezerra Neto",
-"l": "cc-by-sa"
-},
-{
 "sci": "Caiman latirostris",
 "comun": "Broad-snouted Caiman",
 "f": "fotos/portada/caiman-latirostris.jpg",
@@ -47,12 +33,5 @@
 "f": "fotos/portada/jabiru-mycteria.jpg",
 "a": "(c) David Schenfeld (busy), some rights reserved (CC BY-NC-ND)",
 "l": "cc-by-nc-nd"
-},
-{
-"sci": "Alouatta caraya",
-"comun": "Black-and-gold Howler Monkey",
-"f": "fotos/portada/alouatta-caraya.jpg",
-"a": "(c) Ouwesok, some rights reserved (CC BY-NC)",
-"l": "cc-by-nc"
 }
 ]
