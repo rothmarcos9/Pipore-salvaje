@@ -31,24 +31,37 @@ def ficha(t):
         if p.get('license_code') in OK and p.get('medium_url'):
             return {'f': p['medium_url'], 'a': p.get('attribution', ''), 'l': p['license_code'], 'i': t['id']}
 
-# 1) buscar las que faltan (también por sinónimo)
+# 1) buscar las que faltan (también por sinónimo y en observaciones con licencia libre)
+LIC = ','.join(sorted(OK))
+def obs_foto(tid):
+    d = get(f'https://api.inaturalist.org/v1/observations?taxon_id={tid}&photo_license={LIC}&quality_grade=research&order_by=votes&per_page=3')
+    for o in (d or {}).get('results', []):
+        for p in o.get('photos', []):
+            if p.get('license_code') in OK and p.get('url'):
+                return {'f': p['url'].replace('square.', 'medium.'), 'a': p.get('attribution', ''), 'l': p['license_code'], 'i': tid}
 nuevas = 0
 for s in sp:
     sci = s[1]
     if sci in fo: continue
-    q = urllib.parse.quote(sci)
-    d = get(f'https://api.inaturalist.org/v1/taxa?q={q}&is_active=true&per_page=5&locale=es')
+    d = get('https://api.inaturalist.org/v1/taxa?q=' + urllib.parse.quote(sci) + '&per_page=8')
     time.sleep(1.1)
-    res = (d or {}).get('results') or []
-    gen = sci.split()[0].lower()
-    res = [t for t in res if t.get('rank') in ('species', 'subspecies', 'genus', 'complex')]
-    res.sort(key=lambda t: (t.get('name', '').lower() != sci.lower(), t.get('matched_term', '').lower() != sci.lower(), not t.get('name', '').lower().startswith(gen)))
-    for t in res[:2]:
-        f = ficha(t)
+    cand = []
+    for t in (d or {}).get('results') or []:
+        if t.get('rank') not in ('species', 'subspecies', 'complex'): continue
+        exacto = sci.lower() in (t.get('name', '').lower(), t.get('matched_term', '').lower())
+        if not exacto: continue
+        if not t.get('is_active') and t.get('current_synonymous_taxon_ids'):
+            tx = get(f"https://api.inaturalist.org/v1/taxa/{t['current_synonymous_taxon_ids'][0]}")
+            t = ((tx or {}).get('results') or [t])[0]
+        cand.append(t)
+    f = None
+    for t in cand[:2]:
+        f = ficha(t) or obs_foto(t['id'])
         if f:
             fo[sci] = f; nuevas += 1; print('  nueva', sci, '->', t.get('name')); break
-    else:
-        print('  sin foto', sci)
+        time.sleep(1.1)
+    if not f:
+        print('  sin foto', sci, '(sin taxón)' if not cand else '')
 print('fotos nuevas:', nuevas)
 
 # 2) copiar a fotos/ las que siguen en servidores externos
