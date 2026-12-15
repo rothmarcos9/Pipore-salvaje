@@ -33,7 +33,7 @@ T.numpy().astype(np.float16).tofile('modelo/bioclip-txt.bin')
 class Vis(torch.nn.Module):
     def __init__(s, m): super().__init__(); s.m = m
     def forward(s, x): f = s.m.encode_image(x); return f / f.norm(dim=-1, keepdim=True)
-torch.onnx.export(Vis(model).eval(), torch.randn(1, 3, 224, 224), '/tmp/vis.onnx', input_names=['pixels'], output_names=['emb'], opset_version=17)
+torch.onnx.export(Vis(model).eval(), torch.randn(1, 3, 224, 224), '/tmp/vis.onnx', input_names=['pixels'], output_names=['emb'], opset_version=17, dynamo=False)
 from onnxruntime.quantization import quantize_dynamic, QuantType
 quantize_dynamic('/tmp/vis.onnx', 'modelo/bioclip-vis.onnx', weight_type=QuantType.QUInt8)
 print('tamaño ONNX:', os.path.getsize('modelo/bioclip-vis.onnx') / 1e6, 'MB')
