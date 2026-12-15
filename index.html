@@ -673,13 +673,34 @@ function iaAuto(sci,src){const r=spBy(sci);if(!r)return;sel=spObj(r);sel.ia=src|
 function iaClick(e){const k=e.target.closest('[data-iaok],[data-ia]');if(!k)return;iaAuto(k.dataset.iaok||k.dataset.ia,e.currentTarget.id==='iafoto'?'foto':'sonido')}
 $('#ia').addEventListener('click',e=>{if(e.target.closest('#iago')){if(audio)iaRun(audio);return}iaClick(e)});
 $('#iafoto').addEventListener('click',iaClick);
-async function fotoIA(b){const u=(window.FC_CONFIG||{}).iaFotos,box=$('#iafoto');if(!u||!b){box.innerHTML='';return}
- box.innerHTML='<p class="note">Buscando qué animal es… La primera foto del día puede tardar hasta un minuto.</p><div class="iabar ind"><i></i></div>';
- try{const fd=new FormData();fd.append('foto',b,'foto.jpg');const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),100000);
-  const r=await fetch(u.replace(/\/$/,'')+'/identificar',{method:'POST',body:fd,signal:ctl.signal});clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);
-  const d=await r.json();if(photo!==b)return;
-  const sp=(d.resultados||[]).filter(x=>spBy(x.sci)).slice(0,3);IA.foto={b,sp};box.innerHTML=sugHTML(sp,'foto')}
- catch(e){if(photo===b)box.innerHTML='<p class="note">No se pudo reconocer la foto en este momento. Elegí la especie en el paso siguiente o dejala para el técnico.</p>'}}
+const FIA={model:'modelo/bioclip-vis.onnx',ready:null,worker:null,meta:null,T:null};
+const f16=h=>{const o=new Float32Array(h.length);for(let i=0;i<h.length;i++){const x=h[i],s=x&0x8000?-1:1,e=(x>>10)&31,f=x&1023;o[i]=e===0?s*f*2**-24:e===31?(f?NaN:s*Infinity):s*(1+f/1024)*2**(e-15)}return o};
+async function fiaCached(){try{const c=await caches.open(IA.cache);return !!(await c.match(FIA.model))&&!!(await c.match(IA.wasm))}catch(e){return false}}
+function fiaEnsure(onp){if(FIA.ready)return FIA.ready;const run=FIA.ready=(async()=>{
+ FIA.meta=await fetch('modelo/bioclip.json').then(r=>{if(!r.ok)throw new Error('reconocedor no disponible');return r.json()});
+ FIA.T=f16(new Uint16Array(await fetch('modelo/bioclip-txt.bin').then(r=>r.arrayBuffer())));
+ const tot=IA.sizes[0]+FIA.meta.tam;await iaFetch(IA.wasm,n=>onp&&onp(n,tot));const model=await iaFetch(FIA.model,n=>onp&&onp(IA.sizes[0]+n,tot));
+ const w=new Worker('foto-worker.js',{type:'module'}),base=new URL('vendor/ort/',location.href).href;
+ await new Promise((res,rej)=>{w.onmessage=e=>{if(e.data.type==='ready')res();else if(e.data.type==='error')rej(new Error(e.data.error))};w.onerror=e=>rej(new Error(e.message||'error del reconocedor'));w.postMessage({type:'init',ortUrl:base+'ort.wasm.min.mjs',wasmBase:base,model},[model])});
+ FIA.worker=w;return w})();run.catch(()=>{if(FIA.ready===run)FIA.ready=null});return run}
+async function fiaPixels(b){const M=FIA.meta,L=M.lado,bm=await createImageBitmap(b),c=document.createElement('canvas');c.width=c.height=L;const g=c.getContext('2d');g.imageSmoothingQuality='high';
+ const q=Math.min(bm.width,bm.height);g.drawImage(bm,(bm.width-q)/2,(bm.height-q)/2,q,q,0,0,L,L);const d=g.getImageData(0,0,L,L).data,n=L*L,px=new Float32Array(3*n);
+ for(let i=0;i<n;i++)for(let k=0;k<3;k++)px[k*n+i]=(d[i*4+k]/255-M.media[k])/M.desvio[k];return px}
+const fiaMsg=(t,pct)=>{$('#iafoto').innerHTML=`<p class="note">${esc(t)}</p>${pct!=null?`<div class="iabar"><i style="width:${Math.round(pct)}%"></i></div>`:'<div class="iabar ind"><i></i></div>'}`};
+async function fotoIA(b){const box=$('#iafoto');if(!b){box.innerHTML='';return}
+ if(await fiaCached())return fiaRun(b);
+ if(photo!==b)return;box.innerHTML=`<button type="button" class="btn ghost" id="fiago">¿Qué animal es? Reconocer por la foto</button><p class="note">La primera vez descarga el reconocedor de fotos (unos 100 MB, mejor con wifi). Después funciona sin internet y la foto no sale del celular.</p>`}
+async function fiaRun(b){try{fiaMsg('Preparando el reconocedor de fotos…');
+  await fiaEnsure((n,t)=>fiaMsg(`Descargando el reconocedor: ${Math.round(n/1e6)} de ${Math.round(t/1e6)} MB. Es una sola vez.`,n/t*100));
+  if(photo!==b)return;fiaMsg('Mirando la foto…');const px=await fiaPixels(b);
+  const emb=await new Promise((res,rej)=>{FIA.worker.onmessage=e=>{if(e.data.type==='result')res(e.data.emb);else if(e.data.type==='error')rej(new Error(e.data.error))};FIA.worker.postMessage({type:'run',pixels:px},[px.buffer])});
+  if(photo!==b)return;const M=FIA.meta,D=M.dim,T=FIA.T,N=M.sci.length,z=new Float32Array(N);let mx=-1e9;
+  for(let j=0;j<N;j++){let s=0;for(let k=0;k<D;k++)s+=emb[k]*T[j*D+k];z[j]=s*M.escala;if(z[j]>mx)mx=z[j]}
+  let tot=0;for(let j=0;j<N;j++){z[j]=Math.exp(z[j]-mx);tot+=z[j]}
+  const sp=[...z].map((v,j)=>({sci:M.sci[j],p:v/tot})).sort((a,c)=>c.p-a.p).slice(0,3).filter(x=>spBy(x.sci));
+  IA.foto={b,sp};$('#iafoto').innerHTML=sugHTML(sp,'foto')}
+ catch(e){if(photo===b)$('#iafoto').innerHTML=`<p class="note">No se pudo reconocer la foto en este celular (${esc(e.message)}). Elegí la especie en el paso siguiente o dejala para el técnico.</p>`}}
+$('#iafoto').addEventListener('click',e=>{if(e.target.closest('#fiago')&&photo)fiaRun(photo)});
 const iaNota=()=>{const o=[],nom=x=>`${(spBy(x.sci)||[x.sci])[0]||x.sci} ${Math.round(x.p*100)}%`;const L=IA.last;
  if(L&&L.b===audio)o.push(`[Sugerencia automática por el sonido (BirdNET+ V3.0), a confirmar: ${L.sp.map(nom).join(', ')||'ninguna especie con seguridad'}${L.ot.length?'; también se oye: '+L.ot.map(x=>x.n).join(', '):''}]`);
  const F=IA.foto;if(F&&F.b===photo&&F.sp.length)o.push(`[Sugerencia automática por la foto (BioCLIP), a confirmar: ${F.sp.map(nom).join(', ')}]`);return o.join(' ')};
