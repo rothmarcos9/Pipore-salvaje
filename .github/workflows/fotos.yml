@@ -1,0 +1,23 @@
+name: Fotos de especies
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow==11.0.0
+      - run: python scripts/fotos.py
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add fotos fotos.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Fotos de especies guardadas en la app"
+          git pull --rebase && git push
