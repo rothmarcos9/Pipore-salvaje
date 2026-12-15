@@ -28,10 +28,31 @@
 "l": "cc-by-nc-sa"
 },
 {
+"sci": "Panthera onca",
+"comun": "Yaguareté",
+"f": "fotos/portada/panthera-onca.jpg",
+"a": "(c) Charles J. Sharp\n, some rights reserved (CC BY-SA)",
+"l": "cc-by-sa"
+},
+{
+"sci": "Salminus brasiliensis",
+"comun": "Dorado",
+"f": "fotos/portada/salminus-brasiliensis.jpg",
+"a": "(c) David Morimoto (treez44est), some rights reserved (CC BY-SA)",
+"l": "cc-by-sa"
+},
+{
+"sci": "Alectrurus risora",
+"comun": "Yetapá de collar",
+"f": "fotos/portada/alectrurus-risora.jpg",
+"a": "(c) Carmelo López Abad, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc"
+},
+{
 "sci": "Jabiru mycteria",
-"comun": "Jabiru",
+"comun": "Yabirú",
 "f": "fotos/portada/jabiru-mycteria.jpg",
-"a": "(c) David Schenfeld (busy), some rights reserved (CC BY-NC-ND)",
-"l": "cc-by-nc-nd"
+"a": "(c) Paul Donahue, some rights reserved (CC BY-NC), uploaded by Paul Donahue",
+"l": "cc-by-nc"
 }
 ]
