@@ -661,7 +661,7 @@ function sugHTML(sp,src){const fuente=src==='foto'?'Usa el modelo BioCLIP (Image
  const t=sp[0],r=spBy(t.sci),f=FOTO[t.sci];
  return `<h3>${src==='foto'?'Por la foto':'Por el sonido'}, parece ser</h3><div class="iatop"><span class="iaph">${f?`<img src="${esc(f.f)}" alt="">`:NOPH('')}</span><div><b>${esc(r?r[0]||t.sci:t.sci)}</b><i>${esc(t.sci)}</i><span class="pct">${Math.round(t.p*100)}% de coincidencia${t.p<.35?' · poco seguro':''}</span></div></div>
  <button type="button" class="btn big iaok" data-iaok="${esc(t.sci)}">Sí, es esto · seguir</button>
- ${sp.length>1?'<p class="note">¿No es? Otras posibilidades:</p>'+sp.slice(1).map(x=>{const q=spBy(x.sci);return`<button type="button" class="ia-op" data-ia="${esc(x.sci)}"><b>${esc(q?q[0]||x.sci:x.sci)}</b><i>${esc(x.sci)}</i><span>${Math.round(x.p*100)}%</span></button>`}).join(''):''}
+ ${sp.slice(1).some(x=>x.p>=.02)?'<p class="note">¿No es? Otras posibilidades:</p>'+sp.slice(1).filter(x=>x.p>=.02).map(x=>{const q=spBy(x.sci);return`<button type="button" class="ia-op" data-ia="${esc(x.sci)}"><b>${esc(q?q[0]||x.sci:x.sci)}</b><i>${esc(x.sci)}</i><span>${Math.round(x.p*100)}%</span></button>`}).join(''):''}
  <p class="note">Sugerencia automática, a confirmar por los técnicos. ${fuente}</p>`}
 function iaShow(){const L=IA.last;if(!L)return;let h=sugHTML(L.sp,'sonido');
  if(L.ot.length)h+=`<div class="warn">También se oye: ${esc(L.ot.map(o=>o.n).join(', '))}.</div>`;$('#ia').innerHTML=h}
