@@ -45,6 +45,7 @@ a{color:var(--g)}
       <tr><td>Especie, tipo de registro, cantidad, fecha y hora</td><td>Al enviar un registro</td><td>Saber qué fauna hay, dónde y cuándo</td></tr>
       <tr><td>Ubicación (GPS del celular, de la foto o marcada en el mapa)</td><td>Al enviar un registro</td><td>Ubicar el registro y su ecorregión o área protegida</td></tr>
       <tr><td>Foto y grabación de sonido</td><td>Solo si las agregás</td><td>Que un técnico confirme la especie. La app achica la foto y le quita los datos internos (EXIF) antes de enviarla</td></tr>
+      <tr><td>Foto para reconocer la especie</td><td>Al elegir una foto, si el reconocedor está activo</td><td>Sugerir qué animal es. La foto achicada se envía a un servidor de Hugging Face (Estados Unidos/Unión Europea) que la analiza con el modelo BioCLIP y la descarta: no se guarda ni se usa para otra cosa. El reconocimiento por sonido, en cambio, se hace dentro del celular</td></tr>
       <tr><td>Nota escrita</td><td>Solo si la escribís</td><td>Contexto del registro. No incluyas datos personales tuyos ni de otras personas</td></tr>
       <tr><td>Identificador al azar del navegador</td><td>Al abrir la app</td><td>Contar visitas y personas distintas. No está asociado a tu nombre ni a tu correo</td></tr>
       <tr><td>Correo electrónico</td><td>Solo personal técnico y guardaparques</td><td>Iniciar sesión con un enlace, sin contraseña</td></tr>
@@ -81,7 +82,7 @@ a{color:var(--g)}
   </ul>
 
   <h2>8. Fuentes y garantías</h2>
-  <p>Mapas: Instituto Geográfico Nacional y Ministerio de Ambiente de la Nación. Especies y registros de referencia: GBIF, iNaturalist, eBird y bibliografía citada en cada ficha. Focos de calor: NASA FIRMS. Reconocimiento de cantos: modelo BirdNET+ (Cornell Lab of Ornithology y TU Chemnitz). La información se ofrece como referencia y puede contener errores; la normativa vigente debe consultarse en los organismos oficiales.</p>
+  <p>Mapas: Instituto Geográfico Nacional y Ministerio de Ambiente de la Nación. Especies y registros de referencia: GBIF, iNaturalist, eBird y bibliografía citada en cada ficha. Focos de calor: NASA FIRMS. Reconocimiento de cantos: modelo BirdNET+ (Cornell Lab of Ornithology y TU Chemnitz). Reconocimiento por foto: modelo BioCLIP (Imageomics Institute, Ohio State University). La información se ofrece como referencia y puede contener errores; la normativa vigente debe consultarse en los organismos oficiales.</p>
 
   <h2>9. Cambios</h2>
   <p>Si estos términos cambian, se actualiza esta página y su fecha de versión.</p>

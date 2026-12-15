@@ -261,6 +261,12 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
 .gracias h2{display:block;font:700 42px/1 "Barlow Condensed",sans-serif;margin:0 16px 6px}.gr-l{font-size:18px;margin:0 16px 6px}.gracias .note{margin:0 16px 16px}
 .gr-btns{justify-content:center;padding:0 16px}
 @media (prefers-reduced-motion:reduce){#form .step.on,.gr-ok{animation:none}.hero-ph img{transition:none}}
+
+.iatop{display:flex;gap:12px;align-items:center;padding:10px;border:2px solid var(--park);border-radius:12px;background:color-mix(in srgb,var(--park) 8%,var(--bg));margin:6px 0 10px}
+.iaph{position:relative;flex:none;width:84px;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--pan)}.iaph img{width:100%;height:100%;object-fit:cover}
+.iatop b{display:block;font:700 24px/1.05 "Barlow Condensed",sans-serif}.iatop i{display:block;color:var(--mut)}.iatop .pct{display:block;margin-top:3px;font-size:14px;font-weight:600;color:var(--park)}
+.btn.iaok{width:100%;background:var(--park);color:#fff}
+.iabar.ind i{width:35%!important;animation:iaind 1.2s ease-in-out infinite alternate}@keyframes iaind{from{margin-left:0}to{margin-left:65%}}
 </style>
 </head>
 <body>
@@ -296,6 +302,7 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
           <div><span class="file btn ghost">Sacar o elegir foto<input id="foto" type="file" accept="image/*" capture="environment"></span>
           <p class="note" id="fotonote">La ubicación la toma el GPS del celular. Si no hay señal de GPS, sale de la foto o del mapa.</p></div>
         </div>
+        <div class="ia" id="iafoto" aria-live="polite"></div>
         <div class="sound" id="sound">
           <div class="sbar"><button type="button" class="btn ghost" id="grabar">Grabar sonido</button><span class="file btn ghost">Elegir audio<input id="audiof" type="file" accept="audio/*"></span><span id="sndtime" class="note"></span><div class="meter" id="meter" hidden><i></i></div></div>
           <p class="note" id="sndnote">Para aves, ranas, el carayá y otros que se oyen pero no se ven. Grabá hasta 1 minuto, acercando el celular al sonido y sin hablar encima.</p>
@@ -548,7 +555,7 @@ $('#foto').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)r
  let g=null;try{g=window.exifr?await exifr.gps(f):null}catch(err){}
  if(g&&isFinite(g.latitude)){setLoc(g.latitude,g.longitude,'Tomado de la foto');$('#fotonote').textContent='Listo: las coordenadas salieron de la foto.'}
  else if(fix){useFix();$('#fotonote').textContent='Ubicación tomada del GPS del celular.'}
- else{startGPS(false);$('#fotonote').textContent='Buscando el GPS. Si no hay señal, marcá el punto en el mapa.'}});
+ else{startGPS(false);$('#fotonote').textContent='Buscando el GPS. Si no hay señal, marcá el punto en el mapa.'}fotoIA(photo)});
 
 // --- species
 const GR=['Todos','Ave','Mamífero','Reptil','Serpiente','Anfibio','Pez','Invertebrado'];
@@ -567,7 +574,7 @@ function showSel(){const s=sel;let w='';const wm=document.getElementById('wzmsg'
  if(s.origen==='Exótica invasora')w+=`<div class="warn">Especie invasora: el registro genera una alerta para el área técnica.</div>`;
  if(s.aviso)w+=`<div class="warn">${esc(s.aviso)}</div>`;
  if(threatened(s))w+=`<div class="warn" style="border-color:var(--w);background:var(--pan)">Especie protegida: el punto exacto solo lo ven los técnicos.</div>`;
- if(s.ia)w+=`<div class="note"><b>Sugerida por el sonido</b> (a confirmar por los técnicos).</div>`;
+ if(s.ia)w+=`<div class="note"><b>Sugerida por ${s.ia==='foto'?'la foto':'el sonido'}</b> (a confirmar por los técnicos).</div>`;
  if(!s.sci)w+=`<div class="note">Un técnico la identifica a partir de la foto o del sonido.</div>`;
  const ph=FOTO[s.sci];$('#selbox').innerHTML=`<div class="sel">${ph?`<img class="selph" src="${esc(ph.f)}" alt="Foto de referencia de ${esc(s.comun||s.sci)}"><div class="cred">Foto de referencia: ${esc(ph.a)} · vía iNaturalist</div>`:''}<h3>${esc(s.comun||s.sci)}</h3>${s.sci?`<div class="sci">${esc(s.sci)}</div>`:''}<div class="tags">${cardTags(s)}</div>${w}${s.sci?`<p style="margin:10px 0 0"><button type="button" class="linkbtn" data-ficha="${esc(s.sci)}">Ver ficha completa de la especie</button></p>`:''}<button type="button" class="btn ghost cambiar" id="cambiar">Cambiar especie</button></div>`;
  const st=$('#selbox').closest('.step');st.classList.add('elegida');$('#selbox .sel').classList.add('pop');requestAnimationFrame(()=>st.scrollIntoView({behavior:'smooth',block:'start'}))}
@@ -649,13 +656,33 @@ async function iaRun(b){try{iaMsg('Preparando el reconocedor…');
   const ot=oth.map((k,j)=>({n:OTROS_ES[I.otros[k]]||I.otros[k],p:best[I.idx.length+j]})).filter(x=>x.p>=.5);
   IA.last={sp,ot,b};iaShow()}
  catch(e){$('#ia').innerHTML=`<p class="note">No se pudo reconocer el sonido en este celular (${esc(e.message)}). El técnico lo identifica al escucharlo.</p>`}}
-function iaShow(){const L=IA.last;if(!L)return;let h='<h3>Qué puede ser</h3>';
- if(L.sp.length)h+=L.sp.map(x=>{const r=spBy(x.sci);return`<button type="button" class="ia-op" data-ia="${esc(x.sci)}"><b>${esc(r?r[0]:x.sci)}</b><i>${esc(x.sci)}</i><span>${Math.round(x.p*100)}%</span></button>`}).join('')+'<p class="note">Sugerencia automática (a confirmar por los técnicos). Tocá una para elegirla. Usa el modelo BirdNET+ V3.0 (Cornell y TU Chemnitz).</p>';
- else h+='<p class="note">No reconoció con seguridad ninguna especie de la lista de Corrientes. Elegila vos o dejá que la identifique un técnico.</p>';
+function sugHTML(sp,src){const fuente=src==='foto'?'Usa el modelo BioCLIP (Imageomics, Ohio State University).':'Usa el modelo BirdNET+ V3.0 (Cornell y TU Chemnitz).';
+ if(!sp.length)return `<p class="note">No reconoció con seguridad ninguna especie de la lista de Corrientes. Elegila vos en el paso siguiente o dejá que la identifique un técnico.</p>`;
+ const t=sp[0],r=spBy(t.sci),f=FOTO[t.sci];
+ return `<h3>${src==='foto'?'Por la foto':'Por el sonido'}, parece ser</h3><div class="iatop"><span class="iaph">${f?`<img src="${esc(f.f)}" alt="">`:NOPH('')}</span><div><b>${esc(r?r[0]||t.sci:t.sci)}</b><i>${esc(t.sci)}</i><span class="pct">${Math.round(t.p*100)}% de coincidencia${t.p<.35?' · poco seguro':''}</span></div></div>
+ <button type="button" class="btn big iaok" data-iaok="${esc(t.sci)}">Sí, es esto · seguir</button>
+ ${sp.length>1?'<p class="note">¿No es? Otras posibilidades:</p>'+sp.slice(1).map(x=>{const q=spBy(x.sci);return`<button type="button" class="ia-op" data-ia="${esc(x.sci)}"><b>${esc(q?q[0]||x.sci:x.sci)}</b><i>${esc(x.sci)}</i><span>${Math.round(x.p*100)}%</span></button>`}).join(''):''}
+ <p class="note">Sugerencia automática, a confirmar por los técnicos. ${fuente}</p>`}
+function iaShow(){const L=IA.last;if(!L)return;let h=sugHTML(L.sp,'sonido');
  if(L.ot.length)h+=`<div class="warn">También se oye: ${esc(L.ot.map(o=>o.n).join(', '))}.</div>`;$('#ia').innerHTML=h}
-$('#ia').addEventListener('click',e=>{if(e.target.closest('#iago')){if(audio)iaRun(audio);return}const b=e.target.closest('[data-ia]');if(!b)return;const r=spBy(b.dataset.ia);if(!r)return;sel=spObj(r);sel.ia=true;showSel();$('#selbox').scrollIntoView({behavior:'smooth',block:'center'})});
-const iaNota=()=>{const L=IA.last;if(!L||L.b!==audio)return'';const a=L.sp.map(x=>`${(spBy(x.sci)||[x.sci])[0]} ${Math.round(x.p*100)}%`).join(', ');
- return`[Sugerencia automática por el sonido (BirdNET+ V3.0), a confirmar: ${a||'ninguna especie con seguridad'}${L.ot.length?'; también se oye: '+L.ot.map(o=>o.n).join(', '):''}]`};
+function iaAuto(sci,src){const r=spBy(sci);if(!r)return;sel=spObj(r);sel.ia=src||'sonido';showSel();
+ const[la,lo]=[parseFloat($('#lat').value),parseFloat($('#lon').value)];
+ if(isFinite(la)&&isFinite(lo)){irPaso(3);return}
+ if(fix){useFix();irPaso(3);return}
+ irPaso(2);startGPS(true)}
+function iaClick(e){const k=e.target.closest('[data-iaok],[data-ia]');if(!k)return;iaAuto(k.dataset.iaok||k.dataset.ia,e.currentTarget.id==='iafoto'?'foto':'sonido')}
+$('#ia').addEventListener('click',e=>{if(e.target.closest('#iago')){if(audio)iaRun(audio);return}iaClick(e)});
+$('#iafoto').addEventListener('click',iaClick);
+async function fotoIA(b){const u=(window.FC_CONFIG||{}).iaFotos,box=$('#iafoto');if(!u||!b){box.innerHTML='';return}
+ box.innerHTML='<p class="note">Buscando qué animal es… La primera foto del día puede tardar hasta un minuto.</p><div class="iabar ind"><i></i></div>';
+ try{const fd=new FormData();fd.append('foto',b,'foto.jpg');const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),100000);
+  const r=await fetch(u.replace(/\/$/,'')+'/identificar',{method:'POST',body:fd,signal:ctl.signal});clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=await r.json();if(photo!==b)return;
+  const sp=(d.resultados||[]).filter(x=>spBy(x.sci)).slice(0,3);IA.foto={b,sp};box.innerHTML=sugHTML(sp,'foto')}
+ catch(e){if(photo===b)box.innerHTML='<p class="note">No se pudo reconocer la foto en este momento. Elegí la especie en el paso siguiente o dejala para el técnico.</p>'}}
+const iaNota=()=>{const o=[],nom=x=>`${(spBy(x.sci)||[x.sci])[0]||x.sci} ${Math.round(x.p*100)}%`;const L=IA.last;
+ if(L&&L.b===audio)o.push(`[Sugerencia automática por el sonido (BirdNET+ V3.0), a confirmar: ${L.sp.map(nom).join(', ')||'ninguna especie con seguridad'}${L.ot.length?'; también se oye: '+L.ot.map(x=>x.n).join(', '):''}]`);
+ const F=IA.foto;if(F&&F.b===photo&&F.sp.length)o.push(`[Sugerencia automática por la foto (BioCLIP), a confirmar: ${F.sp.map(nom).join(', ')}]`);return o.join(' ')};
 const sndExt=t=>/mp4|m4a|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':/mpeg|mp3/.test(t)?'mp3':/wav/.test(t)?'wav':'webm';
 
 // cola local en IndexedDB (registros con foto, sin límite práctico)

@@ -1,0 +1,32 @@
+name: Reconocedor de fotos (Hugging Face)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ia-fotos/**', 'species.json']
+permissions:
+  contents: read
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install huggingface_hub==0.26.5
+      - name: Subir al Space
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from huggingface_hub import HfApi
+          tok = os.environ.get('HF_TOKEN')
+          if not tok:
+              print('Falta el secreto HF_TOKEN'); sys.exit(0)
+          sp = json.load(open('species.json'))
+          json.dump([[s[1], s[0]] for s in sp if s[1]], open('ia-fotos/especies.json', 'w'), ensure_ascii=False)
+          api = HfApi(token=tok); user = api.whoami()['name']; rid = f'{user}/pipore-ia-fotos'
+          api.create_repo(rid, repo_type='space', space_sdk='docker', exist_ok=True)
+          api.upload_folder(folder_path='ia-fotos', repo_id=rid, repo_type='space', commit_message='Actualizar reconocedor')
+          print('SPACE_URL', f"https://{user.lower().replace('_','-')}-pipore-ia-fotos.hf.space")
+          PY
