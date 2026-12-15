@@ -1,10 +1,10 @@
 """Baja todas las localidades de Corrientes del Servicio de Normalización de Datos Geográficos (Georef, datos.gob.ar)."""
 import json, urllib.request
-u = ('https://apis.datos.gob.ar/georef/api/localidades?provincia=18&max=5000'
+u = ('https://apis.datos.gob.ar/georef/api/asentamientos?provincia=18&max=5000'
      '&campos=nombre,categoria,centroide,departamento.nombre')
 d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'PiporeSalvaje/1.0'}), timeout=60))
 L = []
-for x in d['localidades']:
+for x in d['asentamientos']:
     c = x.get('centroide') or {}
     if c.get('lon') is None: continue
     L.append([x['nombre'].title().replace(' De ', ' de ').replace(' Del ', ' del ').replace(' La ', ' la ').replace(' Los ', ' los ').replace(' Las ', ' las ').replace(' Y ', ' y ').replace(' El ', ' el '),
