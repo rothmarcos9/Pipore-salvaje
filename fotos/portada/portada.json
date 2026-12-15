@@ -1,0 +1,58 @@
+[
+{
+"sci": "Panthera onca",
+"comun": "Jaguar",
+"f": "fotos/portada/panthera-onca.jpg",
+"a": "(c) KENNEDY BORGES, some rights reserved (CC BY-NC), uploaded by KENNEDY BORGES",
+"l": "cc-by-nc"
+},
+{
+"sci": "Blastocerus dichotomus",
+"comun": "Marsh Deer",
+"f": "fotos/portada/blastocerus-dichotomus.jpg",
+"a": "(c) Francisco V. Bezerra Neto, some rights reserved (CC BY-SA), uploaded by Francisco V. Bezerra Neto",
+"l": "cc-by-sa"
+},
+{
+"sci": "Caiman latirostris",
+"comun": "Broad-snouted Caiman",
+"f": "fotos/portada/caiman-latirostris.jpg",
+"a": "(c) David Bell, some rights reserved (CC BY-NC), uploaded by David Bell",
+"l": "cc-by-nc"
+},
+{
+"sci": "Hydrochoerus hydrochaeris",
+"comun": "Capybara",
+"f": "fotos/portada/hydrochoerus-hydrochaeris.jpg",
+"a": "(c) Carlos Sanchez, some rights reserved (CC BY-NC), uploaded by Carlos Sanchez",
+"l": "cc-by-nc"
+},
+{
+"sci": "Chrysocyon brachyurus",
+"comun": "Maned Wolf",
+"f": "fotos/portada/chrysocyon-brachyurus.jpg",
+"a": "(c) Leandro Rezende, some rights reserved (CC BY-NC), uploaded by Leandro Rezende",
+"l": "cc-by-nc"
+},
+{
+"sci": "Lontra longicaudis",
+"comun": "Central Neotropical River Otter",
+"f": "fotos/portada/lontra-longicaudis.jpg",
+"a": "(c) Rich Hoyer, some rights reserved (CC BY-NC-SA), uploaded by Rich Hoyer",
+"l": "cc-by-nc-sa"
+},
+{
+"sci": "Jabiru mycteria",
+"comun": "Jabiru",
+"f": "fotos/portada/jabiru-mycteria.jpg",
+"a": "(c) David Schenfeld (busy), some rights reserved (CC BY-NC-ND)",
+"l": "cc-by-nc-nd"
+},
+{
+"sci": "Alouatta caraya",
+"comun": "Black-and-gold Howler Monkey",
+"f": "fotos/portada/alouatta-caraya.jpg",
+"a": "(c) Ouwesok, some rights reserved (CC BY-NC)",
+"l": "cc-by-nc"
+}
+]
