@@ -269,6 +269,14 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
 .iabar.ind i{width:35%!important;animation:iaind 1.2s ease-in-out infinite alternate}@keyframes iaind{from{margin-left:0}to{margin-left:65%}}
 
 .lugsel{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--pan)}.lugsel label{font-weight:700}.lugsel select{font-size:16px;min-height:46px}.lugsel .note{margin:0}
+
+.porseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 4px;padding:4px;border-radius:12px;background:var(--pan);border:1px solid var(--line)}
+.porseg button{all:unset;box-sizing:border-box;text-align:center;cursor:pointer;padding:10px 8px;border-radius:9px;font:700 17px/1.1 "Barlow Condensed",sans-serif;color:var(--mut)}
+.porseg button[aria-selected=true]{background:var(--g);color:var(--gi)}
+.rescard{border-left-color:var(--park)}.rescard .warn{margin-top:10px}.rescard .fuentes{margin-top:8px!important}
+.rescard .cat{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--park);font-weight:700}
+.rescard .fuentes a{color:inherit}
+nav .nav2{display:block;font-size:13.5px;line-height:1.02}
 </style>
 </head>
 <body>
@@ -368,9 +376,11 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
   </section>
 
   <section id="v-por" hidden>
-    <h2 style="margin:4px 0 2px">Portales de acceso al Iberá</h2>
-    <p class="note" style="margin:0">Las entradas públicas al Gran Parque Iberá y al Parque Nacional Mburucuyá: cómo llegar, qué hacer y qué servicios hay.</p>
+    <h2 style="margin:4px 0 2px">Portales y reservas</h2>
+    <p class="note" style="margin:0">Las entradas al Gran Parque Iberá y las áreas protegidas de Corrientes: cómo llegar, qué hacer y qué servicios hay.</p>
+    <div class="porseg" role="tablist" aria-label="Portales o reservas"><button type="button" role="tab" data-ps="por" aria-selected="true">Portales del Iberá</button><button type="button" role="tab" data-ps="res" aria-selected="false">Parques y reservas</button></div>
     <div class="porlist" id="porlist"></div>
+    <div class="porlist" id="reslist" hidden></div>
     <p class="note" id="porgen" style="margin-top:16px"></p>
   </section>
 
@@ -429,7 +439,7 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
 <nav role="tablist" aria-label="Secciones">
   <button role="tab" aria-selected="true" data-v="reg"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Registrar</button>
   <button role="tab" aria-selected="false" data-v="esp"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="4.2" ry="3.6"/><circle cx="6" cy="10.5" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18" cy="10.5" r="1.8"/></svg>Especies</button>
-  <button role="tab" aria-selected="false" data-v="por"><svg viewBox="0 0 24 24"><path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M9 21v-8a3 3 0 0 1 6 0v8"/><path d="M2 21h20"/></svg>Portales</button>
+  <button role="tab" aria-selected="false" data-v="por"><svg viewBox="0 0 24 24"><path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M9 21v-8a3 3 0 0 1 6 0v8"/><path d="M2 21h20"/></svg><span class="nav2">Portales y reservas</span></button>
   <button role="tab" aria-selected="false" data-v="mapa"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button>
   <button role="tab" aria-selected="false" data-v="lista"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Registros</button>
 </nav>
@@ -964,7 +974,7 @@ fetch('fotos/portada/portada.json').then(r=>r.ok?r.json():Promise.reject()).then
 
 // --- Elegir el lugar desde una lista de portales y áreas protegidas
 function lugaresLista(){const L=[];if(typeof PORT!=='undefined'&&PORT)for(const q of PORT.portales)if(q.lat!=null)L.push({id:'p:'+q.n,g:'Portales del Iberá',n:'Portal '+q.n,lo:q.lon,la:q.lat});
- if(CAP){for(const a of CAP.ap)if(a[4])L.push({id:'a:'+a[1]+' '+a[0],g:'Parques y reservas',n:a[1]+' '+a[0],lo:a[4][0],la:a[4][1]});for(const a of CAP.puntos_ap||[])L.push({id:'a:'+a[1]+' '+a[0],g:'Parques y reservas',n:a[1]+' '+a[0],lo:a[2],la:a[3]})}
+ if(CAP){for(const a of CAP.ap)if(a[4]&&a[0]!=='Rincón de Santa María')L.push({id:'a:'+a[1]+' '+a[0],g:'Parques y reservas',n:a[1]+' '+a[0],lo:a[4][0],la:a[4][1]});for(const a of CAP.puntos_ap||[])L.push({id:'a:'+a[1]+' '+a[0],g:'Parques y reservas',n:a[1]+' '+a[0],lo:a[2],la:a[3]})}
  return L.sort((a,b)=>a.g.localeCompare(b.g)||a.n.localeCompare(b.n,'es'))}
 function llenarLugsel(){const s=$('#lugsel');if(s.options.length>1)return;const L=lugaresLista();if(!L.length)return;const gs={};for(const x of L)(gs[x.g]=gs[x.g]||[]).push(x);
  s.insertAdjacentHTML('beforeend',Object.entries(gs).map(([g,xs])=>`<optgroup label="${esc(g)}">${xs.map(x=>`<option value="${esc(x.id)}">${esc(x.n)}</option>`).join('')}</optgroup>`).join(''))}
@@ -973,6 +983,16 @@ function elegirLugar(id){llenarLugsel();const x=lugaresLista().find(q=>q.id===id
 $('#lugsel').addEventListener('focus',llenarLugsel);$('#lugsel').addEventListener('pointerdown',llenarLugsel);
 $('#lugsel').addEventListener('change',e=>{if(e.target.value)elegirLugar(e.target.value)});
 setTimeout(function t(){llenarLugsel();if($('#lugsel').options.length<2)setTimeout(t,800)},800);
+
+// --- Parques y reservas: fichas como las de los portales
+var RES=null;fetch('reservas.json').then(r=>r.json()).then(d=>{RES=d;if(!$('#reslist').hidden)resList()}).catch(()=>{});
+const resHTML=r=>`<p class="cat">${esc(r.cat)}</p><h3>${esc(r.n)}</h3><p class="loc">${esc(r.loc)}</p>${r.datos?`<p>${esc(r.datos)}</p>`:''}${r.como?`<h4>Cómo llegar</h4><p>${esc(r.como)}</p>`:''}${r.hacer?`<h4>Qué hacer</h4><p>${esc(r.hacer)}</p>`:''}${r.serv?`<h4>Servicios</h4><p>${esc(r.serv)}</p>`:''}${r.horario?`<h4>Horario</h4><p>${esc(r.horario)}</p>`:''}${r.acceso?`<div class="warn">${esc(r.acceso)}</div>`:''}${r.sinmapa?'':lugBloque(r.id)}
+ <div class="acts">${r.sinmapa?'':`<button type="button" class="btn ghost" data-res-map="${esc(r.id)}">Ver en el mapa</button>`}</div>
+ <p class="note fuentes">Fuentes: ${(r.fuentes||[]).filter(u=>/^https:\/\//.test(u)).map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join(' · ')}</p>`;
+function resList(){if(!RES){$('#reslist').textContent='Cargando parques y reservas…';return}$('#reslist').innerHTML=RES.reservas.map(r=>`<article class="porcard rescard">${resHTML(r)}</article>`).join('')+`<p class="note">${esc(RES.nota)}</p>`}
+function resMapa(id){const r=RES&&RES.reservas.find(x=>x.id===id);if(!r||r.lat==null)return;goTab('mapa');const st=MAPS.b;if(!st)return;st.lay.ap=true;const cb=st.svg.parentNode.querySelector('[data-l=ap]');if(cb)cb.checked=true;const[x,y]=px(r.lon,r.lat),w=(W0()+16)*.3,h=(H0()+16)*.3;st.vb={x:x-w/2,y:y-h/2,w,h};draw('b');apply(st);setTimeout(()=>st.svg.scrollIntoView({behavior:'smooth',block:'center'}),80)}
+$('.porseg').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;const res=b.dataset.ps==='res';document.querySelectorAll('.porseg [data-ps]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#porlist').hidden=res;$('#porgen').hidden=res;$('#reslist').hidden=!res;if(res)resList()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-res-map]');if(b){e.preventDefault();resMapa(b.dataset.resMap)}});
 window.PS={get tech(){return tech},get sb(){return sb},get me(){return me},get MAPREC(){return MAPREC},get CAP(){return CAP},$,esc,px,apAt,ecoOf,uid,W0,H0,apply,draw,baseMap,labels,MAPS,ECO,goTab};
 }
 </script>

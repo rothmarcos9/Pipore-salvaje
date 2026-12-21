@@ -1,0 +1,165 @@
+{
+ "reservas": [
+  {
+   "id": "Parque y Reserva Natural Provincial Iberá",
+   "n": "Parque y Reserva Provincial Iberá",
+   "cat": "Parque y Reserva Natural Provincial",
+   "lon": -57.053,
+   "lat": -28.274,
+   "loc": "Centro de la provincia · Ley Provincial 3771/1983",
+   "datos": "La Reserva Natural Iberá se creó en 1983 y abarca unas 1.300.000 hectáreas, cerca del 14% de la provincia. Dentro de ella está el Parque Provincial Iberá, creado en 2009 sobre tierras públicas. Junto con el Parque Nacional forman el Gran Parque Iberá, de unas 750.000 hectáreas.",
+   "como": "Se visita por sus portales de acceso público (los ves en «Portales del Iberá», arriba): Carambola, San Antonio, San Nicolás, Cambyretá, Galarza, Laguna Iberá, Uguay, Río Corriente, Capivarí y el del Parque Nacional Mburucuyá.",
+   "hacer": "Navegación por esteros y lagunas, senderos diurnos y nocturnos, kayak y canoa, cabalgatas, cicloturismo y avistaje de fauna: carpinchos, yacarés, ciervos de los pantanos y más de 350 especies de aves.",
+   "serv": "Depende de cada portal: campings, quinchos, baños y proveedurías. En los portales no hay agua potable: llevá la tuya.",
+   "acceso": "Informes: Casa Iberá, Carlos Pellegrini 501, Corrientes capital · parqueibera.gob.ar",
+   "fuentes": [
+    "https://www.rewildingargentina.org/wp-content/uploads/2025/04/Ibera-Guia-Turismo-de-Naturaleza-2025.pdf",
+    "https://argentina.gob.ar/sites/default/files/2019/05/guia-turistica-ibera-edicion-2023.pdf"
+   ]
+  },
+  {
+   "id": "Parque Nacional Iberá",
+   "n": "Parque Nacional Iberá",
+   "cat": "Parque Nacional",
+   "lon": -57.29,
+   "lat": -28.123,
+   "loc": "195.094 ha · creado en 2018 (Ley Nacional 27.481) · Parques Nacionales",
+   "datos": "Protege esteros, arroyos, lagunas, pastizales, palmares de caranday y montes nativos. Es clave para la reintroducción de especies que se habían extinguido en la zona, como el oso hormiguero gigante, el tapir y el yaguareté.",
+   "como": "Se entra por los portales Cambyretá (desde la RN 12, km 1242, 15 km al sur de Ituzaingó), San Nicolás (San Miguel) y Carambola (Concepción).",
+   "hacer": "Senderos, navegación, kayak, cabalgatas y avistaje de fauna. Especies amenazadas presentes: ciervo de los pantanos, aguará guazú, mono carayá y aves de pastizal como el yetapá de collar.",
+   "serv": "Ver cada portal. Abre todos los días; el horario de los senderos cambia según la temporada.",
+   "acceso": "Informes: argentina.gob.ar/parquesnacionales/ibera",
+   "fuentes": [
+    "https://www.argentina.gob.ar/parquesnacionales/ibera/como-llegar",
+    "https://www.argentina.gob.ar/node/390407"
+   ]
+  },
+  {
+   "id": "Parque Nacional Mburucuyá",
+   "n": "Parque Nacional Mburucuyá",
+   "cat": "Parque Nacional",
+   "lon": -58.071,
+   "lat": -28.023,
+   "loc": "Mburucuyá · Parques Nacionales",
+   "datos": "Nació de las estancias Santa Teresa y Santa María, donadas por el botánico danés Troels Pedersen. Combina esteros, pastizales, palmares y montes.",
+   "como": "Desde la localidad de Mburucuyá, por la RP 86, de ripio y tierra.",
+   "hacer": "Senderos a pie o en bicicleta con cartelería interpretativa, avistaje de aves y excursiones terrestres. Se puede ir por cuenta propia o con guía habilitado.",
+   "serv": "Ver la ficha del portal en «Portales del Iberá».",
+   "horario": "Todos los días de 7:30 a 20. Los senderos tienen horarios propios según la época del año.",
+   "acceso": "Consultas: mburucuya@apn.gob.ar · 03782 498907",
+   "fuentes": [
+    "https://www.argentina.gob.ar/node/150088",
+    "https://www.argentina.gob.ar/node/150096"
+   ]
+  },
+  {
+   "id": "Reserva Natural Provincial Apipé Grande",
+   "n": "Apipé Grande",
+   "cat": "Parque y Reserva Natural Provincial",
+   "lon": -56.871,
+   "lat": -27.487,
+   "loc": "Isla Apipé Grande, en el río Paraná frente a Ituzaingó",
+   "datos": "La isla tiene unas 30.000 hectáreas. El Parque Provincial Apipé Grande, creado en 2021, abarca una parte importante de ella, con las lagunas Hermosa, Camba Cué y Sirena, formadas en antiguos cauces del río.",
+   "como": "Solo en lancha: sale del puerto de Ituzaingó hasta el puerto de San Antonio de Apipé, en unos 30 minutos. Ituzaingó está a unos 230 km de Corrientes capital por la RN 12.",
+   "hacer": "Senderos por la selva y los pastizales, playas sobre el Paraná y lagunas. Se ven yacarés, monos carayá y carpinchos, por ejemplo en el paraje Panco Cué.",
+   "serv": "San Antonio de Apipé es el pueblo de la isla y la puerta de entrada a la reserva.",
+   "acceso": "Consultá horarios de lanchas en Ituzaingó antes de ir.",
+   "fuentes": [
+    "https://www.cronista.com/clase/break/el-caribe-correntino-las-islas-que-no-tenias-idea-que-existian-y-son-perfectas-para-una-escapada",
+    "https://www.argentina.travel/novedades/que-hacer-en-corrientes-el-costado-alternativo"
+   ]
+  },
+  {
+   "id": "Reserva Natural Provincial Laguna Brava",
+   "n": "Laguna Brava",
+   "cat": "Reserva Natural Provincial",
+   "lon": -58.718,
+   "lat": -27.497,
+   "loc": "Ciudad de Corrientes, al este del centro · Ley Provincial 6115/2012",
+   "datos": "Es la reserva natural más cercana a la capital y está reconocida como Área Clave para la Biodiversidad.",
+   "como": "Se llega por la ciudad de Corrientes; la laguna está a unos 10 km del centro.",
+   "hacer": "Avistaje de aves y fauna de laguna.",
+   "acceso": "Todavía no tiene un plan de uso público ni instalaciones para visitantes. Consultá en la Dirección de Parques y Reservas.",
+   "fuentes": [
+    "https://repositorio.unne.edu.ar/bitstreams/7ad11909-e03d-4703-bd10-81dbc58b3489/download",
+    "https://www.keybiodiversityareas.org/site/factsheet/19501"
+   ]
+  },
+  {
+   "id": "Reserva Natural Provincial Rincón de Santa María",
+   "n": "Rincón de Santa María",
+   "cat": "Reserva Natural Provincial",
+   "loc": "Departamento Ituzaingó, entre el embalse de Yacyretá (al norte) y la ex RN 12 (al sur)",
+   "datos": "Reserva compensatoria del embalse de Yacyretá, de unas 3.000 hectáreas de pastizales, malezales, montes de pinos que ya estaban y mogotes de monte nativo. Tiene una alta diversidad de mamíferos medianos y grandes; en 2022 se fotografió una puma con cuatro cachorros.",
+   "como": "Desde Ituzaingó.",
+   "acceso": "Está controlada por guardaparques y la Entidad Binacional Yacyretá. No hay información pública de visitas: consultá en la Dirección de Parques y Reservas antes de ir.",
+   "fuentes": [
+    "https://core.ac.uk/download/224998926.pdf",
+    "https://www.ellitoral.com/informacion-general/registraron-paseo-puma-cachorros-yacyreta_0_qvJSptGxgI.amp.html",
+    "https://revistas.unne.edu.ar/index.php/eitt/article/download/2767/2449/8597"
+   ],
+   "sinmapa": true
+  },
+  {
+   "id": "Reserva Íctica Provincial Isoró",
+   "n": "Arroyo Isoró (Ysoró)",
+   "cat": "Reserva Natural Provincial",
+   "puntos": true,
+   "lon": -59.439,
+   "lat": -29.433,
+   "loc": "Entre Goya y Esquina · Ley Provincial 6655/2023 (antes Reserva Íctica, Ley 3915/84)",
+   "datos": "Delta de arroyos, esteros y lagunas sobre el Paraná. La autoridad es la Dirección de Parques y Reservas.",
+   "como": "Desde Goya, por el río o por la RP 82.",
+   "hacer": "Navegación y pesca deportiva solo con devolución: en el arroyo y sus lagunas está prohibida la pesca extractiva y el trolling. Cada año se hace la Travesía Isoró desde la playa El Ingá de Goya.",
+   "acceso": "Consultá en la Dirección de Parques y Reservas o en Turismo de Goya.",
+   "fuentes": [
+    "https://senadoctes.gov.ar/normativas/leyes/6655.pdf",
+    "https://diarioellibertador.com.ar/cerca-de-350-participantes-en-la-septima-edicion-de-la-travesia-isoro"
+   ]
+  },
+  {
+   "id": "Reserva Natural Municipal Isla de las Damas",
+   "n": "Isla de las Damas",
+   "cat": "Reserva Natural Municipal",
+   "lon": -59.276,
+   "lat": -29.12,
+   "loc": "Goya · unos 22 km²",
+   "datos": "Reserva de islas del Paraná frente a Goya.",
+   "hacer": "Visitas con un centro de interpretación para orientar a los visitantes, inaugurado por la Municipalidad de Goya en 2021.",
+   "acceso": "Consultá cómo llegar y los horarios en Turismo de la Municipalidad de Goya.",
+   "fuentes": [
+    "https://goya.gob.ar/sites/default/files/boletin_municipal_de_goya_29-01-2021.pdf",
+    "https://protectedplanet.net/555587160"
+   ]
+  },
+  {
+   "id": "Parque Municipal Zanjón de Loreto",
+   "n": "Zanjón de Loreto",
+   "cat": "Reserva Natural Municipal",
+   "lon": -56.698,
+   "lat": -27.592,
+   "loc": "Ituzaingó",
+   "datos": "Área natural municipal junto a Ituzaingó, en la zona conocida antiguamente como Tranquera de Loreto.",
+   "hacer": "Avistaje de aves: tiene registros de observadores en eBird y EcoRegistros.",
+   "acceso": "Consultá en la Municipalidad de Ituzaingó.",
+   "fuentes": [
+    "https://www.ecoregistros.org/site_en/registro.php?id=2189492"
+   ]
+  },
+  {
+   "id": "Reserva Natural de la Defensa Campo Avalos",
+   "n": "Campo General Ávalos",
+   "cat": "Reserva Natural de la Defensa",
+   "lon": -57.464,
+   "lat": -30.069,
+   "loc": "Cerca de Monte Caseros · 7.620 ha · Ejército Argentino y Parques Nacionales (2023)",
+   "datos": "Protege espinal y toda la costa de los ríos Uruguay y Miriñay con sus montes, dentro de un predio del Ejército.",
+   "acceso": "Es un predio militar: no se puede entrar sin autorización.",
+   "fuentes": [
+    "https://www.argentina.gob.ar/noticias/con-la-presencia-de-taiana-y-el-presidente-de-parques-nacionales-se-anuncio-la-creacion-de",
+    "https://www.noticiasnqn.com.ar/noticias/2023/05/16/276856-presentaron-cuatro-nuevas-reservas-naturales-en-neuqun-corrientes-y-buenos"
+   ]
+  }
+ ],
+ "nota": "Información reunida de fuentes oficiales y periodísticas en diciembre de 2026. Puede cambiar: confirmá con cada administración antes de viajar."
+}
