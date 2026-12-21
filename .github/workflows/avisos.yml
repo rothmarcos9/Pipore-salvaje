@@ -1,7 +1,7 @@
 name: Avisos al celular
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '*/5 * * * *'
   workflow_run:
     workflows: ['Focos de calor (NASA FIRMS)']
     types: [completed]

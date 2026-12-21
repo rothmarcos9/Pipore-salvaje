@@ -215,3 +215,41 @@ create policy "tecnicos sus suscripciones" on public.suscripciones
   for all to authenticated
   using (user_id = auth.uid() and public.es_tecnico())
   with check (user_id = auth.uid() and public.es_tecnico());
+
+-- ============================================================
+-- Pedidos de rescate de fauna en la ciudad (cualquiera avisa; los técnicos ven y actualizan)
+-- ============================================================
+create table if not exists public.rescates (
+  id uuid primary key default gen_random_uuid(),
+  creado timestamptz not null default now(),
+  lat double precision not null check (lat between -90 and 90),
+  lon double precision not null check (lon between -180 and 180),
+  lugar text check (char_length(lugar) <= 200),
+  animal text check (char_length(animal) <= 120),
+  situacion text not null check (situacion in ('herido','atrapado','en_peligro','cria','suelto','muerto','otro')),
+  nota text check (char_length(nota) <= 1000),
+  foto text check (char_length(foto) <= 200),
+  contacto text check (char_length(contacto) <= 40),
+  estado text not null default 'pendiente' check (estado in ('pendiente','en_camino','rescatado','no_encontrado','descartado')),
+  atendido_por uuid,
+  atendido_en timestamptz
+);
+create index if not exists rescates_creado_idx on public.rescates (creado desc);
+alter table public.rescates enable row level security;
+drop policy if exists "cualquiera pide un rescate" on public.rescates;
+create policy "cualquiera pide un rescate" on public.rescates
+  for insert to anon, authenticated
+  with check (estado = 'pendiente' and atendido_por is null and atendido_en is null);
+drop policy if exists "tecnicos ven rescates" on public.rescates;
+create policy "tecnicos ven rescates" on public.rescates
+  for select to authenticated using (public.es_tecnico());
+drop policy if exists "tecnicos actualizan rescates" on public.rescates;
+create policy "tecnicos actualizan rescates" on public.rescates
+  for update to authenticated using (public.es_tecnico()) with check (public.es_tecnico());
+
+-- Estado interno de los avisos automáticos (solo lo usa el proceso de GitHub con la clave de servicio)
+create table if not exists public.estado_avisos (
+  k text primary key,
+  v jsonb not null default '{}'::jsonb
+);
+alter table public.estado_avisos enable row level security;

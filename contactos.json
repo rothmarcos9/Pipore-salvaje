@@ -1,0 +1,19 @@
+{
+ "actualizado": "diciembre de 2026",
+ "capital": [
+  {"n": "Centro de Conservación Aguará", "d": "Rescate y rehabilitación de fauna silvestre. Ruta Provincial 98, km 3,5, entre Corrientes y Paso de la Patria.", "tel": "3794048487", "ver": "3794-048487", "wa": true,
+   "fuente": "https://www.elonce.com/sociedad//inundaciones-por-el-nino-alertan-por-animales-silvestres.htm"},
+  {"n": "Emergencias (Policía)", "d": "Si el animal o las personas corren peligro.", "tel": "911", "ver": "911"},
+  {"n": "Bomberos", "d": "Animal atrapado en altura, pozo o cañería.", "tel": "100", "ver": "100"},
+  {"n": "Prefectura Naval", "d": "Animal en el río o en peligro en el agua.", "tel": "106", "ver": "106"}
+ ],
+ "provincia": [
+  {"n": "Emergencias y Policía Rural", "d": "En cualquier lugar de la provincia: fauna herida, caza o tráfico.", "tel": "911", "ver": "911"},
+  {"n": "Centro de Conservación Aguará", "d": "Recibe fauna rescatada de toda la provincia.", "tel": "3794048487", "ver": "3794-048487", "wa": true,
+   "fuente": "https://www.elonce.com/sociedad//inundaciones-por-el-nino-alertan-por-animales-silvestres.htm"},
+  {"n": "Parque Iberá · Casa Iberá (informes)", "d": "Guardaparques y portales del Gran Parque Iberá.", "tel": "+5493795076106", "ver": "3795-076106", "wa": true,
+   "fuente": "https://www.rewildingargentina.org/wp-content/uploads/2025/04/Ibera-Guia-Turismo-de-Naturaleza-2025.pdf"},
+  {"n": "Parque Nacional Mburucuyá", "d": "Intendencia del parque.", "tel": "03782498907", "ver": "03782 498907",
+   "fuente": "https://www.argentina.gob.ar/node/150096"}
+ ]
+}

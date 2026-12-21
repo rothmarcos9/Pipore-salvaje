@@ -1,6 +1,7 @@
 """Envía avisos al celular del personal técnico (Web Push):
 - focos de calor nuevos dentro de áreas protegidas (de focos.json)
 - incidentes de gravedad alta cargados desde la última revisión (de Supabase)
+- pedidos de rescate de fauna en la ciudad (de Supabase)
 Necesita los secretos SUPABASE_SERVICE_KEY y VAPID_PRIVATE_KEY en GitHub. Sin ellos, no hace nada."""
 import datetime, json, os, sys, urllib.parse, urllib.request
 
@@ -16,8 +17,13 @@ if not (URL and KEY and VAPID):
 from pywebpush import webpush, WebPushException
 
 
-def api(path, method='GET'):
-    req = urllib.request.Request(f'{URL}/rest/v1/{path}', method=method, headers={'apikey': KEY, 'Authorization': f'Bearer {KEY}'} if KEY.startswith('ey') else {'apikey': KEY})
+def api(path, method='GET', body=None):
+    h = {'apikey': KEY, 'Authorization': f'Bearer {KEY}'} if KEY.startswith('ey') else {'apikey': KEY}
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode()
+        h = {**h, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'}
+    req = urllib.request.Request(f'{URL}/rest/v1/{path}', data=data, method=method, headers=h)
     with urllib.request.urlopen(req, timeout=60) as r:
         t = r.read()
         return json.loads(t) if t else None
@@ -40,10 +46,18 @@ def dentro(lo, la, geom):
     return False
 
 
+# El estado (qué ya se avisó) se guarda en Supabase, para no hacer un commit cada 5 minutos.
+# Si la tabla todavía no existe, se usa el archivo avisos_estado.json como antes.
+EN_BASE = True
 try:
-    est = json.load(open(ESTADO, encoding='utf-8'))
+    filas = api('estado_avisos?k=eq.avisos&select=v') or []
+    est = filas[0]['v'] if filas else {}
 except Exception:
-    est = {}
+    EN_BASE = False
+    try:
+        est = json.load(open(ESTADO, encoding='utf-8'))
+    except Exception:
+        est = {}
 ahora = datetime.datetime.now(datetime.timezone.utc)
 avisos = []
 
@@ -82,6 +96,26 @@ for x in incs:
     desde = max(desde, x['creado'])
 est['incidentes_desde'] = desde if incs else max(desde, (ahora - datetime.timedelta(minutes=30)).isoformat())
 
+# 3) Pedidos de rescate en la ciudad: se avisan todos los nuevos
+SIT = {'herido': 'herido', 'atrapado': 'atrapado', 'en_peligro': 'en peligro', 'cria': 'cría sola', 'suelto': 'suelto', 'muerto': 'muerto', 'otro': 'otro'}
+rdesde = est.get('rescates_desde') or (ahora - datetime.timedelta(hours=1)).isoformat()
+try:
+    rescs = api('rescates?select=id,animal,situacion,lugar,creado&estado=eq.pendiente&creado=gt.' + urllib.parse.quote(rdesde) + '&order=creado.asc') or []
+except Exception as e:
+    print('No se pudieron leer los rescates:', e)
+    rescs = []
+for x in rescs:
+    que = (x.get('animal') or 'Animal silvestre') + ' ' + SIT.get(x['situacion'], '')
+    avisos.append({'title': 'Pedido de rescate en Corrientes', 'body': que.strip() + (' · ' + x['lugar'] if x.get('lugar') else '') + '. Tocá para ver dónde.', 'url': APP + '#rescates', 'tag': 'resc-' + x['id']})
+    rdesde = max(rdesde, x['creado'])
+est['rescates_desde'] = rdesde
+# Privacidad: el teléfono de quien avisó se borra a los 90 días
+try:
+    viejo = (ahora - datetime.timedelta(days=90)).isoformat()
+    api('rescates?contacto=not.is.null&creado=lt.' + urllib.parse.quote(viejo), 'PATCH', {'contacto': None})
+except Exception as e:
+    print('No se pudieron limpiar teléfonos viejos:', e)
+
 # Envío
 enviados = 0
 if avisos:
@@ -100,5 +134,16 @@ if avisos:
                     break
                 print('Error de envío', code)
 print(f'{len(avisos)} avisos, {enviados} envíos')
-with open(ESTADO, 'w', encoding='utf-8') as f:
-    json.dump(est, f, ensure_ascii=False)
+guardado = False
+if EN_BASE:
+    try:
+        req = urllib.request.Request(f'{URL}/rest/v1/estado_avisos', data=json.dumps({'k': 'avisos', 'v': est}).encode(), method='POST',
+                                     headers={'apikey': KEY, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal',
+                                              **({'Authorization': f'Bearer {KEY}'} if KEY.startswith('ey') else {})})
+        urllib.request.urlopen(req, timeout=60).read()
+        guardado = True
+    except Exception as e:
+        print('No se pudo guardar el estado en la base:', e)
+if not guardado:
+    with open(ESTADO, 'w', encoding='utf-8') as f:
+        json.dump(est, f, ensure_ascii=False)

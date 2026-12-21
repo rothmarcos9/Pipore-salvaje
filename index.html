@@ -277,6 +277,28 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
 .rescard .cat{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--park);font-weight:700}
 .rescard .fuentes a{color:inherit}
 nav .nav2{display:block;font-size:13.5px;line-height:1.02}
+
+/* rescate en la ciudad */
+.resc-cta[hidden]{display:none!important}.resc-cta{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:14px 16px;border-radius:14px;background:#b5361c;color:#fff;box-shadow:0 6px 18px rgb(120 30 10/.28)}
+.resc-cta:hover{background:#c43f22}.rc-ic{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgb(255 255 255/.16)}.rc-ic svg{width:24px}
+.rc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rc-tx b{font:700 20px/1.1 "Barlow Condensed",sans-serif}.rc-tx span{font-size:14.5px;line-height:1.3;opacity:.95}
+.rc-go{flex:none;background:#fff;color:#8c2812;font-weight:700;padding:9px 12px;border-radius:10px;font-size:15px}
+@media (max-width:520px){.resc-cta{flex-wrap:wrap}.rc-go{width:100%;text-align:center}}
+.resc-head{padding:18px 18px 16px;border-radius:16px;background:#2a1a0c;color:#fff;margin-bottom:14px}.resc-head h2{margin:0;font:700 clamp(30px,6vw,42px)/1.05 "Barlow Condensed",sans-serif}.resc-head p{margin:6px 0 0}
+.resc-llamar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.resc-llamar a{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:10px;background:#f2b705;color:#2a1a0c;font-weight:700;text-decoration:none}.resc-llamar a.alt{background:rgb(255 255 255/.12);color:#fff}
+.resc h3{font:700 21px/1.1 "Barlow Condensed",sans-serif;margin:16px 0 6px}.resc h3:first-child{margin-top:0}
+.rescmap{height:min(58vh,380px);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--pan);position:relative;z-index:0}.rescmap>.note{padding:12px}
+.resc label{display:block;margin-top:10px;font-weight:600}.resc input,.resc textarea{width:100%;box-sizing:border-box}
+.resc-btn{width:100%;margin-top:16px;background:#b5361c!important;color:#fff!important;border-color:#b5361c!important}
+.resc-ok{margin-top:12px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--park) 12%,var(--bg));border:2px solid var(--park)}.resc-ok b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif;color:var(--park)}
+.resc-err{margin-top:12px;padding:14px;border-radius:12px;background:#fdecea;border:2px solid #c0392b;color:#7a1d12}
+.resc-tips ul{margin:6px 0 0;padding-left:20px}.resc-tips li{margin:4px 0}
+.telbox h3{margin:0 0 4px;font:700 22px/1.1 "Barlow Condensed",sans-serif}.telbox h4{margin:14px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.tel{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.tel:first-of-type{border-top:0}.tel .tt{flex:1;min-width:0}.tel b{display:block}.tel .d{font-size:14px;color:var(--mut)}.tel .num{font-size:15px;font-weight:600}
+.tel a.call{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--park);color:#fff;text-decoration:none}.tel a.call svg{width:22px}.tel a.wa{background:#1f8f4e}
+.rg{padding:12px 0;border-top:1px solid var(--line)}.rg:first-child{border-top:0}.rg .rh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.rg .rh b{font:700 20px/1.1 "Barlow Condensed",sans-serif}.rg .sit{font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fdecea;color:#8c2812}.rg .t{color:var(--mut);font-size:13.5px}
+.rg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rg .acts .btn{padding:7px 10px;font-size:14px;min-height:0}.rg .est{font-size:13px;font-weight:700;color:var(--park)}.rg img{max-width:160px;border-radius:8px;margin-top:6px;display:block}
+.rg.cerrado{opacity:.6}
 </style>
 </head>
 <body>
@@ -300,7 +322,10 @@ nav .nav2{display:block;font-size:13.5px;line-height:1.02}
         <div class="hero-btns"><button type="button" class="btn big" id="empezar">Registrar un animal</button><button type="button" class="btn ghost hero-g" id="heroesp">Explorar especies</button></div>
       </div>
     </div>
+    <button type="button" class="resc-cta" id="resccta"><span class="rc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 2 20.5h20L12 2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5M12 17.2v.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="rc-tx"><b>¿Un animal silvestre en la ciudad de Corrientes?</b><span>Avisá dónde está y les llega a los técnicos para que vayan a rescatarlo.</span></span><span class="rc-go">Pedir rescate</span></button>
     <div class="kpis" id="kpis"></div>
+
+    <div class="card telbox" data-tel="todos" id="telinicio" style="margin-top:14px"></div>
     <div class="wizard" id="wizard" hidden>
     <form class="card" id="form" novalidate>
       <div class="wzhead"><div class="wzsteps" id="wzsteps"></div><div class="wzbar"><i id="wzfill"></i></div></div>
@@ -375,6 +400,32 @@ nav .nav2{display:block;font-size:13.5px;line-height:1.02}
     <div style="text-align:center;margin:16px 0"><button type="button" class="btn ghost" id="gmas" hidden>Ver más especies</button></div>
   </section>
 
+  <section id="v-resc" hidden>
+    <div class="resc-head"><p class="hero-k">Corrientes capital</p><h2>Animal silvestre en la ciudad</h2><p>Tu aviso les llega a los técnicos en pocos minutos para que vayan a rescatarlo. Si es urgente, llamá también al Centro Aguará.</p>
+      <div class="resc-llamar" id="resc-llamar"></div></div>
+    <form class="card resc" id="rescform" novalidate>
+      <h3>1 · ¿Dónde está?</h3>
+      <div class="rescmap" id="rescmap"><p class="note">Cargando el mapa de la ciudad…</p></div>
+      <p class="note" style="margin:4px 0 0">Tocá el mapa donde está el animal, o usá tu ubicación.</p>
+      <div class="gpsrow"><button type="button" class="btn ghost" id="rescgps">Usar mi ubicación</button><span class="note" id="rescpos"></span></div>
+      <label for="resclugar">Calle, altura o referencia</label><input id="resclugar" maxlength="200" autocomplete="off" placeholder="Ej.: Costanera y Bolívar, bajo el puente">
+      <h3>2 · ¿Qué animal es?</h3>
+      <input id="rescanimal" list="rescanimales" maxlength="120" autocomplete="off" placeholder="Ej.: carpincho, yacaré, lechuza, víbora… (si no sabés, describilo)">
+      <datalist id="rescanimales"><option value="Carpincho"><option value="Yacaré"><option value="Comadreja"><option value="Zorro"><option value="Lechuza"><option value="Ave herida"><option value="Pichón caído"><option value="Víbora o serpiente"><option value="Lagarto overo"><option value="Tortuga"><option value="Mono carayá"><option value="Ciervo o guazuncho"><option value="Murciélago"><option value="Coipo (nutria)"></datalist>
+      <h3>3 · ¿Cómo está?</h3>
+      <div class="chips" id="rescsit"></div>
+      <h3>4 · Datos opcionales</h3>
+      <label for="rescfoto">Foto</label><input type="file" id="rescfoto" accept="image/*" capture="environment">
+      <label for="resctel">Tu teléfono, para que el técnico te pueda llamar</label><input id="resctel" inputmode="tel" maxlength="40" autocomplete="tel" placeholder="Ej.: 3794 123456">
+      <label for="rescnota">Algo más</label><textarea id="rescnota" maxlength="1000" rows="2" placeholder="Ej.: está debajo de un auto, hay perros cerca"></textarea>
+      <button type="submit" class="btn big resc-btn" id="rescenviar">Enviar aviso a los técnicos</button>
+      <div id="rescmsg" aria-live="polite"></div>
+      <p class="note">Tu teléfono solo lo ven los técnicos y se borra a los 90 días. <a href="privacidad.html">Privacidad</a></p>
+    </form>
+    <div class="card resc-tips"><h3>Mientras esperás</h3><ul><li>No lo toques, no lo alimentes ni le des agua.</li><li>Alejá a perros, chicos y curiosos; quedate a distancia y no lo pierdas de vista.</li><li>Si es una víbora o un yacaré, no intentes moverlo.</li><li>Un pichón en el piso suele estar con sus padres cerca: si no corre peligro, dejalo donde está.</li></ul></div>
+    <div class="card telbox" data-tel="todos"></div>
+  </section>
+
   <section id="v-por" hidden>
     <h2 style="margin:4px 0 2px">Portales y reservas</h2>
     <p class="note" style="margin:0">Las entradas al Gran Parque Iberá y las áreas protegidas de Corrientes: cómo llegar, qué hacer y qué servicios hay.</p>
@@ -382,12 +433,14 @@ nav .nav2{display:block;font-size:13.5px;line-height:1.02}
     <div class="porlist" id="porlist"></div>
     <div class="porlist" id="reslist" hidden></div>
     <p class="note" id="porgen" style="margin-top:16px"></p>
+    <div class="card telbox" data-tel="todos" style="margin-top:16px"></div>
   </section>
 
   <section id="v-gp" hidden>
     <h2 style="margin:4px 0 2px">Modo guardaparque</h2>
     <p class="note" style="margin:0">Recorridas con trayecto GPS e incidentes en el área. Funciona sin señal: lo cargado se envía al recuperar la conexión.</p>
     <p class="banner" id="gpmsg" hidden></p>
+    <div class="card resc-gp" id="resccard" hidden style="margin-top:12px"><h3 class="sub" style="margin-top:0">Pedidos de rescate en la ciudad</h3><div id="resclist"></div></div>
     <div class="card" id="aviscard" hidden style="margin-top:12px"><h3 class="sub" style="margin-top:0">Avisos en este celular</h3><p class="note" id="avisinfo" style="margin-top:0"></p><button type="button" class="btn ghost" id="avisbtn">Activar avisos</button></div>
     <div class="gp-grid">
       <div class="card"><h3 class="sub" style="margin-top:0">Recorrida</h3>
@@ -743,7 +796,7 @@ let flushing=false;async function flush(){if(flushing||!sb||!navigator.onLine)re
 $('#flush').addEventListener('click',flush);addEventListener('online',()=>{flush();estado()});addEventListener('offline',estado);
 
 // --- views
-function goTab(v){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));for(const k of['reg','esp','por','mapa','lista','gp','tab'])$('#v-'+k).hidden=k!==v;if(v==='esp')guia();if(v==='por')porList();if(window.alAbrir)window.alAbrir(v);scrollTo({top:0})}
+function goTab(v){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));for(const k of['reg','esp','por','mapa','lista','gp','tab','resc'])$('#v-'+k).hidden=k!==v;if(v==='esp')guia();if(v==='por')porList();if(window.alAbrir)window.alAbrir(v);scrollTo({top:0})}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.v)});
 // --- guía de especies
 let gg='Todos',ge='Todas',gn=60,geco='',ECOSP=null;
@@ -944,8 +997,8 @@ function irPaso(i){paso=Math.max(0,Math.min(3,i));$('#wzmsg').textContent='';
  if(paso===2&&MAPS.a)apply(MAPS.a);
  if(paso===3)resumen();
  const y=wzEl.getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:'smooth'})}
-function abrirWz(p=0){heroEl.hidden=true;kpiEl.hidden=true;$('#gracias').hidden=true;$('#form').hidden=false;wzEl.hidden=false;irPaso(p)}
-function cerrarWz(){wzEl.hidden=true;heroEl.hidden=false;kpiEl.hidden=false;kpi();scrollTo({top:0})}
+function abrirWz(p=0){heroEl.hidden=true;kpiEl.hidden=true;$('#resccta').hidden=true;$('#telinicio').hidden=true;$('#gracias').hidden=true;$('#form').hidden=false;wzEl.hidden=false;irPaso(p)}
+function cerrarWz(){wzEl.hidden=true;heroEl.hidden=false;kpiEl.hidden=false;$('#resccta').hidden=false;$('#telinicio').hidden=false;kpi();scrollTo({top:0})}
 $('#empezar').addEventListener('click',()=>abrirWz(0));
 $('#heroesp').addEventListener('click',()=>goTab('esp'));
 $('#wzback').addEventListener('click',()=>paso?irPaso(paso-1):cerrarWz());
@@ -997,3 +1050,4 @@ window.PS={get tech(){return tech},get sb(){return sb},get me(){return me},get M
 }
 </script>
 <script src="gestion.js"></script>
+<script src="rescate.js"></script>
