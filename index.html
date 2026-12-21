@@ -267,6 +267,8 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
 .iatop b{display:block;font:700 24px/1.05 "Barlow Condensed",sans-serif}.iatop i{display:block;color:var(--mut)}.iatop .pct{display:block;margin-top:3px;font-size:14px;font-weight:600;color:var(--park)}
 .btn.iaok{width:100%;background:var(--park);color:#fff}
 .iabar.ind i{width:35%!important;animation:iaind 1.2s ease-in-out infinite alternate}@keyframes iaind{from{margin-left:0}to{margin-left:65%}}
+
+.lugsel{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--pan)}.lugsel label{font-weight:700}.lugsel select{font-size:16px;min-height:46px}.lugsel .note{margin:0}
 </style>
 </head>
 <body>
@@ -319,6 +321,7 @@ footer{max-width:1240px;margin:0 auto;padding-block:0 32px;color:var(--mut);font
       </div>
       <div class="step" data-paso="2">
         <h2>¿Dónde lo viste?</h2>
+        <div class="lugsel"><label for="lugsel">Elegí un portal o una reserva</label><select id="lugsel"><option value="">Elegir de la lista…</option></select><span class="note">o tocá el mapa, o usá el GPS</span></div>
         <div class="mapbox">
       <svg class="map" id="pickmap" role="img" aria-label="Mapa de Corrientes con ecorregiones; tocá para marcar el lugar"></svg>
       <div class="maphint"><span>Tocá el mapa para marcar el punto · rueda o botones para acercar · arrastrá para moverte</span><span id="pickinfo"></span></div>
@@ -530,13 +533,13 @@ const spObj=r=>({comun:r[0],sci:r[1],grupo:r[2],origen:r[3],cat:r[4],flags:r[5],
 const pick=$('#pickmap');baseMap(pick,'a');
 function cercana(lo,la){let best=null;const all=[...(CAP?CAP.loc.map(l=>[l[0],l[1],l[2],'Localidad']):[]),...(LOCS||[])];for(const[n,x,y,cat,dep]of all){const d=Math.hypot((x-lo)*K,y-la)*111.2;if(!best||d<best.d)best={n,d,pj:cat==='Paraje',dep}}return best&&best.d<40?best:null}
 function lugarTxt(lo,la){const c=cercana(lo,la);if(!c)return'';const tipo=c.pj?'paraje ':'';return c.d<1.5?`En ${tipo}${c.n}`:`Cerca de ${tipo}${c.n} (a ${c.d<10?c.d.toFixed(1).replace('.',','):Math.round(c.d)} km)`}
-function setLoc(la,lo,src){$('#lat').value=la.toFixed(5);$('#lon').value=lo.toFixed(5);locSrc=src;showLoc(src)}
+function setLoc(la,lo,src){const ls=document.getElementById('lugsel');if(ls&&!/^Elegido de la lista/.test(src||''))ls.value='';$('#lat').value=la.toFixed(5);$('#lon').value=lo.toFixed(5);locSrc=src;showLoc(src)}
 function showLoc(src){const la=parseFloat($('#lat').value),lo=parseFloat($('#lon').value);const g=$('#ptsa');
  if(!isFinite(la)||!isFinite(lo)){$('#eco').textContent='marcá un punto';g.innerHTML='';$('#pickinfo').textContent='';return}
  const e=ecoOf(lo,la),dp=depOf(lo,la),lt=e?lugarTxt(lo,la):'',ar=e&&typeof apAt==='function'?apAt(lo,la):null;$('#eco').textContent=e?((lt?lt+' · ':'')+(ar?ar[1]+' '+ar[0]+' · ':'')+e+(dp?' · Departamento '+dp:'')):(CAP?'fuera de la provincia de Corrientes':'cargando mapa…');
  const[x,y]=px(lo,la);g.innerHTML=`<circle class="pulse" cx="${x}" cy="${y}" fill="none" stroke="var(--red)" stroke-width="2" vector-effect="non-scaling-stroke"/><circle class="pin" cx="${x}" cy="${y}" fill="var(--red)" stroke="var(--bg)" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
  $('#pickinfo').textContent=src||''}
-pick.onpick=(lo,la,n)=>setLoc(la,lo,n?'Localidad elegida en el mapa: '+n:'Marcado en el mapa');
+pick.onportal=n=>elegirLugar('p:'+n);pick.onpick=(lo,la,n)=>setLoc(la,lo,n?'Localidad elegida en el mapa: '+n:'Marcado en el mapa');
 $('#lat').addEventListener('input',()=>{locSrc='Escrito a mano';showLoc(locSrc)});$('#lon').addEventListener('input',()=>{locSrc='Escrito a mano';showLoc(locSrc)});
 // --- GPS
 let watch=null;
@@ -958,6 +961,18 @@ kpi();setInterval(kpi,4000);
 const PORTADA0=[{sci:'Panthera onca',comun:'Yaguareté'},{sci:'Blastocerus dichotomus',comun:'Ciervo de los pantanos'},{sci:'Caiman latirostris',comun:'Yacaré overo'},{sci:'Hydrochoerus hydrochaeris',comun:'Carpincho'},{sci:'Chrysocyon brachyurus',comun:'Aguará guazú'},{sci:'Jabiru mycteria',comun:'Yabirú'}];
 function portada(L){const h=L[Math.floor(Math.random()*L.length)];const im=$('#heroimg');im.onload=()=>$('#hero').classList.add('lista');im.src=h.f;im.alt=h.comun||'';const nom=(spBy(h.sci)||[])[0]||h.comun||h.sci;$('#herocred').textContent=`${nom} · Foto: ${(h.a||'').replace(/, uploaded by.*$/,'').replace(/, some rights reserved/,'').replace(/\(c\) /,'© ')}${h.a?' · iNaturalist':''}`}
 fetch('fotos/portada/portada.json').then(r=>r.ok?r.json():Promise.reject()).then(L=>{if(!L.length)throw 0;portada(L)}).catch(()=>{const t=setInterval(()=>{if(!Object.keys(FOTO).length)return;clearInterval(t);portada(PORTADA0.filter(x=>FOTO[x.sci]).map(x=>({...x,f:FOTO[x.sci].f,a:FOTO[x.sci].a})))},300)});
+
+// --- Elegir el lugar desde una lista de portales y áreas protegidas
+function lugaresLista(){const L=[];if(typeof PORT!=='undefined'&&PORT)for(const q of PORT.portales)if(q.lat!=null)L.push({id:'p:'+q.n,g:'Portales del Iberá',n:'Portal '+q.n,lo:q.lon,la:q.lat});
+ if(CAP){for(const a of CAP.ap)if(a[4])L.push({id:'a:'+a[1]+' '+a[0],g:'Parques y reservas',n:a[1]+' '+a[0],lo:a[4][0],la:a[4][1]});for(const a of CAP.puntos_ap||[])L.push({id:'a:'+a[1]+' '+a[0],g:'Parques y reservas',n:a[1]+' '+a[0],lo:a[2],la:a[3]})}
+ return L.sort((a,b)=>a.g.localeCompare(b.g)||a.n.localeCompare(b.n,'es'))}
+function llenarLugsel(){const s=$('#lugsel');if(s.options.length>1)return;const L=lugaresLista();if(!L.length)return;const gs={};for(const x of L)(gs[x.g]=gs[x.g]||[]).push(x);
+ s.insertAdjacentHTML('beforeend',Object.entries(gs).map(([g,xs])=>`<optgroup label="${esc(g)}">${xs.map(x=>`<option value="${esc(x.id)}">${esc(x.n)}</option>`).join('')}</optgroup>`).join(''))}
+function elegirLugar(id){llenarLugsel();const x=lugaresLista().find(q=>q.id===id);if(!x)return;$('#lugsel').value=id;setLoc(x.la,x.lo,'Elegido de la lista: '+x.n);
+ const st=MAPS.a;if(st){const[px0,py0]=px(x.lo,x.la),w=(W0()+16)*.35,h=(H0()+16)*.35;st.vb={x:px0-w/2,y:py0-h/2,w,h};draw('a');apply(st)}}
+$('#lugsel').addEventListener('focus',llenarLugsel);$('#lugsel').addEventListener('pointerdown',llenarLugsel);
+$('#lugsel').addEventListener('change',e=>{if(e.target.value)elegirLugar(e.target.value)});
+setTimeout(function t(){llenarLugsel();if($('#lugsel').options.length<2)setTimeout(t,800)},800);
 window.PS={get tech(){return tech},get sb(){return sb},get me(){return me},get MAPREC(){return MAPREC},get CAP(){return CAP},$,esc,px,apAt,ecoOf,uid,W0,H0,apply,draw,baseMap,labels,MAPS,ECO,goTab};
 }
 </script>
