@@ -299,6 +299,21 @@ nav .nav2{display:block;font-size:13.5px;line-height:1.02}
 .rg{padding:12px 0;border-top:1px solid var(--line)}.rg:first-child{border-top:0}.rg .rh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.rg .rh b{font:700 20px/1.1 "Barlow Condensed",sans-serif}.rg .sit{font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fdecea;color:#8c2812}.rg .t{color:var(--mut);font-size:13.5px}
 .rg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rg .acts .btn{padding:7px 10px;font-size:14px;min-height:0}.rg .est{font-size:13px;font-weight:700;color:var(--park)}.rg img{max-width:160px;border-radius:8px;margin-top:6px;display:block}
 .rg.cerrado{opacity:.6}
+
+/* mi recorrido y fondos satelitales */
+.rec-cta{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--pan)}.rec-cta[hidden]{display:none}
+.rec-cta:hover,.rec-cta:focus-visible{border-color:var(--g)}.rec-cta svg{flex:none;width:34px;fill:none;stroke:var(--g);stroke-width:2;stroke-linecap:round}.rec-cta b{display:block;font:700 20px/1.15 "Barlow Condensed",sans-serif}.rec-cta span{font-size:14.5px;line-height:1.3;color:var(--mut)}.rec-cta b{color:var(--ink)}
+.recgrid{display:grid;gap:14px}@media(min-width:900px){.recgrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.recfondo{margin-bottom:8px}.recmapw{position:relative}.recmap{height:min(56vh,520px);min-height:300px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--out);z-index:0;font-family:inherit}
+#reccentro{position:absolute;right:10px;top:10px;z-index:1;padding:8px 14px;min-height:44px;box-shadow:0 2px 8px rgb(0 0 0/.35)}
+.satn{margin:6px 4px 0}.satcred{opacity:.8}.satdia{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}.satdia button{font:700 20px/1 Barlow,sans-serif;width:44px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}.satdia button:disabled{opacity:.35}
+.mapctl .satsel select{width:auto;min-height:40px;padding:6px 8px}
+#recest .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#recest .kpis>div{padding:8px}@media(max-width:640px){.recmap{height:42vh;min-height:260px}}
+.recacc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.recacc #recanimal,.recacc [data-r=cerrar]{grid-column:1/-1}
+.recit{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:11px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--pan)}.recit:hover,.recit:focus-visible,.recit[aria-pressed=true]{border-color:var(--g)}.recit b,.recit span{display:block}.recit span{font-size:14px;color:var(--mut)}
+#recpill{position:fixed;z-index:19;left:50%;translate:-50% 0;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:99px;background:#b5361c;color:#fff;font:600 15px Barlow,sans-serif;box-shadow:0 4px 14px rgb(0 0 0/.35);cursor:pointer;white-space:nowrap}#recpill.pau{background:#5a4a38}
+#recpill i{width:10px;height:10px;border-radius:50%;background:#fff}#recpill:not(.pau) i{animation:lat 1.2s infinite}
+@media(prefers-reduced-motion:reduce){#recpill i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -322,6 +337,7 @@ nav .nav2{display:block;font-size:13.5px;line-height:1.02}
         <div class="hero-btns"><button type="button" class="btn big" id="empezar">Registrar un animal</button><button type="button" class="btn ghost hero-g" id="heroesp">Explorar especies</button></div>
       </div>
     </div>
+    <button type="button" class="rec-cta" data-irrec id="reccta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="5" r="2.2"/><path d="M7.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.8"/></svg><span><b>Grabar mi recorrido</b>Guardá tu trayecto por GPS sobre el mapa satelital</span></button>
     <button type="button" class="resc-cta" id="resccta"><span class="rc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 2 20.5h20L12 2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5M12 17.2v.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="rc-tx"><b>¿Un animal silvestre en la ciudad de Corrientes?</b><span>Avisá dónde está y les llega a los técnicos para que vayan a rescatarlo.</span></span><span class="rc-go">Pedir rescate</span></button>
     <div class="kpis" id="kpis"></div>
 
@@ -426,6 +442,24 @@ nav .nav2{display:block;font-size:13.5px;line-height:1.02}
     <div class="card telbox" data-tel="todos"></div>
   </section>
 
+  <section id="v-rec" hidden>
+    <h2 style="margin:4px 0 2px">Mi recorrido</h2>
+    <p class="note" style="margin:0 0 10px">Grabá por dónde fuiste, a pie, en kayak o en vehículo. El trayecto queda solo en tu celular: no se envía ni lo ve nadie más.</p>
+    <p class="banner" id="recmsg" role="status" hidden></p>
+    <div class="recgrid"><div>
+      <div class="chips recfondo" id="recfondo" aria-label="Fondo del mapa"><button type="button" data-b="det">Satélite</button><button type="button" data-b="dia">Satélite del día</button><button type="button" data-b="vivo">Casi en vivo</button><button type="button" data-b="calles">Calles</button></div>
+      <div class="recmapw"><div class="recmap" id="recmap"><p class="note" style="padding:12px">Cargando el mapa…</p></div><button type="button" class="btn" id="reccentro" hidden>Centrar</button></div>
+      <p class="note satn" id="recfinfo"></p>
+    </div><div>
+      <div class="card"><div id="recest"></div>
+        <button type="button" class="btn big" id="recini" style="width:100%">Empezar a grabar</button>
+        <div id="recacc" class="recacc" hidden><button type="button" class="btn" id="recanimal">Registrar un animal</button><button type="button" class="btn ghost" id="recpausa">Pausar</button><button type="button" class="btn ghost" id="recfin">Finalizar</button></div>
+        <div id="recver" class="recacc" hidden><button type="button" class="btn ghost" data-r="gpx">Descargar GPX</button><button type="button" class="btn ghost" data-r="geo">Descargar GeoJSON</button><button type="button" class="btn ghost" data-r="nom">Cambiar nombre</button><button type="button" class="btn ghost" data-r="del">Borrar</button><button type="button" class="btn" data-r="cerrar">Volver</button></div></div>
+      <h3 class="sub">Recorridos guardados</h3><div id="reclista"></div>
+      <p class="note">Si borrás los datos del navegador, se pierden. Descargá los que quieras conservar: el GPX se abre en apps de mapas y el GeoJSON en QGIS.</p>
+    </div></div>
+  </section>
+
   <section id="v-por" hidden>
     <h2 style="margin:4px 0 2px">Portales y reservas</h2>
     <p class="note" style="margin:0">Las entradas al Gran Parque Iberá y las áreas protegidas de Corrientes: cómo llegar, qué hacer y qué servicios hay.</p>
@@ -487,8 +521,9 @@ nav .nav2{display:block;font-size:13.5px;line-height:1.02}
     <div id="recs"></div>
   </section>
 </main>
-<footer class="gut"><p class="visitas" id="visitas" hidden></p><p style="margin:0 0 6px"><a href="privacidad.html">Términos de uso y privacidad</a></p>Piporé Salvaje (pypore: "huella" en guaraní) · prototipo de registro de fauna silvestre de Corrientes. Mapas: IGN y Ministerio de Ambiente de la Nación (IDE Ambiental). Fotos de referencia: autores de iNaturalist, con licencias Creative Commons.</footer>
+<footer class="gut"><p class="visitas" id="visitas" hidden></p><p style="margin:0 0 6px"><a href="privacidad.html">Términos de uso y privacidad</a></p>Piporé Salvaje (pypore: "huella" en guaraní) · prototipo de registro de fauna silvestre de Corrientes. Mapas: IGN y Ministerio de Ambiente de la Nación (IDE Ambiental). Imágenes satelitales: Esri y colaboradores; NASA GIBS (VIIRS) y NOAA GOES-East. Fotos de referencia: autores de iNaturalist, con licencias Creative Commons.</footer>
 
+<button type="button" id="recpill" hidden><i aria-hidden="true"></i><span></span></button>
 <nav role="tablist" aria-label="Secciones">
   <button role="tab" aria-selected="true" data-v="reg"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Registrar</button>
   <button role="tab" aria-selected="false" data-v="esp"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="4.2" ry="3.6"/><circle cx="6" cy="10.5" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18" cy="10.5" r="1.8"/></svg>Especies</button>
@@ -547,22 +582,23 @@ function baseMap(svg,id){
  svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vb:{...st.vb},moved:false,t:e.target};svg.setPointerCapture(e.pointerId)});
  svg.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6)drag.moved=true;if(!drag.moved)return;const r=svg.getBoundingClientRect(),s=Math.max(st.vb.w/r.width,st.vb.h/r.height);st.vb.x=drag.vb.x-dx*s;st.vb.y=drag.vb.y-dy*s;apply(st)});
  svg.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const pt=drag.t&&drag.t.closest&&drag.t.closest('[data-portal]');const ic=drag.t&&drag.t.closest&&drag.t.closest('[data-inc]');if(ic&&window.incCard&&id==='b'){window.incCard(ic.dataset.inc);drag=null;return}const fc=drag.t&&drag.t.closest&&drag.t.closest('[data-foco]');if(fc&&svg.onfoco){svg.onfoco(+fc.dataset.foco);drag=null;return}const lg=drag.t&&drag.t.closest&&drag.t.closest('[data-lug]');if(lg&&svg.onlug){svg.onlug(lg.dataset.lug,lg.dataset.lugsub);drag=null;return}const lu=drag.t&&drag.t.closest&&drag.t.closest('[data-lugar]');if(lu&&svg.onpick&&id==='a'){svg.onpick(+lu.dataset.lo,+lu.dataset.la,lu.dataset.lugar);drag=null;return}const m=drag.t&&drag.t.closest&&drag.t.closest('[data-i]');if(pt&&svg.onportal)svg.onportal(pt.dataset.portal);else if(m&&svg.onmark)svg.onmark(+m.dataset.i);else if(svg.onpick){const q=toUser(e.clientX,e.clientY);svg.onpick(B[0]+q.x/(K*100),B[3]-q.y/100)}}drag=null});
- svg.innerHTML=PAT(id)+`<g class="layers"></g><g class="labels"></g><g id="pts${id}"></g>`;apply(st);draw(id)}
-function zoomAt(st,f,cx,cy){const w=Math.min(W0()+16,Math.max(12,st.vb.w*f)),h=w*(st.vb.h/st.vb.w);st.vb={x:cx-(cx-st.vb.x)*(w/st.vb.w),y:cy-(cy-st.vb.y)*(h/st.vb.h),w,h}}
-function apply(st){const v=st.vb;st.svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);st.svg.style.setProperty('--fs',(9*v.w/(W0()+16)).toFixed(3)+'px');st.svg.style.setProperty('--dot',(v.w/(W0()+16)).toFixed(4));labels(st);if(st.svg.id==='bigmap'&&PTS_OK)drawPts()}
+ svg.innerHTML=PAT(id)+`<g class="sat"></g><g class="layers"></g><g class="labels"></g><g id="pts${id}"></g>`;apply(st);draw(id)}
+function zoomAt(st,f,cx,cy){const w=Math.min(W0()+16,Math.max(st.lay.sat==='det'?4:12,st.vb.w*f)),h=w*(st.vb.h/st.vb.w);st.vb={x:cx-(cx-st.vb.x)*(w/st.vb.w),y:cy-(cy-st.vb.y)*(h/st.vb.h),w,h}}
+function apply(st){const v=st.vb;st.svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);st.svg.style.setProperty('--fs',(9*v.w/(W0()+16)).toFixed(3)+'px');st.svg.style.setProperty('--dot',(v.w/(W0()+16)).toFixed(4));labels(st);if(st.svg.id==='bigmap'&&PTS_OK)drawPts();if(window.satMover)window.satMover(st)}
 function draw(id){const st=MAPS[id];if(!CAP){st.svg.querySelector('.layers').innerHTML=`<text x="${W0()/2}" y="${H0()/2}" text-anchor="middle">Cargando mapa oficial…</text>`;return}
  const P=[],L=st.lay;
- P.push(`<path d="${dPath(CAP.prov)}" fill="var(--land)" stroke="none"/>`);
- if(L.eco)for(const[n,g]of CAP.eco){const d=dPath(g),t=ecoTex(n);P.push(`<path d="${d}" fill="${ecoColor(n)}" stroke="none"><title>${esc(n)}</title></path>`);if(t)P.push(`<path d="${d}" fill="url(#t${id}${t})" stroke="none" pointer-events="none"/>`)}
- for(const[n,g]of CAP.agua)P.push(`<path d="${dPath(g)}" fill="var(--w)" fill-opacity=".55" stroke="none"><title>${esc(n)}</title></path>`);
- for(const[n,g]of CAP.rioarea||[])P.push(`<path d="${dPath(g)}" fill="var(--w)" fill-opacity=".7" stroke="none"><title>${esc(n)}</title></path>`);
- for(const[n,g,k]of CAP.rios)P.push(`<path d="${dPath(g)}" fill="none" stroke="var(--w)" stroke-width="${k==='r'?1.4:.6}" vector-effect="non-scaling-stroke" stroke-opacity="${k==='r'?.9:.55}" stroke-linejoin="round"><title>${esc(n)}</title></path>`);
+ if(!L.sat)P.push(`<path d="${dPath(CAP.prov)}" fill="var(--land)" stroke="none"/>`);
+ if(L.eco&&L.sat)for(const[,g]of CAP.eco)P.push(`<path d="${dPath(g)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>`);
+ if(L.eco&&!L.sat)for(const[n,g]of CAP.eco){const d=dPath(g),t=ecoTex(n);P.push(`<path d="${d}" fill="${ecoColor(n)}" stroke="none"><title>${esc(n)}</title></path>`);if(t)P.push(`<path d="${d}" fill="url(#t${id}${t})" stroke="none" pointer-events="none"/>`)}
+ if(!L.sat)for(const[n,g]of CAP.agua)P.push(`<path d="${dPath(g)}" fill="var(--w)" fill-opacity=".55" stroke="none"><title>${esc(n)}</title></path>`);
+ if(!L.sat)for(const[n,g]of CAP.rioarea||[])P.push(`<path d="${dPath(g)}" fill="var(--w)" fill-opacity=".7" stroke="none"><title>${esc(n)}</title></path>`);
+ if(!L.sat)for(const[n,g,k]of CAP.rios)P.push(`<path d="${dPath(g)}" fill="none" stroke="var(--w)" stroke-width="${k==='r'?1.4:.6}" vector-effect="non-scaling-stroke" stroke-opacity="${k==='r'?.9:.55}" stroke-linejoin="round"><title>${esc(n)}</title></path>`);
  if(L.dep)for(const[n,g]of CAP.dep)P.push(`<path d="${dPath(g)}" fill="none" stroke="var(--ink)" stroke-opacity=".35" stroke-width=".8" vector-effect="non-scaling-stroke"/>`);
  if(L.ap){for(const[n,g]of CAP.ramsar)P.push(`<path d="${dPath(g)}" fill="none" stroke="var(--park)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"><title>Sitio Ramsar ${esc(n)}</title></path>`);
   const AST={prov:['var(--prov)','.07','1.4','6 2 1.5 2'],nac:['var(--park)','.2','1.6',''],mun:['var(--mun)','.25','1.4','']};
   for(const lv of['prov','nac','mun'])for(const[n,c,g,l,,,ley]of CAP.ap)if(l===lv){const[col,op,w,da]=AST[l];P.push(`<path d="${dPath(g)}" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="${w}"${da?` stroke-dasharray="${da}"`:''} vector-effect="non-scaling-stroke"><title>${esc(c)} ${esc(n)}${ley?' ('+esc(ley)+')':''}</title></path>`)}
   for(const[n,c,lo,la,ley]of CAP.puntos_ap||[]){const[x,y]=px(lo,la);P.push(`<circle class="isoro" data-lug="${esc(c)} ${esc(n)}" data-lugsub="${esc(ley)}" style="cursor:pointer" cx="${x}" cy="${y}" fill="var(--prov)" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke"><title>${esc(c)} ${esc(n)} (${esc(ley)})</title></circle>`)}}
- P.push(`<path d="${dPath(CAP.prov)}" fill="none" stroke="var(--ink)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`);
+ P.push(`<path d="${dPath(CAP.prov)}" fill="none" stroke="${L.sat?'#fff':'var(--ink)'}" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`);
  st.svg.querySelector('.layers').innerHTML=P.join('');labels(st);
  const leg=st.svg.parentNode.querySelector('.legend');if(leg)leg.innerHTML=(L.eco?CAP.eco.slice().sort((a,b)=>b[2]-a[2]).map(([n,,p])=>`<button type="button" data-eco="${esc(n)}" title="Ver ficha de ${esc(n)}"><i style="background:${ecoColor(n)}"></i>${esc(n)} <em>&nbsp;${p}%</em></button>`).join(''):'')+(L.ap?`<span><i style="background:color-mix(in srgb,var(--park) 25%,transparent);border-color:var(--park)"></i>Parque o reserva nacional</span><span><i style="background:color-mix(in srgb,var(--prov) 12%,transparent);border:1.5px dashed var(--prov)"></i>Área provincial</span><span><i style="background:color-mix(in srgb,var(--mun) 30%,transparent);border-color:var(--mun)"></i>Área municipal</span><span><i style="border:1.5px dashed var(--park);background:transparent"></i>Sitio Ramsar</span><span><i style="background:var(--prov);border-radius:50%"></i>Reserva íctica</span>`:'')+(L.fuego?`<span><svg width="14" height="14" viewBox="-7 -8 14 16" style="vertical-align:-2px;margin-right:6px"><path d="M0 -7c3 3 6 6 6 10a6 6 0 0 1-12 0c0-2 1-4 2-5c0 2 1 3 2 3c-1-3 0-6 2-8z" fill="#e4572e"/></svg>Foco de calor (satélite)</span>`:'')+(L.por?`<span><svg width="14" height="16" viewBox="-8 -19 16 20" style="vertical-align:-3px;margin-right:6px"><path fill="#0f6b63" stroke="#fff" stroke-width="1.2" d="M0 0C-1.6-3.4-7-6.2-7-11.2a7 7 0 1 1 14 0C7-6.2 1.6-3.4 0 0z"/><path fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" d="M-3.6-8.2v-3.6a3.6 3.6 0 0 1 7.2 0v3.6M-1.6-8.2v-2.6a1.6 1.6 0 0 1 3.2 0v2.6"/></svg>Portal del Iberá</span>`:'')+(id==='b'?symLegend():'')}
 const legend=()=>{};
@@ -791,12 +827,12 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const st=$('#s
  $('#enviar').disabled=true;st.textContent='Enviando…';
  try{await send(rec,photo,audio);st.textContent=`Enviado. Queda pendiente de validación${rec.origen==='Exótica invasora'?' y se generó una alerta de invasora':''}.`;loadRecs()}
  catch(err){await addQ({rec,foto:photo||null,sonido:audio||null});st.textContent=sb?'Sin conexión: el registro quedó guardado en el celular y se envía solo al volver la señal.':'Guardado en este celular. Se enviará cuando la app esté conectada al servidor.'}
- $('#enviar').disabled=false;sel=null;photo=null;$('#selbox').innerHTML='';$('#res').closest('.step').classList.remove('elegida');$('#thumb').style.backgroundImage='';$('#thumb').textContent='Sin foto';$('#foto').value='';setAudio(null);$('#audiof').value='';$('#grabar').textContent='Grabar sonido';$('#sndnote').textContent='Para aves, ranas, el carayá y otros que se oyen pero no se ven. Grabá hasta 1 minuto.';$('#tipo').value='Avistaje';$('#nota').value='';$('#cant').value=1;$('#fecha').value=nowLocal();if(fix)useFix();if(rec.comun)gracias(rec,spF,st.textContent)});
+ dispatchEvent(new CustomEvent('ps-registro',{detail:rec}));$('#enviar').disabled=false;sel=null;photo=null;$('#selbox').innerHTML='';$('#res').closest('.step').classList.remove('elegida');$('#thumb').style.backgroundImage='';$('#thumb').textContent='Sin foto';$('#foto').value='';setAudio(null);$('#audiof').value='';$('#grabar').textContent='Grabar sonido';$('#sndnote').textContent='Para aves, ranas, el carayá y otros que se oyen pero no se ven. Grabá hasta 1 minuto.';$('#tipo').value='Avistaje';$('#nota').value='';$('#cant').value=1;$('#fecha').value=nowLocal();if(fix)useFix();if(rec.comun)gracias(rec,spF,st.textContent)});
 let flushing=false;async function flush(){if(flushing||!sb||!navigator.onLine)return;await loadQ();if(!queue.length)return;flushing=true;let n=0;for(const it of queue){try{await send(it.rec,it.foto,it.sonido);await delQ(it.k);n++}catch(e){}}flushing=false;await loadQ();$('#status').textContent=queue.length?`Se enviaron ${n}; quedan ${queue.length} sin enviar.`:`Se enviaron ${n} registros guardados en el celular.`;loadRecs()}
 $('#flush').addEventListener('click',flush);addEventListener('online',()=>{flush();estado()});addEventListener('offline',estado);
 
 // --- views
-function goTab(v){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));for(const k of['reg','esp','por','mapa','lista','gp','tab','resc'])$('#v-'+k).hidden=k!==v;if(v==='esp')guia();if(v==='por')porList();if(window.alAbrir)window.alAbrir(v);scrollTo({top:0})}
+function goTab(v){document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));for(const k of['reg','esp','por','mapa','lista','gp','tab','resc','rec'])$('#v-'+k).hidden=k!==v;if(v==='esp')guia();if(v==='por')porList();if(window.alAbrir)window.alAbrir(v);scrollTo({top:0})}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.v)});
 // --- guía de especies
 let gg='Todos',ge='Todas',gn=60,geco='',ECOSP=null;
@@ -997,8 +1033,8 @@ function irPaso(i){paso=Math.max(0,Math.min(3,i));$('#wzmsg').textContent='';
  if(paso===2&&MAPS.a)apply(MAPS.a);
  if(paso===3)resumen();
  const y=wzEl.getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:'smooth'})}
-function abrirWz(p=0){heroEl.hidden=true;kpiEl.hidden=true;$('#resccta').hidden=true;$('#telinicio').hidden=true;$('#gracias').hidden=true;$('#form').hidden=false;wzEl.hidden=false;irPaso(p)}
-function cerrarWz(){wzEl.hidden=true;heroEl.hidden=false;kpiEl.hidden=false;$('#resccta').hidden=false;$('#telinicio').hidden=false;kpi();scrollTo({top:0})}
+function abrirWz(p=0){heroEl.hidden=true;kpiEl.hidden=true;$('#resccta').hidden=$('#reccta').hidden=true;$('#telinicio').hidden=true;$('#gracias').hidden=true;$('#form').hidden=false;wzEl.hidden=false;irPaso(p)}
+function cerrarWz(){wzEl.hidden=true;heroEl.hidden=false;kpiEl.hidden=false;$('#resccta').hidden=$('#reccta').hidden=false;$('#telinicio').hidden=false;kpi();scrollTo({top:0})}
 $('#empezar').addEventListener('click',()=>abrirWz(0));
 $('#heroesp').addEventListener('click',()=>goTab('esp'));
 $('#wzback').addEventListener('click',()=>paso?irPaso(paso-1):cerrarWz());
@@ -1046,8 +1082,10 @@ function resList(){if(!RES){$('#reslist').textContent='Cargando parques y reserv
 function resMapa(id){const r=RES&&RES.reservas.find(x=>x.id===id);if(!r||r.lat==null)return;goTab('mapa');const st=MAPS.b;if(!st)return;st.lay.ap=true;const cb=st.svg.parentNode.querySelector('[data-l=ap]');if(cb)cb.checked=true;const[x,y]=px(r.lon,r.lat),w=(W0()+16)*.3,h=(H0()+16)*.3;st.vb={x:x-w/2,y:y-h/2,w,h};draw('b');apply(st);setTimeout(()=>st.svg.scrollIntoView({behavior:'smooth',block:'center'}),80)}
 $('.porseg').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;const res=b.dataset.ps==='res';document.querySelectorAll('.porseg [data-ps]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#porlist').hidden=res;$('#porgen').hidden=res;$('#reslist').hidden=!res;if(res)resList()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-res-map]');if(b){e.preventDefault();resMapa(b.dataset.resMap)}});
+window.abrirWz=abrirWz;
 window.PS={get tech(){return tech},get sb(){return sb},get me(){return me},get MAPREC(){return MAPREC},get CAP(){return CAP},$,esc,px,apAt,ecoOf,uid,W0,H0,apply,draw,baseMap,labels,MAPS,ECO,goTab};
 }
 </script>
 <script src="gestion.js"></script>
 <script src="rescate.js"></script>
+<script src="recorrido.js"></script>

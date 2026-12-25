@@ -21,7 +21,8 @@ fetch('contactos.json').then(r=>r.json()).then(d=>{TEL=d;telBoxes()}).catch(()=>
 function chips(){$('#rescsit').innerHTML=Object.entries(SIT).map(([k,v])=>`<button type="button" data-s="${k}" aria-pressed="${sit===k}">${esc(v)}</button>`).join('')}
 $('#rescsit').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){sit=b.dataset.s;chips()}});
 function verPos(src){if(!pos)return;$('#rescpos').textContent=`${src} · ${pos.lat.toFixed(5)}, ${pos.lon.toFixed(5)}`;if(mapa&&window.L){if(!marca)marca=L.marker([pos.lat,pos.lon]).addTo(mapa);else marca.setLatLng([pos.lat,pos.lon])}}
-function cargarLeaflet(){if(window.L)return Promise.resolve();return new Promise((res,rej)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function cargarLeaflet(){if(window.L)return Promise.resolve();return new Promise((res,rej)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='vendor/leaflet/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='vendor/leaflet/leaflet.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+window.cargarLeaflet=cargarLeaflet;
 function iniciarMapa(){if(mapa)return setTimeout(()=>mapa.invalidateSize(),60);cargarLeaflet().then(()=>{const el=$('#rescmap');el.innerHTML='';
  mapa=L.map(el,{zoomControl:true,attributionControl:true}).setView([CIUDAD.lat,CIUDAD.lon],13);
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mapa);

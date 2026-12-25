@@ -31,6 +31,9 @@ La app se instala en el celular y funciona sin internet. Los registros que se ha
 - **Validación por técnicos:** los técnicos validan o rechazan registros y descargan los datos en CSV.
 - **Ubicaciones protegidas:** las especies amenazadas se muestran al público en un área aproximada de unos 10 km.
 
+- **Mi recorrido:** cualquier persona graba su trayecto por GPS, ve los animales que registró en el camino y lo descarga en GPX o GeoJSON. Queda solo en el celular (`recorrido.js`). Graba mientras la app está abierta con la pantalla prendida.
+- **Fondos satelitales:** detalle (Esri World Imagery, no es del día), del día (NASA GIBS, VIIRS, 250 m) y casi en vivo (GOES-East, cada 10 minutos, 1 km).
+
 ## Conectar el servidor (Supabase)
 
 Sin servidor, la app funciona en modo demostración: guarda los registros solo en el celular. Para conectarla:
