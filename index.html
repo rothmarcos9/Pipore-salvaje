@@ -300,6 +300,10 @@ nav .nav2{display:block;font-size:13.5px;line-height:1.02}
 .rg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rg .acts .btn{padding:7px 10px;font-size:14px;min-height:0}.rg .est{font-size:13px;font-weight:700;color:var(--park)}.rg img{max-width:160px;border-radius:8px;margin-top:6px;display:block}
 .rg.cerrado{opacity:.6}
 
+/* compartir */
+.compdlg{width:min(440px,94vw);max-height:94dvh;overflow:auto;padding:16px}.compvista{display:grid;place-items:center;background:#1b1208;border-radius:12px;overflow:hidden}.compvista canvas,.compvista video{display:block;height:min(52dvh,560px);width:auto;max-width:100%;aspect-ratio:9/16}
+.comppuntas{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:500}.comppuntas input{flex:none;width:22px;height:22px;min-height:0}.compseg{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}.compseg button{min-height:44px;font-size:16px}
+.compbar{height:8px;margin-top:10px;border-radius:9px;background:var(--line);overflow:hidden}.compbar i{display:block;height:100%;width:0;background:var(--g)}.compdlg .status{margin:8px 0;font-size:15px}.compdlg .note{margin:10px 0 0}
 /* mi recorrido y fondos satelitales */
 .rec-cta{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--pan)}.rec-cta[hidden]{display:none}
 .rec-cta:hover,.rec-cta:focus-visible{border-color:var(--g)}.rec-cta svg{flex:none;width:34px;fill:none;stroke:var(--g);stroke-width:2;stroke-linecap:round}.rec-cta b{display:block;font:700 20px/1.15 "Barlow Condensed",sans-serif}.rec-cta span{font-size:14.5px;line-height:1.3;color:var(--mut)}.rec-cta b{color:var(--ink)}
@@ -454,7 +458,7 @@ nav .nav2{display:block;font-size:13.5px;line-height:1.02}
       <div class="card"><div id="recest"></div>
         <button type="button" class="btn big" id="recini" style="width:100%">Empezar a grabar</button>
         <div id="recacc" class="recacc" hidden><button type="button" class="btn" id="recanimal">Registrar un animal</button><button type="button" class="btn ghost" id="recpausa">Pausar</button><button type="button" class="btn ghost" id="recfin">Finalizar</button></div>
-        <div id="recver" class="recacc" hidden><button type="button" class="btn ghost" data-r="gpx">Descargar GPX</button><button type="button" class="btn ghost" data-r="geo">Descargar GeoJSON</button><button type="button" class="btn ghost" data-r="nom">Cambiar nombre</button><button type="button" class="btn ghost" data-r="del">Borrar</button><button type="button" class="btn" data-r="cerrar">Volver</button></div></div>
+        <div id="recver" class="recacc" hidden><button type="button" class="btn" data-r="comp" style="grid-column:1/-1">Compartir imagen o video</button><button type="button" class="btn ghost" data-r="gpx">Descargar GPX</button><button type="button" class="btn ghost" data-r="geo">Descargar GeoJSON</button><button type="button" class="btn ghost" data-r="nom">Cambiar nombre</button><button type="button" class="btn ghost" data-r="del">Borrar</button><button type="button" class="btn ghost" data-r="cerrar">Volver</button></div></div>
       <h3 class="sub">Recorridos guardados</h3><div id="reclista"></div>
       <p class="note">Si borrás los datos del navegador, se pierden. Descargá los que quieras conservar: el GPX se abre en apps de mapas y el GeoJSON en QGIS.</p>
     </div></div>
@@ -827,7 +831,7 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();const st=$('#s
  $('#enviar').disabled=true;st.textContent='Enviando…';
  try{await send(rec,photo,audio);st.textContent=`Enviado. Queda pendiente de validación${rec.origen==='Exótica invasora'?' y se generó una alerta de invasora':''}.`;loadRecs()}
  catch(err){await addQ({rec,foto:photo||null,sonido:audio||null});st.textContent=sb?'Sin conexión: el registro quedó guardado en el celular y se envía solo al volver la señal.':'Guardado en este celular. Se enviará cuando la app esté conectada al servidor.'}
- dispatchEvent(new CustomEvent('ps-registro',{detail:rec}));$('#enviar').disabled=false;sel=null;photo=null;$('#selbox').innerHTML='';$('#res').closest('.step').classList.remove('elegida');$('#thumb').style.backgroundImage='';$('#thumb').textContent='Sin foto';$('#foto').value='';setAudio(null);$('#audiof').value='';$('#grabar').textContent='Grabar sonido';$('#sndnote').textContent='Para aves, ranas, el carayá y otros que se oyen pero no se ven. Grabá hasta 1 minuto.';$('#tipo').value='Avistaje';$('#nota').value='';$('#cant').value=1;$('#fecha').value=nowLocal();if(fix)useFix();if(rec.comun)gracias(rec,spF,st.textContent)});
+ dispatchEvent(Object.assign(new CustomEvent('ps-registro',{detail:rec}),{foto:photo}));$('#enviar').disabled=false;sel=null;photo=null;$('#selbox').innerHTML='';$('#res').closest('.step').classList.remove('elegida');$('#thumb').style.backgroundImage='';$('#thumb').textContent='Sin foto';$('#foto').value='';setAudio(null);$('#audiof').value='';$('#grabar').textContent='Grabar sonido';$('#sndnote').textContent='Para aves, ranas, el carayá y otros que se oyen pero no se ven. Grabá hasta 1 minuto.';$('#tipo').value='Avistaje';$('#nota').value='';$('#cant').value=1;$('#fecha').value=nowLocal();if(fix)useFix();if(rec.comun)gracias(rec,spF,st.textContent)});
 let flushing=false;async function flush(){if(flushing||!sb||!navigator.onLine)return;await loadQ();if(!queue.length)return;flushing=true;let n=0;for(const it of queue){try{await send(it.rec,it.foto,it.sonido);await delQ(it.k);n++}catch(e){}}flushing=false;await loadQ();$('#status').textContent=queue.length?`Se enviaron ${n}; quedan ${queue.length} sin enviar.`:`Se enviaron ${n} registros guardados en el celular.`;loadRecs()}
 $('#flush').addEventListener('click',flush);addEventListener('online',()=>{flush();estado()});addEventListener('offline',estado);
 
@@ -1050,9 +1054,9 @@ $('#resumen').addEventListener('click',e=>{const b=e.target.closest('[data-p]');
 function gracias(rec,f,msg){const g=$('#gracias');$('#form').hidden=true;g.hidden=false;
  g.innerHTML=`<div class="gr-ph">${f?`<span class="bgw"><img class="bg" src="${esc(f.f)}" alt=""></span><img class="fg" src="${esc(f.f)}" alt="">`:''}<span class="gr-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
  <h2>¡Gracias!</h2><p class="gr-l">Tu registro de <b>${esc(rec.comun)}</b>${rec.especie?` <i>(${esc(rec.especie)})</i>`:''} ya está cargado.</p><p class="note">${esc(msg)}</p>
- <div class="gr-btns"><button type="button" class="btn big" data-gr="otro">Registrar otro</button><button type="button" class="btn ghost" data-gr="mapa">Ver en el mapa</button><button type="button" class="btn ghost" data-gr="inicio">Volver al inicio</button></div>`;
+ <div class="gr-btns"><button type="button" class="btn big" data-gr="comp">Compartir</button><button type="button" class="btn ghost" data-gr="otro">Registrar otro</button><button type="button" class="btn ghost" data-gr="mapa">Ver en el mapa</button><button type="button" class="btn ghost" data-gr="inicio">Volver al inicio</button></div>`;
  const y=wzEl.getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:'smooth'})}
-$('#gracias').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;const a=b.dataset.gr;if(a==='otro')abrirWz(0);else if(a==='mapa'){cerrarWz();goTab('mapa')}else cerrarWz()});
+$('#gracias').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;const a=b.dataset.gr;if(a==='comp')window.compartirRegistro();else if(a==='otro')abrirWz(0);else if(a==='mapa'){cerrarWz();goTab('mapa')}else cerrarWz()});
 function kpi(){if(kpiEl.hidden)return;const n=(recs||[]).length,ns=new Set((recs||[]).map(r=>r.especie).filter(Boolean)).size,fo=typeof FOC!=='undefined'&&FOC?FOC.focos.length:0;
  kpiEl.innerHTML=`<button type="button" data-k="lista"><b>${n.toLocaleString('es-AR')}</b><span>registros de la comunidad</span></button><button type="button" data-k="lista"><b>${ns.toLocaleString('es-AR')}</b><span>especies ya registradas</span></button><button type="button" data-k="esp"><b>${SP.length.toLocaleString('es-AR')}</b><span>especies en la guía</span></button><button type="button" data-k="mapa" class="${fo?'hot':''}"><b>${fo}</b><span>focos de calor en 48 h</span></button>`}
 kpiEl.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)goTab(b.dataset.k)});
@@ -1083,9 +1087,10 @@ function resMapa(id){const r=RES&&RES.reservas.find(x=>x.id===id);if(!r||r.lat==
 $('.porseg').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;const res=b.dataset.ps==='res';document.querySelectorAll('.porseg [data-ps]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#porlist').hidden=res;$('#porgen').hidden=res;$('#reslist').hidden=!res;if(res)resList()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-res-map]');if(b){e.preventDefault();resMapa(b.dataset.resMap)}});
 window.abrirWz=abrirWz;
-window.PS={get tech(){return tech},get sb(){return sb},get me(){return me},get MAPREC(){return MAPREC},get CAP(){return CAP},$,esc,px,apAt,ecoOf,uid,W0,H0,apply,draw,baseMap,labels,MAPS,ECO,goTab};
+window.PS={protegida:sci=>{const s=spBy(sci);return !!s&&threatened(spObj(s))},get tech(){return tech},get sb(){return sb},get me(){return me},get MAPREC(){return MAPREC},get CAP(){return CAP},$,esc,px,apAt,ecoOf,uid,W0,H0,apply,draw,baseMap,labels,MAPS,ECO,goTab};
 }
 </script>
 <script src="gestion.js"></script>
 <script src="rescate.js"></script>
 <script src="recorrido.js"></script>
+<script src="compartir.js"></script>

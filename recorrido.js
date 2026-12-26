@@ -90,9 +90,14 @@ async function finalizar(){if(!ACT)return;
  const r={id:ACT.id,inicio:ACT.inicio,fin:new Date().toISOString(),pausado:Math.round(ACT.pausado),pts:ACT.pts,animales:ACT.animales,km:+largo(ACT.pts).toFixed(3),lugar:a?`${a[1]} ${a[0]}`:m&&PS.CAP?PS.ecoOf(m[0],m[1])||'':''};
  try{await tx('readwrite',s=>s.put(r))}catch(e){aviso('No se pudo guardar el recorrido. No cierres la app y probá de nuevo.');return}
  soltar();ACT=null;guardarAct();await cargar();ver(r.id);aviso(`Recorrido guardado: ${coma(r.km,2)} km en ${dur(seg(r))}.`)}
-async function cargar(){try{GUARD=(await tx('readonly',s=>s.getAll())).sort((a,b)=>b.inicio.localeCompare(a.inicio))}catch(e){GUARD=[]}lista()}
+async function cargar(){try{GUARD=(await tx('readonly',s=>s.getAll())).sort((a,b)=>b.inicio.localeCompare(a.inicio))}catch(e){GUARD=[]}if(!GUARD.length&&/[?&]demo\b/.test(location.search))GUARD=[ejemplo()];lista()}
+// Solo en el modo demostración (?demo), cuando no hay recorridos propios
+function ejemplo(){const C=[[-57.1886,-28.5418],[-57.1925,-28.5375],[-57.1965,-28.5322],[-57.2020,-28.5290],[-57.2085,-28.5262],[-57.2130,-28.5215],[-57.2110,-28.5160],[-57.2045,-28.5150],[-57.1990,-28.5185],[-57.1955,-28.5240]],t0=Math.round(Date.now()/1000)-93600,pts=[],n=C.length;
+ for(let i=0;i<n-1;i++)for(let k=0;k<12;k++){const u=k/12,p=j=>C[Math.max(0,Math.min(n-1,j))],h=q=>.5*(2*p(i)[q]+(p(i+1)[q]-p(i-1)[q])*u+(2*p(i-1)[q]-5*p(i)[q]+4*p(i+1)[q]-p(i+2)[q])*u*u+(3*p(i)[q]-p(i-1)[q]-3*p(i+1)[q]+p(i+2)[q])*u**3);pts.push([+h(0).toFixed(6),+h(1).toFixed(6),t0+pts.length*58])}
+ const an=(c,e,i)=>({comun:c,especie:e,lon:pts[i][0],lat:pts[i][1],fecha:new Date(pts[i][2]*1000).toISOString()});
+ return{id:'ejemplo',nombre:'Laguna Iberá (ejemplo)',inicio:new Date(t0*1000).toISOString(),fin:new Date(pts.at(-1)[2]*1000).toISOString(),pausado:0,pts,km:+largo(pts).toFixed(3),lugar:'Laguna Iberá',animales:[an('Carpincho','Hydrochoerus hydrochaeris',34),an('Chajá','Chauna torquata',72)]}}
 // Los animales registrados mientras se graba quedan marcados en el trayecto
-addEventListener('ps-registro',e=>{if(!ACT)return;const r=e.detail;ACT.animales.push({comun:r.comun||r.especie||'Animal',especie:r.especie||'',lat:r.lat,lon:r.lon,fecha:r.fecha});guardarAct();pintar();estado()});
+addEventListener('ps-registro',e=>{if(!ACT)return;const r=e.detail;ACT.animales.push({comun:r.comun||r.especie||'Animal',especie:r.especie||'',lat:r.lat,lon:r.lon,fecha:r.fecha,prot:!!r.protegida});guardarAct();pintar();estado()});
 
 // ---------- Mapa
 let mapa=null,capa=null,gTray=null,yo=null,base='det',seguido=true;
@@ -155,7 +160,7 @@ $('#recfondo').addEventListener('click',e=>{const b=e.target.closest('[data-b]')
 $('#recfinfo').addEventListener('click',e=>{const b=e.target.closest('[data-recd]');if(b){moverDia(+b.dataset.recd);ponerBase('dia',true)}});
 $('#reclista').addEventListener('click',e=>{const b=e.target.closest('[data-ver]');if(b)ver(b.dataset.ver)});
 $('#recver').addEventListener('click',async e=>{const b=e.target.closest('[data-r]'),r=actual();if(!b||!r)return;const a=b.dataset.r;
- if(a==='gpx')bajar(gpx(r),nomArch(r)+'.gpx','application/gpx+xml');else if(a==='geo')bajar(geo(r),nomArch(r)+'.geojson','application/geo+json');
+ if(a==='comp')window.compartirRecorrido(r);else if(a==='gpx')bajar(gpx(r),nomArch(r)+'.gpx','application/gpx+xml');else if(a==='geo')bajar(geo(r),nomArch(r)+'.geojson','application/geo+json');
  else if(a==='nom'){const n=prompt('Nombre del recorrido',r.nombre||r.lugar||'');if(n!=null){r.nombre=n.trim().slice(0,80);await tx('readwrite',s=>s.put(r));lista();estado()}}
  else if(a==='del'){if(confirm('¿Borrar este recorrido del celular? No se puede recuperar.')){await tx('readwrite',s=>s.delete(r.id));viendo=null;await cargar();pintar();estado()}}
  else{viendo=null;seguido=true;lista();estado();pintar();encuadrar()}});
