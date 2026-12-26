@@ -92,10 +92,10 @@ async function finalizar(){if(!ACT)return;
  soltar();ACT=null;guardarAct();await cargar();ver(r.id);aviso(`Recorrido guardado: ${coma(r.km,2)} km en ${dur(seg(r))}.`)}
 async function cargar(){try{GUARD=(await tx('readonly',s=>s.getAll())).sort((a,b)=>b.inicio.localeCompare(a.inicio))}catch(e){GUARD=[]}if(!GUARD.length&&/[?&]demo\b/.test(location.search))GUARD=[ejemplo()];lista()}
 // Solo en el modo demostración (?demo), cuando no hay recorridos propios
-function ejemplo(){const C=[[-57.1886,-28.5418],[-57.1925,-28.5375],[-57.1965,-28.5322],[-57.2020,-28.5290],[-57.2085,-28.5262],[-57.2130,-28.5215],[-57.2110,-28.5160],[-57.2045,-28.5150],[-57.1990,-28.5185],[-57.1955,-28.5240]],t0=Math.round(Date.now()/1000)-93600,pts=[],n=C.length;
- for(let i=0;i<n-1;i++)for(let k=0;k<12;k++){const u=k/12,p=j=>C[Math.max(0,Math.min(n-1,j))],h=q=>.5*(2*p(i)[q]+(p(i+1)[q]-p(i-1)[q])*u+(2*p(i-1)[q]-5*p(i)[q]+4*p(i+1)[q]-p(i+2)[q])*u*u+(3*p(i)[q]-p(i-1)[q]-3*p(i+1)[q]+p(i+2)[q])*u**3);pts.push([+h(0).toFixed(6),+h(1).toFixed(6),t0+pts.length*58])}
+function ejemplo(){const C=[[-57.18945,-28.54096],[-57.19368,-28.53592],[-57.19731,-28.53067],[-57.19973,-28.52542],[-57.2013,-28.52017],[-57.2007,-28.51544],[-57.19707,-28.51198],[-57.19223,-28.51303],[-57.19078,-28.51807],[-57.19247,-28.52332]],t0=Math.round(Date.now()/1000)-93600,pts=[],n=C.length;
+ for(let i=0;i<n-1;i++)for(let k=0;k<12;k++){const u=k/12,p=j=>C[Math.max(0,Math.min(n-1,j))],h=q=>.5*(2*p(i)[q]+(p(i+1)[q]-p(i-1)[q])*u+(2*p(i-1)[q]-5*p(i)[q]+4*p(i+1)[q]-p(i+2)[q])*u*u+(3*p(i)[q]-p(i-1)[q]-3*p(i+1)[q]+p(i+2)[q])*u**3);pts.push([+h(0).toFixed(6),+h(1).toFixed(6),t0+pts.length*45])}
  const an=(c,e,i)=>({comun:c,especie:e,lon:pts[i][0],lat:pts[i][1],fecha:new Date(pts[i][2]*1000).toISOString()});
- return{id:'ejemplo',nombre:'Laguna Iberá (ejemplo)',inicio:new Date(t0*1000).toISOString(),fin:new Date(pts.at(-1)[2]*1000).toISOString(),pausado:0,pts,km:+largo(pts).toFixed(3),lugar:'Laguna Iberá',animales:[an('Carpincho','Hydrochoerus hydrochaeris',34),an('Chajá','Chauna torquata',72)]}}
+ return{id:'ejemplo',nombre:'Laguna Iberá (ejemplo)',inicio:new Date(t0*1000).toISOString(),fin:new Date(pts.at(-1)[2]*1000).toISOString(),pausado:0,pts,km:+largo(pts).toFixed(3),lugar:'Laguna Iberá',animales:[an('Carpincho','Hydrochoerus hydrochaeris',28),an('Chajá','Chauna torquata',50)]}}
 // Los animales registrados mientras se graba quedan marcados en el trayecto
 addEventListener('ps-registro',e=>{if(!ACT)return;const r=e.detail;ACT.animales.push({comun:r.comun||r.especie||'Animal',especie:r.especie||'',lat:r.lat,lon:r.lon,fecha:r.fecha,prot:!!r.protegida});guardarAct();pintar();estado()});
 
